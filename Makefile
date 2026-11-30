@@ -36,6 +36,18 @@ src/linkml_phenopackets/pydantic/model.py: $(SRC)
 test:
 	$(RUN) python -m unittest
 
+# Builds the package in dist/, and checks what a user gets from the wheel. It is
+# installed in a new environment, together with the official phenopackets package:
+# see util/check_wheel.py. After that the `tools` extra is added, which p3 needs.
+WHEEL_ENV = tmp/wheel-env
+check-wheel:
+	poetry build --clean
+	$(RUN) python -m venv --clear $(WHEEL_ENV)
+	$(WHEEL_ENV)/bin/pip install --quiet dist/*.whl phenopackets
+	$(WHEEL_ENV)/bin/python util/check_wheel.py examples/Phenopacket-covid.json
+	$(WHEEL_ENV)/bin/pip install --quiet "$$(ls dist/*.whl)[tools]"
+	$(WHEEL_ENV)/bin/p3 list-terms -O yaml examples/Phenopacket-covid.yaml > /dev/null
+
 sync-examples:
 	cp tests/output/examples/* examples/
 
