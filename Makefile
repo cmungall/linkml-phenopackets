@@ -1,4 +1,4 @@
-SRC = src/phenopackets/schema/phenopackets.yaml
+SRC = src/linkml_phenopackets/schema/phenopackets.yaml
 RUN = poetry run
 CORE_MODS = timestamp any base measurement medical_action genome phenotypic_feature biosample disease interpretation individual meta_data pedigree vrs vrsatile phenopackets
 
@@ -20,13 +20,17 @@ gendocs:
 	$(RUN) gen-erdiagram --format mermaid $(SRC) > $(DOCS)/schema-diagram.mmd
 
 py:
-	cp project/phenopackets.py src/phenopackets/datamodel/
+	cp project/phenopackets.py src/linkml_phenopackets/datamodel/
+
+# the JSON Schema that the package includes
+jsonschema:
+	cp project/jsonschema/phenopackets.schema.json src/linkml_phenopackets/jsonschema/
 
 
-src/phenopackets/pydantic/model.py: $(SRC)
+src/linkml_phenopackets/pydantic/model.py: $(SRC)
 	$(RUN) gen-pydantic $< > $@
 
-#src/phenopackets/datamodel/%.py: src/phenopackets/schema/%.yaml
+#src/linkml_phenopackets/datamodel/%.py: src/linkml_phenopackets/schema/%.yaml
 #	$(RUN) gen-python $< > $@.tmp && mv $@.tmp $@
 
 test:
@@ -81,8 +85,8 @@ examples/%.ttl: examples/%.json
 ## AUTO-CONVERSION FROM CONSTANTS
 ## --------------------
 PXF_TOOLS = ../phenopacket-tools
-src/schema/constants.yaml: $(PXF_TOOLS)/constants
-	$(RUN) ingest-constants $(PXF_TOOLS)/constants/*.tsv > $@.tmp && mv $@.tmp $@
+src/linkml_phenopackets/schema/constants.yaml: $(PXF_TOOLS)/constants
+	$(RUN) python -m linkml_phenopackets.utilities.ingest_constants $(PXF_TOOLS)/constants/*.tsv > $@.tmp && mv $@.tmp $@
 
 ## --------------------
 ## AUTO-CONVERSION FROM PROTOBUF
@@ -137,7 +141,7 @@ $(PXF_PROTOS): $(PXF)/%.proto:
 auto: $(patsubst %, $(PXF_LINKML)/%.yaml, $(CORE_MODS))
 
 deploy: auto
-	cp $(PXF_LINKML)/*.yaml src/phenopackets/schema/
+	cp $(PXF_LINKML)/*.yaml src/linkml_phenopackets/schema/
 
 HACK = ./util/proto2linkml.pl
 

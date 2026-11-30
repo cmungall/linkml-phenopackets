@@ -15,10 +15,10 @@ from oaklib.interfaces.semsim_interface import SemanticSimilarityInterface
 from oaklib.io.streaming_yaml_writer import StreamingYamlWriter
 from oaklib.utilities.obograph_utils import graph_to_image, default_stylemap_path
 
-import phenopackets.utilities.io_utilities as ioutil
-import phenopackets.utilities.ontology_utilities as ontutil
-from phenopackets.datamodel import MAIN_SCHEMA_PATH
-from phenopackets.datamodel.phenopackets import Phenopacket
+import linkml_phenopackets.utilities.io_utilities as ioutil
+import linkml_phenopackets.utilities.ontology_utilities as ontutil
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH
+from linkml_phenopackets.datamodel.phenopackets import Phenopacket
 
 logger = logging.getLogger(__name__)
 

@@ -8,11 +8,11 @@ from linkml_runtime.dumpers import json_dumper, rdflib_dumper, yaml_dumper
 from linkml_runtime.loaders import json_loader
 from oaklib import get_implementation_from_shorthand
 
-from phenopackets.datamodel import MAIN_SCHEMA_PATH
-from phenopackets.datamodel.phenopackets import (Family, OntologyClass,
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH
+from linkml_phenopackets.datamodel.phenopackets import (Family, OntologyClass,
                                                  Phenopacket,
                                                  PhenotypicFeature)
-from phenopackets.utilities.ontology_utilities import (OntologyConfiguration,
+from linkml_phenopackets.utilities.ontology_utilities import (OntologyConfiguration,
                                                        migrate_obsoletes,
                                                        update_labels, normalize_curies)
 from tests import INPUT_PATH

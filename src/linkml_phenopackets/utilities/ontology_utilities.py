@@ -9,7 +9,7 @@ from oaklib.datamodels.vocabulary import TERM_REPLACED_BY
 from oaklib.interfaces.basic_ontology_interface import BasicOntologyInterface
 from oaklib.selector import get_implementation_from_shorthand
 
-from phenopackets.datamodel.phenopackets import OntologyClass, Phenopacket
+from linkml_phenopackets.datamodel.phenopackets import OntologyClass, Phenopacket
 
 REPLACEMENT = Tuple[str, str]
 

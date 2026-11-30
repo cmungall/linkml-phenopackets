@@ -105,7 +105,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'phenopackets',
                   'phenopackets': {'prefix_prefix': 'phenopackets',
                                    'prefix_reference': 'https://w3id.org/linkml/phenopackets/phenopackets/'}},
      'source': 'https://github.com/phenopackets/phenopacket-schema/blob/2.0.0/src/main/proto/phenopackets/schema/v2/phenopackets.proto',
-     'source_file': 'src/phenopackets/schema/phenopackets.yaml'} )
+     'source_file': 'src/linkml_phenopackets/schema/phenopackets.yaml'} )
 
 class AllelicStateTerms(str, Enum):
     HETEROZYGOUS = "HETEROZYGOUS"

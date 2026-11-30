@@ -8,8 +8,8 @@ from linkml_runtime.dumpers import json_dumper, rdflib_dumper, yaml_dumper
 from linkml_runtime.loaders import json_loader
 from rdflib import Literal
 
-from phenopackets.datamodel import MAIN_SCHEMA_PATH
-from phenopackets.datamodel.phenopackets import Family, Phenopacket
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH
+from linkml_phenopackets.datamodel.phenopackets import Family, Phenopacket
 from tests import INPUT_EXAMPLES_PATH, INPUT_PATH, OUTPUT_EXAMPLES_PATH
 
 """Test the module can be imported."""

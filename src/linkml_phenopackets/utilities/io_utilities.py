@@ -8,8 +8,8 @@ from linkml_runtime.dumpers import (csv_dumper, json_dumper, rdflib_dumper,
                                     yaml_dumper)
 from linkml_runtime.loaders import json_loader, rdflib_loader, yaml_loader
 
-from phenopackets.datamodel import MAIN_SCHEMA_PATH
-from phenopackets.datamodel.phenopackets import Family, Phenopacket
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH
+from linkml_phenopackets.datamodel.phenopackets import Family, Phenopacket
 
 
 def load_phenopacket(

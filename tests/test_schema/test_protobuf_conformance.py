@@ -36,7 +36,7 @@ from collections import Counter
 import yaml
 from linkml_runtime import SchemaView
 
-from phenopackets.datamodel import MAIN_SCHEMA_PATH, SCHEMA_DIRECTORY
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH, SCHEMA_DIRECTORY
 from tests import INPUT_PATH
 
 SCHEMA_ID_BASE = "https://w3id.org/linkml/phenopackets/"
