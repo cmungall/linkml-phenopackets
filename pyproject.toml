@@ -7,7 +7,7 @@ license-files = ["LICENSE", "NOTICE"]
 # the upper bound is the one of prefixcommons, which linkml-runtime depends on
 requires-python = ">=3.11,<4.0"
 authors = [
-    { name = "Chris Mungall", email = "cjm@berkeleybop.org" },
+    { name = "Chris Mungall", email = "cjmungall@lbl.gov" },
 ]
 keywords = ["phenopackets", "linkml", "GA4GH", "schema"]
 classifiers = [
