@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 import os
+import sys
+from unittest import mock
 
 from click.testing import CliRunner
 
-from phenopackets.cli.cli import main
+from linkml_phenopackets.cli import main as p3
+from linkml_phenopackets.cli.cli import main
 from tests import INPUT_EXAMPLES_PATH, INPUT_PATH
 
 """Test the module can be imported."""
@@ -50,3 +53,12 @@ class TestCreate(unittest.TestCase):
         print(out)
         print(result.stderr)
         self.assertEqual(result.exit_code, 0)
+
+    def test_hint_without_tools(self):
+        """Without the packages of the `tools` extra, p3 says how to install them."""
+        # as if oaklib is not installed; patch.dict puts the modules back afterwards
+        with mock.patch.dict(sys.modules, {"oaklib": None}):
+            del sys.modules["linkml_phenopackets.cli.cli"]
+            with self.assertRaises(SystemExit) as raised:
+                p3()
+        self.assertIn("linkml-phenopackets[tools]", str(raised.exception))

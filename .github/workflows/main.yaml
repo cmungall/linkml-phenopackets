@@ -21,6 +21,9 @@ jobs:
       #----------------------------------------------
       - name: Check out repository
         uses: actions/checkout@v2
+        with:
+          # the version of the package is derived from the tags
+          fetch-depth: 0
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v2
@@ -37,13 +40,13 @@ jobs:
       # install dependencies if cache does not exist 
       #----------------------------------------------
       - name: Install dependencies
-        run: poetry install --no-interaction --no-root
+        run: poetry install --no-interaction --no-root --all-extras
 
       #----------------------------------------------
       #    install your root project, if required 
       #----------------------------------------------      
       - name: Install library
-        run: poetry install --no-interaction
+        run: poetry install --no-interaction --all-extras
 
       #----------------------------------------------
       #              run test suite   
@@ -51,3 +54,8 @@ jobs:
       - name: Run tests
         run: make test
 
+      #----------------------------------------------
+      #  build the package, and check that the wheel can be used
+      #----------------------------------------------
+      - name: Check the wheel
+        run: make check-wheel

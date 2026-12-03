@@ -1,38 +1,123 @@
 name: Publish Python Package
 
+# A tag such as v0.1.0rc1 or v0.1.0 publishes the package to TestPyPI.
+# A release that is published on GitHub publishes it to PyPI.
+#
+# The version of the package is the tag without the `v`, so the tag has to be a
+# version as PyPI writes it: v0.1.0, v0.1.0rc1, v0.1.0.post1.
+#
+# Both use trusted publishing, and there is no token. PyPI and TestPyPI each
+# have to know this repository, this workflow file and the environment of the
+# job as a trusted publisher of linkml-phenopackets:
+# https://docs.pypi.org/trusted-publishers/
+
 on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
   release:
-    types: [created]
+    types: [published]
+
+permissions: {}
+
+# A run that publishes is never cancelled
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build-n-publish:
-    name: Build and publish Python 🐍 distributions 📦 to PyPI
+  build:
+    name: Build and check the package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-    - uses: actions/checkout@v2
+    - name: Check out repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # the version of the package is derived from the tags
+        fetch-depth: 0
+        persist-credentials: false
 
     - name: Set up Python
-      uses: actions/setup-python@v2.2.2
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.12"
 
     - name: Install Poetry
-      uses: snok/install-poetry@v1.1.6
-      with:
-        virtualenvs-create: true
-        virtualenvs-in-project: true
+      run: pipx install poetry
 
     - name: Install dependencies
-      run: poetry install --no-interaction
+      run: poetry install --no-interaction --all-extras
 
-    - name: Build source and wheel archives
+    # this also fails when the generated classes or the JSON Schema are not
+    # the ones that the schema gives
+    - name: Run tests
+      run: make test
+
+    - name: Build the package and check that the wheel can be used
+      run: make check-wheel
+
+    # GITHUB_REF_NAME is the tag, for both events
+    - name: Check that the version of the package is the tag
       run: |
-        poetry version $(git describe --tags --abbrev=0)
-        poetry build
+        ls dist
+        test -f "dist/linkml_phenopackets-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+        test -f "dist/linkml_phenopackets-${GITHUB_REF_NAME#v}.tar.gz"
 
-    - name: Publish distribution 📦 to PyPI
-      uses: pypa/gh-action-pypi-publish@v1.2.2
+    - name: Check the description that PyPI shows
+      run: pipx run twine check --strict dist/*
+
+    - name: Store the package
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        user: __token__
-        password: ${{ secrets.pypi_password }}
+        name: dist
+        path: dist/
+        if-no-files-found: error
+
+  testpypi:
+    name: Publish to TestPyPI
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/linkml-phenopackets/
+    permissions:
+      id-token: write  # for trusted publishing
+
+    steps:
+    - name: Get the package
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: dist
+        path: dist/
+
+    - name: Publish to TestPyPI
+      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      with:
+        repository-url: https://test.pypi.org/legacy/
+        # so that this workflow can be run again for the same tag
+        skip-existing: true
+
+  pypi:
+    name: Publish to PyPI
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/linkml-phenopackets/
+    permissions:
+      id-token: write  # for trusted publishing
+
+    steps:
+    - name: Get the package
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: dist
+        path: dist/
+
+    - name: Publish to PyPI
+      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

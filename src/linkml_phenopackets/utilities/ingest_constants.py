@@ -59,7 +59,7 @@ def ingest(inputs):
 
     Example:
 
-        ingest-constants ../phenopacket-tools/constants/*.tsv
+        python -m linkml_phenopackets.utilities.ingest_constants ../phenopacket-tools/constants/*.tsv
     """
     sb = ingest_all_constants(inputs)
     sb.add_defaults()

@@ -1,14 +1,62 @@
-[tool.poetry]
-name = "phenopackets"
-version = "0.1.0"
-description = ""
-authors = ["cmungall <cjm@berkeleybop.org>"]
+[project]
+name = "linkml-phenopackets"
+description = "A LinkML rendering of the GA4GH Phenopacket Schema: the schema, Python dataclasses, Pydantic models and JSON Schema. This is not the official GA4GH phenopackets library."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "NOTICE"]
+# the upper bound is the one of prefixcommons, which linkml-runtime depends on
+requires-python = ">=3.11,<4.0"
+authors = [
+    { name = "Chris Mungall", email = "cjmungall@lbl.gov" },
+]
+keywords = ["phenopackets", "linkml", "GA4GH", "schema"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# the version is the git tag of the release, see tool.poetry-dynamic-versioning
+dynamic = ["version"]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-linkml-runtime = ">=1.7.0"
-oaklib = "^0.6.0"
-bioregistry = "^0.11.1"
+# What the schema and the classes that are generated from it need. linkml and
+# linkml-runtime are released together, and have the same lower bound here:
+# 1.11.0 is the first release that the tests pass with.
+dependencies = [
+    "linkml-runtime>=1.11.0,<2.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+# What the p3 command and linkml_phenopackets.utilities.ontology_utilities need on top of that
+tools = [
+    "bioregistry>=0.11.1,<0.12.0",
+    "click",
+    "curies",
+    "linkml>=1.11.0,<2.0.0",
+    "oaklib>=0.6.0,<0.7.0",
+    "pyyaml",
+    # oaklib imports eutils. Before Python 3.12 that is eutils 0.6.0, which
+    # needs pkg_resources: setuptools has it up to version 81.
+    "setuptools<82; python_version < '3.12'",
+]
+
+[project.urls]
+Homepage = "https://cmungall.github.io/linkml-phenopackets/"
+Documentation = "https://cmungall.github.io/linkml-phenopackets/"
+Repository = "https://github.com/cmungall/linkml-phenopackets"
+Issues = "https://github.com/cmungall/linkml-phenopackets/issues"
+
+[project.scripts]
+p3 = "linkml_phenopackets.cli:main"
+
+[tool.poetry]
+packages = [{ include = "linkml_phenopackets", from = "src" }]
+# a placeholder: poetry-dynamic-versioning sets the version when the package is built
+version = "0.0.0"
+
+[tool.poetry.requires-plugins]
+poetry-dynamic-versioning = { version = ">=1.0.0,<2.0.0", extras = ["plugin"] }
 
 [tool.poetry.group.dev.dependencies]
 linkml = ">=1.12.1"
@@ -18,10 +66,13 @@ mkdocs-mermaid2-plugin = "^0.6.0"
 jupyter = "^1.0.0"
 mknotebooks = "*"
 
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+# The tag v1.2.3 gives version 1.2.3. A commit that is not tagged gets a
+# development version that is derived from the last tag before it.
+[tool.poetry-dynamic-versioning]
+enable = true
+vcs = "git"
+style = "pep440"
 
-[tool.poetry.scripts]
-p3 = "phenopackets.cli.cli:main"
-ingest-constants = "phenopackets.utilities.ingest_constants:ingest"
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0", "poetry-dynamic-versioning>=1.0.0,<2.0.0"]
+build-backend = "poetry_dynamic_versioning.backend"

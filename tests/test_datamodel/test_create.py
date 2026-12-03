@@ -6,8 +6,8 @@ from linkml_runtime import SchemaView
 from linkml_runtime.dumpers import json_dumper, rdflib_dumper
 from rdflib import Graph, Literal, URIRef
 
-from phenopackets.datamodel import MAIN_SCHEMA_PATH
-from phenopackets.datamodel.phenopackets import (Allele, Haplotype,
+from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH
+from linkml_phenopackets.datamodel.phenopackets import (Allele, Haplotype,
                                                  HaplotypeMember, Individual,
                                                  LiteralSequenceExpression,
                                                  MetaData, OntologyClass,

@@ -14,7 +14,7 @@ again, and lists the
 [differences from protobuf](https://github.com/cmungall/linkml-phenopackets#differences-from-protobuf).
 
 Only the enumerations of ontology terms, such as [HPOAbnormalityTerms](HPOAbnormalityTerms.md), are curated by hand,
-in [cv_terms.yaml](https://github.com/cmungall/linkml-phenopackets/blob/main/src/phenopackets/schema/cv_terms.yaml).
+in [cv_terms.yaml](https://github.com/cmungall/linkml-phenopackets/blob/main/src/linkml_phenopackets/schema/cv_terms.yaml).
 
 ## On this site
 
@@ -35,3 +35,9 @@ The following are generated from the schema, and are kept in the
  * GraphQL
  * JSON-LD context
  * a spreadsheet of the classes and their attributes
+
+The schema, the Python classes and the JSON-Schema are also in the Python package
+[linkml-phenopackets](https://pypi.org/project/linkml-phenopackets/), which is installed with
+`pip install linkml-phenopackets`. This is not the official GA4GH package, which is named
+[phenopackets](https://pypi.org/project/phenopackets/). See the
+[README](https://github.com/cmungall/linkml-phenopackets#installing-the-python-package) for how to use it.

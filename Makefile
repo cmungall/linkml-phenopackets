@@ -1,4 +1,4 @@
-SRC = src/phenopackets/schema/phenopackets.yaml
+SRC = src/linkml_phenopackets/schema/phenopackets.yaml
 RUN = poetry run
 CORE_MODS = timestamp any base measurement medical_action genome phenotypic_feature biosample disease interpretation individual meta_data pedigree vrs vrsatile phenopackets
 
@@ -20,17 +20,31 @@ gendocs:
 	$(RUN) gen-erdiagram --format mermaid $(SRC) > $(DOCS)/schema-diagram.mmd
 
 py:
-	cp project/phenopackets.py src/phenopackets/datamodel/
+	cp project/phenopackets.py src/linkml_phenopackets/datamodel/
+
+# the JSON Schema that the package includes
+jsonschema:
+	cp project/jsonschema/phenopackets.schema.json src/linkml_phenopackets/jsonschema/
 
 
-src/phenopackets/pydantic/model.py: $(SRC)
+src/linkml_phenopackets/pydantic/model.py: $(SRC)
 	$(RUN) gen-pydantic $< > $@
 
-#src/phenopackets/datamodel/%.py: src/phenopackets/schema/%.yaml
+#src/linkml_phenopackets/datamodel/%.py: src/linkml_phenopackets/schema/%.yaml
 #	$(RUN) gen-python $< > $@.tmp && mv $@.tmp $@
 
 test:
 	$(RUN) python -m unittest
+
+# Builds the package in dist/, and installs the wheel in a new environment without
+# the `tools` extra. The tests run with all the extras, so this is what shows that
+# the schema is in the wheel, and that the classes need nothing but the core dependencies.
+WHEEL_ENV = tmp/wheel-env
+check-wheel:
+	poetry build --clean
+	$(RUN) python -m venv --clear $(WHEEL_ENV)
+	$(WHEEL_ENV)/bin/pip install --quiet dist/*.whl
+	$(WHEEL_ENV)/bin/python -c "from linkml_runtime import SchemaView; from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH, JSON_SCHEMA_PATH; from linkml_phenopackets.pydantic import model; assert JSON_SCHEMA_PATH.exists(); SchemaView(str(MAIN_SCHEMA_PATH)).all_classes()"
 
 sync-examples:
 	cp tests/output/examples/* examples/
@@ -81,8 +95,8 @@ examples/%.ttl: examples/%.json
 ## AUTO-CONVERSION FROM CONSTANTS
 ## --------------------
 PXF_TOOLS = ../phenopacket-tools
-src/schema/constants.yaml: $(PXF_TOOLS)/constants
-	$(RUN) ingest-constants $(PXF_TOOLS)/constants/*.tsv > $@.tmp && mv $@.tmp $@
+src/linkml_phenopackets/schema/constants.yaml: $(PXF_TOOLS)/constants
+	$(RUN) python -m linkml_phenopackets.utilities.ingest_constants $(PXF_TOOLS)/constants/*.tsv > $@.tmp && mv $@.tmp $@
 
 ## --------------------
 ## AUTO-CONVERSION FROM PROTOBUF
@@ -137,7 +151,7 @@ $(PXF_PROTOS): $(PXF)/%.proto:
 auto: $(patsubst %, $(PXF_LINKML)/%.yaml, $(CORE_MODS))
 
 deploy: auto
-	cp $(PXF_LINKML)/*.yaml src/phenopackets/schema/
+	cp $(PXF_LINKML)/*.yaml src/linkml_phenopackets/schema/
 
 HACK = ./util/proto2linkml.pl
 
