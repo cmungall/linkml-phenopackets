@@ -166,16 +166,15 @@ A push to `main` that changes the schema or the documentation publishes the site
 ### Releasing the package
 
 The version of the package is the git tag of the release without the `v`, so a tag has to be a version as PyPI
-writes it: `v0.1.0`, or `v0.1.0rc1` for a release candidate. A
-[workflow](https://github.com/cmungall/linkml-phenopackets/blob/main/.github/workflows/pypi-publish.yaml) runs the tests, builds the package and
-publishes it:
+writes it: `v0.1.0`, or `v0.1.0rc1` for a release candidate. Publishing a
+[release](https://github.com/cmungall/linkml-phenopackets/releases) on GitHub starts a
+[workflow](https://github.com/cmungall/linkml-phenopackets/blob/main/.github/workflows/pypi-publish.yaml) that runs the tests, builds the package and
+publishes it to [PyPI](https://pypi.org/project/linkml-phenopackets/).
 
-- pushing a tag publishes to [TestPyPI](https://test.pypi.org/project/linkml-phenopackets/), which is the way to
-  try out a release: `git tag v0.1.0rc1 && git push origin v0.1.0rc1`
-- publishing a [release](https://github.com/cmungall/linkml-phenopackets/releases) on GitHub publishes to
-  [PyPI](https://pypi.org/project/linkml-phenopackets/)
+To try out a release, publish a release candidate as a pre-release on GitHub first. `pip` only installs a
+pre-release when it is asked for: `pip install linkml-phenopackets==0.1.0rc1`, or `pip install --pre linkml-phenopackets`.
 
-There is no token in the repository: PyPI and TestPyPI each have this repository and the workflow as a
+There is no token in the repository: PyPI has this repository and the workflow as a
 [trusted publisher](https://docs.pypi.org/trusted-publishers/) of the project.
 
 `make check-wheel` is the check of the package that the workflow runs before it publishes. It builds the package in
