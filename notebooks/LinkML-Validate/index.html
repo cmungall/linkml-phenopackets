@@ -532,7 +532,7 @@
 
 
 <pre><code class="language-bash">%%bash
-linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../examples/bethleham-myopathy.json
+linkml-validate -s ../../../src/linkml_phenopackets/schema/phenopackets.yaml  ../../../examples/bethleham-myopathy.json
 </code></pre>
 
 
@@ -570,7 +570,7 @@ linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../
 
 
 <pre><code class="language-bash">%%bash
-linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json
+linkml-validate -s ../../../src/linkml_phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json
 </code></pre>
 
 
@@ -591,9 +591,9 @@ linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../
 <span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">CalledProcessError</span>                        Traceback (most recent call last)
 Cell <span class="ansi-green-fg">In[2], line 1</span>
-<span class="ansi-green-fg">----&gt; 1</span> <span class="ansi-yellow-bg">get_ipython</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">)</span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">.</span><span class="ansi-yellow-bg">run_cell_magic</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">bash</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json</span><span class="ansi-yellow-bg ansi-bold" style="color: rgb(175,95,0)">\n</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">)</span>
+<span class="ansi-green-fg">----&gt; 1</span> <span class="ansi-yellow-bg">get_ipython</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">)</span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">.</span><span class="ansi-yellow-bg">run_cell_magic</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">bash</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">linkml-validate -s ../../../src/linkml_phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json</span><span class="ansi-yellow-bg ansi-bold" style="color: rgb(175,95,0)">\n</span><span class="ansi-yellow-bg" style="color: rgb(175,0,0)">'</span><span class="ansi-yellow-bg">)</span>
 
-File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/interactiveshell.py:2517</span>, in <span class="ansi-cyan-fg">InteractiveShell.run_cell_magic</span><span class="ansi-blue-fg">(self, magic_name, line, cell)</span>
+File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/linkml-phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/interactiveshell.py:2517</span>, in <span class="ansi-cyan-fg">InteractiveShell.run_cell_magic</span><span class="ansi-blue-fg">(self, magic_name, line, cell)</span>
 <span class="ansi-green-intense-fg ansi-bold">   2515</span> <span class="ansi-bold" style="color: rgb(0,135,0)">with</span> <span style="color: rgb(0,135,0)">self</span><span style="color: rgb(98,98,98)">.</span>builtin_trap:
 <span class="ansi-green-intense-fg ansi-bold">   2516</span>     args <span style="color: rgb(98,98,98)">=</span> (magic_arg_s, cell)
 <span class="ansi-green-fg">-&gt; 2517</span>     result <span style="color: rgb(98,98,98)">=</span> <span class="ansi-yellow-bg">fn</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">*</span><span class="ansi-yellow-bg">args</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">*</span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">*</span><span class="ansi-yellow-bg">kwargs</span><span class="ansi-yellow-bg">)</span>
@@ -602,12 +602,12 @@ File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/phenopack
 <span class="ansi-green-intense-fg ansi-bold">   2521</span> <span style="color: rgb(95,135,135)"># when the last Python token in the expression is a ';'.</span>
 <span class="ansi-green-intense-fg ansi-bold">   2522</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> <span style="color: rgb(0,135,0)">getattr</span>(fn, magic<span style="color: rgb(98,98,98)">.</span>MAGIC_OUTPUT_CAN_BE_SILENCED, <span class="ansi-bold" style="color: rgb(0,135,0)">False</span>):
 
-File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/magics/script.py:154</span>, in <span class="ansi-cyan-fg">ScriptMagics._make_script_magic.&lt;locals&gt;.named_script_magic</span><span class="ansi-blue-fg">(line, cell)</span>
+File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/linkml-phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/magics/script.py:154</span>, in <span class="ansi-cyan-fg">ScriptMagics._make_script_magic.&lt;locals&gt;.named_script_magic</span><span class="ansi-blue-fg">(line, cell)</span>
 <span class="ansi-green-intense-fg ansi-bold">    152</span> <span class="ansi-bold" style="color: rgb(0,135,0)">else</span>:
 <span class="ansi-green-intense-fg ansi-bold">    153</span>     line <span style="color: rgb(98,98,98)">=</span> script
 <span class="ansi-green-fg">--&gt; 154</span> <span class="ansi-bold" style="color: rgb(0,135,0)">return</span> <span class="ansi-yellow-bg" style="color: rgb(0,135,0)">self</span><span class="ansi-yellow-bg" style="color: rgb(98,98,98)">.</span><span class="ansi-yellow-bg">shebang</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">line</span><span class="ansi-yellow-bg">,</span><span class="ansi-yellow-bg"> </span><span class="ansi-yellow-bg">cell</span><span class="ansi-yellow-bg">)</span>
 
-File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/magics/script.py:314</span>, in <span class="ansi-cyan-fg">ScriptMagics.shebang</span><span class="ansi-blue-fg">(self, line, cell)</span>
+File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/linkml-phenopackets-2csp0FG_-py3.12/lib/python3.12/site-packages/IPython/core/magics/script.py:314</span>, in <span class="ansi-cyan-fg">ScriptMagics.shebang</span><span class="ansi-blue-fg">(self, line, cell)</span>
 <span class="ansi-green-intense-fg ansi-bold">    309</span> <span class="ansi-bold" style="color: rgb(0,135,0)">if</span> args<span style="color: rgb(98,98,98)">.</span>raise_error <span class="ansi-bold" style="color: rgb(175,0,255)">and</span> p<span style="color: rgb(98,98,98)">.</span>returncode <span style="color: rgb(98,98,98)">!=</span> <span style="color: rgb(98,98,98)">0</span>:
 <span class="ansi-green-intense-fg ansi-bold">    310</span>     <span style="color: rgb(95,135,135)"># If we get here and p.returncode is still None, we must have</span>
 <span class="ansi-green-intense-fg ansi-bold">    311</span>     <span style="color: rgb(95,135,135)"># killed it but not yet seen its return code. We don't wait for it,</span>
@@ -615,7 +615,7 @@ File <span class="ansi-green-fg">~/Library/Caches/pypoetry/virtualenvs/phenopack
 <span class="ansi-green-intense-fg ansi-bold">    313</span>     rc <span style="color: rgb(98,98,98)">=</span> p<span style="color: rgb(98,98,98)">.</span>returncode <span class="ansi-bold" style="color: rgb(175,0,255)">or</span> <span style="color: rgb(98,98,98)">-</span><span style="color: rgb(98,98,98)">9</span>
 <span class="ansi-green-fg">--&gt; 314</span>     <span class="ansi-bold" style="color: rgb(0,135,0)">raise</span> CalledProcessError(rc, cell)
 
-<span class="ansi-red-fg">CalledProcessError</span>: Command 'b'linkml-validate -s ../../../src/phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json\n'' returned non-zero exit status 1.</pre>
+<span class="ansi-red-fg">CalledProcessError</span>: Command 'b'linkml-validate -s ../../../src/linkml_phenopackets/schema/phenopackets.yaml  ../../../examples/retinoblastoma.json\n'' returned non-zero exit status 1.</pre>
 </div>
 </div>
 </div>
