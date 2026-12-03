@@ -56,7 +56,7 @@ jobs:
     - name: Run tests
       run: make test
 
-    - name: Build the package and check what the wheel installs
+    - name: Build the package and check that the wheel can be used
       run: make check-wheel
 
     # GITHUB_REF_NAME is the tag, for both events

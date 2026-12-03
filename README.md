@@ -179,8 +179,8 @@ There is no token in the repository: PyPI and TestPyPI each have this repository
 [trusted publisher](https://docs.pypi.org/trusted-publishers/) of the project.
 
 `make check-wheel` is the check of the package that the workflow runs before it publishes. It builds the package in
-`dist/`, installs the wheel in a new environment together with the official `phenopackets` package, and checks that
-both can be used.
+`dist/`, installs the wheel in a new environment without the `tools` extra, and checks that the schema and the
+classes can be loaded.
 
 ## Validation
 

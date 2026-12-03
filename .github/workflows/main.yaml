@@ -55,7 +55,7 @@ jobs:
         run: make test
 
       #----------------------------------------------
-      #  build the package, and check what the wheel installs
+      #  build the package, and check that the wheel can be used
       #----------------------------------------------
       - name: Check the wheel
         run: make check-wheel

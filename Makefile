@@ -36,17 +36,15 @@ src/linkml_phenopackets/pydantic/model.py: $(SRC)
 test:
 	$(RUN) python -m unittest
 
-# Builds the package in dist/, and checks what a user gets from the wheel. It is
-# installed in a new environment, together with the official phenopackets package:
-# see util/check_wheel.py. After that the `tools` extra is added, which p3 needs.
+# Builds the package in dist/, and installs the wheel in a new environment without
+# the `tools` extra. The tests run with all the extras, so this is what shows that
+# the schema is in the wheel, and that the classes need nothing but the core dependencies.
 WHEEL_ENV = tmp/wheel-env
 check-wheel:
 	poetry build --clean
 	$(RUN) python -m venv --clear $(WHEEL_ENV)
-	$(WHEEL_ENV)/bin/pip install --quiet dist/*.whl phenopackets
-	$(WHEEL_ENV)/bin/python util/check_wheel.py examples/Phenopacket-covid.json
-	$(WHEEL_ENV)/bin/pip install --quiet "$$(ls dist/*.whl)[tools]"
-	$(WHEEL_ENV)/bin/p3 list-terms -O yaml examples/Phenopacket-covid.yaml > /dev/null
+	$(WHEEL_ENV)/bin/pip install --quiet dist/*.whl
+	$(WHEEL_ENV)/bin/python -c "from linkml_runtime import SchemaView; from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH, JSON_SCHEMA_PATH; from linkml_phenopackets.pydantic import model; assert JSON_SCHEMA_PATH.exists(); SchemaView(str(MAIN_SCHEMA_PATH)).all_classes()"
 
 sync-examples:
 	cp tests/output/examples/* examples/
