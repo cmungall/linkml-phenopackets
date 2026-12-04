@@ -25,8 +25,30 @@ They also document how protobuf is translated to LinkML:
   exactly one of its fields is required
 * an enum is an enum with the same values, in the same order, each with its
   number as ``rank`` annotation
-* a comment above an element is its description. Other comments are kept as
-  comments.
+* a comment above an element (or else the one behind it) is its documentation.
+  The other comments are kept as comments.
+* the documentation is the description of the element, without what
+  phenopacket-schema writes in a fixed form and LinkML has a slot for:
+
+  * ``REQUIRED`` makes an attribute required. Like ``OPTIONAL``, it is left out
+    of the description when it is a line of its own or ends a line
+  * ``FHIR mapping: Condition.onset`` is a mapping to ``FHIR:Condition.onset``,
+    and ``ARGO mapping donor::vital_status`` one to ``ARGO:donor.vital_status``.
+    The only mapping to a vocabulary is an exact mapping. Several mappings to the
+    same vocabulary are narrow mappings, and one that the comment qualifies
+    (``Condition or Observation``, ``see also Coding``, a remark) is a related
+    mapping. A mapping that cannot be written as a CURIE is a comment
+  * a link on a line of its own, after ``See``, or behind the target of a
+    mapping is in ``see_also``. So is a link within a sentence, which stays in
+    the description as well
+  * ``e.g.``, ``For example`` and ``Examples:`` introduce examples when what
+    follows are values of the attribute. An example of an ontology class has the
+    class as its ``object``
+  * a ``Note ...`` or ``*CAUTION* ...`` that ends the description is a comment
+  * another name of the element, as in ``(aka term, concept)``, is an alias, and
+    stays in the description as well
+
+  The comments of ``google/protobuf/*.proto`` are descriptions as they are.
 """
 import json
 import re
@@ -34,6 +56,9 @@ import unittest
 from collections import Counter
 
 import yaml
+from jsonasobj2 import as_dict
+from linkml.validator import Validator
+from linkml.validator.plugins import JsonschemaValidationPlugin
 from linkml_runtime import SchemaView
 
 from linkml_phenopackets.datamodel import MAIN_SCHEMA_PATH, SCHEMA_DIRECTORY
@@ -73,9 +98,39 @@ ROOT_SOURCE = re.compile(
 )
 
 
+# The requirement level of a field, as its comment gives it
+REQUIREMENT_LEVELS = {"REQUIRED", "OPTIONAL"}
+
+# Words of a comment that are in the schema as something other than text: they
+# say what a line is (FHIR mapping: X, See <link>, e.g. X), or join what a line
+# lists (X or Y, <link> and <link>, "X" for ...).
+KEYWORDS = REQUIREMENT_LEVELS | {
+    "mapping",
+    "See", "see", "also", "and",
+    "e", "g", "E", "For", "example", "Example", "Examples",
+    "or", "for",
+}
+
+
 def normalize(text):
     """Collapse whitespace, which differs between protoc and the schema."""
     return " ".join((text or "").split())
+
+
+def words(text):
+    """The words of a text, without the punctuation between them."""
+    return re.findall(r"\w+", text or "")
+
+
+def in_order(part, whole):
+    """Whether the words of `part` all occur in `whole`, in the same order."""
+    rest = iter(whole)
+    return all(word in rest for word in part)
+
+
+def links(text):
+    """The links in a text, without the brackets, quotes and punctuation around them."""
+    return {word.strip("()'\",.;:") for word in (text or "").split() if "://" in word}
 
 
 def module_name(proto_file):
@@ -291,27 +346,85 @@ class TestProtobufConformance(unittest.TestCase):
         """Compare an element with the comments that protoc attaches to it.
 
         The comment above an element (or else the one behind it) is its
-        description. The other comments are kept as comments. A message, an enum
+        documentation. The other comments are kept as comments. A message, an enum
         or a oneof can have more comments than these: protoc does not attach the
         comments at the end of a block to anything, and the schema keeps them.
+
+        The documentation is the description, unless parts of it are in other
+        slots. The description and those parts then add up to the documentation:
+        nothing is added, and nothing but the keywords is lost.
         """
         leading = normalize(comments["leading"])
         trailing = normalize(comments["trailing"])
+        documentation = leading or trailing
         description = normalize(element.description)
-        if description != (leading or trailing):
-            problems.append(f"{where}: description {description!r}, expected {leading or trailing!r}")
+
         expected = [normalize(c) for c in comments["detached"]]
         if leading and trailing:
             expected.append(trailing)
-        expected = [c for c in expected if c]
-        actual = [normalize(c) for c in element.comments]
-        if not is_block and sorted(actual) != sorted(expected):
-            problems.append(f"{where}: comments {actual}, expected {expected}")
-        if set(expected) - set(actual):
-            problems.append(f"{where}: comments {sorted(set(expected) - set(actual))} are missing")
+        others = [normalize(c) for c in element.comments]
+        for comment in filter(None, expected):
+            if comment in others:
+                others.remove(comment)
+            else:
+                problems.append(f"{where}: comment {comment!r} is missing")
+        # what is left are parts of the documentation and, in a block, the comments at its end
+        remarks = [c for c in others if c in documentation]
+        if not is_block and others != remarks:
+            unknown = [c for c in others if c not in remarks]
+            problems.append(f"{where}: comments {unknown} are not in the protobuf file")
+        if re.search(r"\b(FHIR|ARGO) mapping\b", description):
+            problems.append(f"{where}: the description has a mapping: {description!r}")
+
+        mappings = [*element.exact_mappings, *element.narrow_mappings, *element.related_mappings]
+        examples = [
+            text
+            for example in element.examples
+            for text in [example.value, example.description, *as_dict(example.object or {}).values()]
+            if text is not None
+        ]
+        parts = [*remarks, *mappings, *element.see_also, *element.aliases, *examples]
+        if not parts and not REQUIREMENT_LEVELS & set(words(documentation)):
+            if description != documentation:
+                problems.append(f"{where}: description {description!r}, expected {documentation!r}")
+            return
+
+        # nothing is added
+        if not in_order(words(description), words(documentation)):
+            problems.append(f"{where}: description {description!r} is not taken from {documentation!r}")
+        for link in element.see_also:
+            # the whole link, as it is written: FHIR has #Condition.onset_x_ for onset[x]
+            if link not in links(documentation):
+                problems.append(f"{where}: link {link!r} is not in {documentation!r}")
+        for text in examples:
+            if text not in documentation:
+                problems.append(f"{where}: {text!r} is not in {documentation!r}")
+        for alias in element.aliases:
+            if alias not in words(documentation):
+                problems.append(f"{where}: alias {alias!r} is not in {documentation!r}")
+        for mapping in mappings:
+            # ARGO mapping donor::vital_status is ARGO:donor.vital_status
+            vocabulary, _, target = mapping.partition(":")
+            if vocabulary not in words(documentation) or target not in documentation.replace("::", "."):
+                problems.append(f"{where}: mapping {mapping} is not in {documentation!r}")
+
+        # nothing is lost
+        kept = Counter(word for text in [description, *parts] for word in words(text))
+        lost = set(Counter(words(documentation)) - kept) - KEYWORDS
+        if lost:
+            problems.append(f"{where}: {sorted(lost)} of {documentation!r} are lost")
+
+        # one mapping to a vocabulary is exact, several are narrow
+        for vocabulary in {mapping.split(":")[0] for mapping in mappings}:
+            exact, narrow = (
+                [mapping for mapping in slot if mapping.startswith(vocabulary + ":")]
+                for slot in (element.exact_mappings, element.narrow_mappings)
+            )
+            if len(exact) > 1 or len(narrow) == 1 or (exact and narrow):
+                problems.append(f"{where}: exact mappings {exact}, narrow mappings {narrow}")
 
     def test_documentation(self):
-        """Comments in the protobuf files are descriptions in the schema."""
+        """Comments in the protobuf files are the documentation of the schema."""
         problems = []
         for name, message in self.messages.items():
             class_name = self.class_names[name]
@@ -321,6 +434,9 @@ class TestProtobufConformance(unittest.TestCase):
                 where = f"{class_name}.{field['json_name']}"
                 slot = self.sv.induced_slot(field["json_name"], class_name)
                 self.check_documentation(where, slot, field["comments"], problems)
+                documentation = field["comments"]["leading"] or field["comments"]["trailing"]
+                if bool(slot.required) != ("REQUIRED" in documentation):
+                    problems.append(f"{where}: required is {slot.required}")
             rules = {annotation(rule, "oneof"): rule for rule in definition.rules}
             for oneof in message["oneofs"]:
                 where = f"{class_name} oneof {oneof['name']}"
@@ -335,6 +451,29 @@ class TestProtobufConformance(unittest.TestCase):
                 where = f"{enum['name']}.{value['name']}"
                 pv = definition.permissible_values[value["name"]]
                 self.check_documentation(where, pv, value["comments"], problems)
+        self.assertNoProblems(problems)
+
+    def test_examples(self):
+        """An example of an attribute is a value of that attribute."""
+        validator = Validator(
+            str(MAIN_SCHEMA_PATH),
+            validation_plugins=[JsonschemaValidationPlugin(closed=True)],
+        )
+        problems = []
+        for class_name in self.classes:
+            for slot in self.sv.class_induced_slots(class_name):
+                for example in slot.examples:
+                    where = f"{class_name}.{slot.name}: example {example.value}"
+                    if slot.range not in self.classes:
+                        # the value is the example
+                        if example.object is not None:
+                            problems.append(f"{where}: has an object, but the range is {slot.range}")
+                        continue
+                    if example.object is None:
+                        problems.append(f"{where}: has no object of class {slot.range}")
+                        continue
+                    report = validator.validate(as_dict(example.object), slot.range)
+                    problems.extend(f"{where}: {result.message}" for result in report.results)
         self.assertNoProblems(problems)
 
 
