@@ -30,7 +30,7 @@ classes:
       metaData: 
         annotations: 
           rank: 5
-        description: Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED
+        description: Structured definitions of the resources and ontologies used within the phenopacket.
         inlined: true
         range: MetaData
         required: true
@@ -58,7 +58,7 @@ classes:
       metaData: 
         annotations: 
           rank: 6
-        description: Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED
+        description: Structured definitions of the resources and ontologies used within the phenopacket.
         inlined: true
         range: MetaData
         required: true
@@ -80,7 +80,9 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: Phenopacket
-    description: Phenotype, sample and pedigree data required for a genomic diagnosis. Equivalent to the Genomics England InterpretationRequestRD https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl
+    description: Phenotype, sample and pedigree data required for a genomic diagnosis. Equivalent to the Genomics England InterpretationRequestRD
+    see_also: 
+      - https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl
   Phenopacket: 
     attributes: 
       biosamples: 
@@ -134,7 +136,7 @@ classes:
       metaData: 
         annotations: 
           rank: 11
-        description: Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED
+        description: Structured definitions of the resources and ontologies used within the phenopacket.
         inlined: true
         range: MetaData
         required: true
@@ -173,6 +175,8 @@ imports:
   - phenotypic_feature
 name: phenopackets
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -181,7 +185,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   phenopackets: https://w3id.org/linkml/phenopackets/phenopackets/
 slots: {}

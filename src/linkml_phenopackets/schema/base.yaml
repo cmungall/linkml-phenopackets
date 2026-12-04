@@ -5,9 +5,16 @@ classes:
       iso8601duration: 
         annotations: 
           rank: 1
-        description: The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals. e.g. P40Y10M05D)
+        description: The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals.
+        examples: 
+          - 
+            value: P40Y10M05D
         range: string
-    description: See http://build.fhir.org/datatypes and http://build.fhir.org/condition-definitions.html#Condition.onset_x_ In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/
+    description: In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/
+    see_also: 
+      - http://build.fhir.org/datatypes
+      - http://build.fhir.org/condition-definitions.html#Condition.onset_x_
+      - http://unitsofmeasure.org/trac/
   AgeRange: 
     attributes: 
       end: 
@@ -40,35 +47,55 @@ classes:
       evidenceCode: 
         annotations: 
           rank: 1
-        description: "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code"
+        description: The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)
+        exact_mappings: 
+          - FHIR:Condition.evidence.code
         inlined: true
         range: OntologyClass
+        see_also: 
+          - http://purl.obolibrary.org/obo/eco.owl
       reference: 
         annotations: 
           rank: 2
-        description: "FHIR mapping: Condition.evidence.detail"
+        description: ''
+        exact_mappings: 
+          - FHIR:Condition.evidence.detail
         inlined: true
         range: ExternalReference
-    description: "FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)"
+    description: ''
+    exact_mappings: 
+      - FHIR:Condition.evidence
+    see_also: 
+      - https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
   ExternalReference: 
     attributes: 
       description: 
         annotations: 
           rank: 3
-        description: "Human readable title or display string for the reference FHIR mapping: Reference.display"
+        description: Human readable title or display string for the reference
+        exact_mappings: 
+          - FHIR:Reference.display
         range: string
       id: 
         annotations: 
           percent_encoded: true
           rank: 1
-        description: "e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier"
+        description: e.g. ISBN, PMID:123456, DOI:...,
+        exact_mappings: 
+          - FHIR:Reference.identifier
         range: string
       reference: 
         annotations: 
           rank: 2
-        description: A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field FHIR mapping Reference.reference
+        description: A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field
+        exact_mappings: 
+          - FHIR:Reference.reference
         range: string
-    description: "FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)"
+    description: ''
+    exact_mappings: 
+      - FHIR:Reference
+    see_also: 
+      - https://www.hl7.org/fhir/references.html
   File: 
     attributes: 
       fileAttributes: 
@@ -88,7 +115,12 @@ classes:
       uri: 
         annotations: 
           rank: 1
-        description: URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
+        description: URI for the file
+        examples: 
+          - 
+            value: file://data/genomes/file1.vcf.gz
+          - 
+            value: https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
         range: string
     description: ''
   GestationalAge: 
@@ -105,32 +137,58 @@ classes:
         range: integer
     description: ''
   OntologyClass: 
+    aliases: 
+      - term
+      - concept
     attributes: 
       id: 
         annotations: 
           rank: 1
-        description: a CURIE-style identifier e.g. HP:0100024, MP:0001284, UBERON:0001690. This is the primary key for the ontology class REQUIRED!
+        description: a CURIE-style identifier. This is the primary key for the ontology class
+        examples: 
+          - 
+            value: HP:0100024
+          - 
+            value: MP:0001284
+          - 
+            value: UBERON:0001690
         identifier: true
         range: string
         required: true
       label: 
+        aliases: 
+          - name
         annotations: 
           rank: 2
-        description: class label, aka name. E.g. "Abnormality of cardiovascular system"
+        description: class label, aka name.
+        examples: 
+          - 
+            value: Abnormality of cardiovascular system
         range: string
-    description: "A class (aka term, concept) in an ontology. FHIR mapping: CodeableConcept (http://www.hl7.org/fhir/datatypes.html#CodeableConcept) see also Coding (http://www.hl7.org/fhir/datatypes.html#Coding)"
+    description: A class (aka term, concept) in an ontology.
+    exact_mappings: 
+      - FHIR:CodeableConcept
+    related_mappings: 
+      - FHIR:Coding
+    see_also: 
+      - http://www.hl7.org/fhir/datatypes.html#CodeableConcept
+      - http://www.hl7.org/fhir/datatypes.html#Coding
   Procedure: 
     attributes: 
       bodySite: 
         annotations: 
           rank: 2
-        description: "FHIR mapping: Procedure.bodySite"
+        description: ''
+        exact_mappings: 
+          - FHIR:Procedure.bodySite
         inlined: true
         range: OntologyClass
       code: 
         annotations: 
           rank: 1
-        description: "FHIR mapping: Procedure.code"
+        description: ''
+        exact_mappings: 
+          - FHIR:Procedure.code
         inlined: true
         range: OntologyClass
       performed: 
@@ -139,7 +197,11 @@ classes:
         description: When the procedure was performed.
         inlined: true
         range: TimeElement
-    description: "A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {\"code\":{\"NCIT:C51585\": \"Biopsy of Soft Palate\"}} {\"code\":{\"NCIT:C28743\": \"Punch Biopsy\"}, \"body_site\":{\"UBERON:0003403\": \"skin of forearm\"}} - a punch biopsy of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)"
+    description: "A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {\"code\":{\"NCIT:C51585\": \"Biopsy of Soft Palate\"}} {\"code\":{\"NCIT:C28743\": \"Punch Biopsy\"}, \"body_site\":{\"UBERON:0003403\": \"skin of forearm\"}} - a punch biopsy of the skin from the forearm"
+    exact_mappings: 
+      - FHIR:Procedure
+    see_also: 
+      - https://www.hl7.org/fhir/procedure.html
   TimeElement: 
     attributes: 
       age: 
@@ -228,6 +290,8 @@ imports:
   - timestamp
 name: base
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -236,7 +300,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   base: https://w3id.org/linkml/phenopackets/base/
   linkml: https://w3id.org/linkml/
 slots: {}

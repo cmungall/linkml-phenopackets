@@ -2,6 +2,7 @@
    "@context": {
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "ARGO": "https://docs.icgc-argo.org/dictionary/",
+      "FHIR": "http://hl7.org/fhir/",
       "GENO": {
          "@id": "http://purl.obolibrary.org/obo/GENO_",
          "@prefix": true
@@ -29,7 +30,6 @@
          "@prefix": true
       },
       "any": "https://w3id.org/linkml/phenopackets/any/",
-      "argo": "https://docs.icgc-argo.org/dictionary/",
       "base": "https://w3id.org/linkml/phenopackets/base/",
       "biosample": "https://w3id.org/linkml/phenopackets/biosample/",
       "disease": {

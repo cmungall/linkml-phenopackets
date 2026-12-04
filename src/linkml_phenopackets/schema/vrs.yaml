@@ -847,6 +847,8 @@ imports:
   - linkml:types
 name: vrs
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -855,7 +857,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   vrs: https://w3id.org/linkml/phenopackets/vrs/
 slots: {}

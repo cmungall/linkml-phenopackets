@@ -9,7 +9,9 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: Person
-    description: https://software.broadinstitute.org/gatk/documentation/article?id=11016
+    description: ''
+    see_also: 
+      - https://software.broadinstitute.org/gatk/documentation/article?id=11016
   Person: 
     attributes: 
       affectedStatus: 
@@ -67,6 +69,8 @@ imports:
   - individual
 name: pedigree
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -75,7 +79,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   pedigree: https://w3id.org/linkml/phenopackets/pedigree/
 slots: {}

@@ -55,6 +55,36 @@ in the schema, with its documentation, and the generated modules may not define 
 construct is translated. `make test` also generates the Python classes and the JSON Schema again, and fails when they differ from
 the ones in the repository.
 
+### What is taken from the comments
+
+A comment in phenopacket-schema is more than a description. It also gives mappings, links, examples and the
+requirement level of a field, each in a fixed form and nearly always on a line of its own. LinkML has a slot for
+each of these, so a line in one of these forms is taken out of the description:
+
+| In the comment | In the schema |
+|---|---|
+| `REQUIRED`, `OPTIONAL` | `required: true` for `REQUIRED`. An attribute is optional without it |
+| `FHIR mapping: Condition.onset` | a mapping to `FHIR:Condition.onset`. A link behind it is in `see_also` |
+| `ARGO mapping donor::vital_status` | a mapping to `ARGO:donor.vital_status` |
+| a link on a line of its own, or `See <link>` | `see_also` |
+| `e.g. HP:0100024, MP:0001284` | `examples`, when what follows are values of the attribute |
+| a `Note ...` or `*CAUTION* ...` that ends the description | `comments` |
+
+Every other line stays in the description, so an example that is written in words (`e.g. Amplified DNA, ctDNA`)
+is still there. Two things are copied, and stay in the description as well: a link within a sentence (`see_also`),
+and another name of the element, as in `(aka term, concept)` (`aliases`).
+
+- **Mappings.** The only mapping of an element to FHIR or to ARGO is in `exact_mappings`. When a comment gives
+  several, each of them covers a part of the element, and they are in `narrow_mappings`: the TNM finding of a
+  biosample maps to the T, N and M categories of ARGO. A mapping that the comment qualifies (`Condition or
+  Observation`, `see also Coding`, or a remark behind it) is in `related_mappings`, and the remark is kept as a
+  comment. So is a mapping that cannot be written as a CURIE.
+- **Examples.** An example of an ontology class has the CURIE as its `value`, the label as its `description`, and
+  the class itself as its `object`. The documentation shows the value, and the JSON Schema gets the object, which
+  is what is valid there.
+- **Other comments.** Only the comment that documents an element is treated this way. The comments around it are
+  `comments`, as they are written. The comments of Google's `Timestamp` and `Any` are descriptions as they are.
+
 ### Differences from protobuf
 
 The schema describes a phenopacket as it is written in JSON or YAML: attributes are named after the JSON names

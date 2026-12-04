@@ -63,6 +63,7 @@ version = None
 
 # Namespaces
 ARGO = CurieNamespace('ARGO', 'https://docs.icgc-argo.org/dictionary/')
+FHIR = CurieNamespace('FHIR', 'http://hl7.org/fhir/')
 GENO = CurieNamespace('GENO', 'http://purl.obolibrary.org/obo/GENO_')
 HP = CurieNamespace('HP', 'http://purl.obolibrary.org/obo/HP_')
 LOINC = CurieNamespace('LOINC', 'https://loinc.org/')
@@ -72,7 +73,6 @@ UBERON = CurieNamespace('UBERON', 'http://purl.obolibrary.org/obo/UBERON_')
 UCUM = CurieNamespace('UCUM', 'http://unitsofmeasure.org/')
 UO = CurieNamespace('UO', 'http://purl.obolibrary.org/obo/UO_')
 ANY_NS = CurieNamespace('any', 'https://w3id.org/linkml/phenopackets/any/')
-ARGO = CurieNamespace('argo', 'https://docs.icgc-argo.org/dictionary/')
 BASE = CurieNamespace('base', 'https://w3id.org/linkml/phenopackets/base/')
 BIOSAMPLE = CurieNamespace('biosample', 'https://w3id.org/linkml/phenopackets/biosample/')
 DISEASE = CurieNamespace('disease', 'https://w3id.org/linkml/phenopackets/disease/')
@@ -148,7 +148,6 @@ class Family(YAMLRoot):
     """
     Phenotype, sample and pedigree data required for a genomic diagnosis. Equivalent to the Genomics England
     InterpretationRequestRD
-    https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -266,8 +265,7 @@ class Phenopacket(YAMLRoot):
 @dataclass(repr=False)
 class Age(YAMLRoot):
     """
-    See http://build.fhir.org/datatypes and http://build.fhir.org/condition-definitions.html#Condition.onset_x_ In
-    FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/
+    In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -337,9 +335,6 @@ class DictionaryEntry(YAMLRoot):
 
 @dataclass(repr=False)
 class Evidence(YAMLRoot):
-    """
-    FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["Evidence"]
@@ -362,9 +357,6 @@ class Evidence(YAMLRoot):
 
 @dataclass(repr=False)
 class ExternalReference(YAMLRoot):
-    """
-    FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["ExternalReference"]
@@ -438,9 +430,7 @@ class GestationalAge(YAMLRoot):
 @dataclass(repr=False)
 class OntologyClass(YAMLRoot):
     """
-    A class (aka term, concept) in an ontology. FHIR mapping: CodeableConcept
-    (http://www.hl7.org/fhir/datatypes.html#CodeableConcept) see also Coding
-    (http://www.hl7.org/fhir/datatypes.html#Coding)
+    A class (aka term, concept) in an ontology.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -470,8 +460,7 @@ class Procedure(YAMLRoot):
     A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the
     body site should be used. In cases where this is not possible, the body site should be indicated using a separate
     ontology class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743": "Punch Biopsy"},
-    "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm FHIR mapping:
-    Procedure (https://www.hl7.org/fhir/procedure.html)
+    "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -564,8 +553,7 @@ class Biosample(YAMLRoot):
     proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples
     would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction
     from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g.
-    genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen
-    (http://www.hl7.org/fhir/specimen.html).
+    genomic array as well as RNA-seq experiments) may refer to the same Biosample.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -737,8 +725,7 @@ class Diagnosis(YAMLRoot):
 @dataclass(repr=False)
 class GenomicInterpretation(YAMLRoot):
     """
-    A statement about the contribution of a genomic element towards the observed phenotype. Note that this does not
-    intend to encode any knowledge or results of specific computations.
+    A statement about the contribution of a genomic element towards the observed phenotype.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -827,8 +814,7 @@ class VariantInterpretation(YAMLRoot):
 @dataclass(repr=False)
 class Individual(YAMLRoot):
     """
-    An individual (or subject) typically corresponds to an individual human or another organism. FHIR mapping: Patient
-    (https://www.hl7.org/fhir/patient.html).
+    An individual (or subject) typically corresponds to an individual human or another organism.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -930,9 +916,6 @@ class ComplexValue(YAMLRoot):
 
 @dataclass(repr=False)
 class Measurement(YAMLRoot):
-    """
-    FHIR mapping: Observation (https://www.hl7.org/fhir/observation.html)
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["Measurement"]
@@ -1310,7 +1293,7 @@ class MetaData(YAMLRoot):
 class Resource(YAMLRoot):
     """
     Description of an external resource used for referencing an object. For example the resource may be an ontology
-    such as the HPO or SNOMED. FHIR mapping: CodeSystem (http://www.hl7.org/fhir/codesystem.html)
+    such as the HPO or SNOMED.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1382,9 +1365,6 @@ class Update(YAMLRoot):
 
 @dataclass(repr=False)
 class Pedigree(YAMLRoot):
-    """
-    https://software.broadinstitute.org/gatk/documentation/article?id=11016
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = PEDIGREE["Pedigree"]
@@ -1444,8 +1424,7 @@ class Person(YAMLRoot):
 class PhenotypicFeature(YAMLRoot):
     """
     An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers
-    and frequency FHIR mapping: Condition (https://www.hl7.org/fhir/condition.html) or Observation
-    (https://www.hl7.org/fhir/observation.html)
+    and frequency
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -1551,9 +1530,6 @@ class Timestamp(YAMLRoot):
 
 @dataclass(repr=False)
 class Expression(YAMLRoot):
-    """
-    https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["Expression"]
@@ -1580,9 +1556,6 @@ class Expression(YAMLRoot):
 
 @dataclass(repr=False)
 class Extension(YAMLRoot):
-    """
-    https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["Extension"]
@@ -1606,9 +1579,6 @@ class Extension(YAMLRoot):
 
 @dataclass(repr=False)
 class GeneDescriptor(YAMLRoot):
-    """
-    https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor
-    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["GeneDescriptor"]
@@ -2696,8 +2666,7 @@ class KaryotypicSex(EnumDefinitionImpl):
 
 class Sex(EnumDefinitionImpl):
     """
-    Sex of an individual FHIR mapping: AdministrativeGender
-    (https://www.hl7.org/fhir/codesystem-administrative-gender.html)
+    Sex of an individual
     """
     UNKNOWN_SEX = PermissibleValue(
         text="UNKNOWN_SEX",
@@ -2714,7 +2683,7 @@ class Sex(EnumDefinitionImpl):
 
     _defn = EnumDefinition(
         name="Sex",
-        description="""Sex of an individual FHIR mapping: AdministrativeGender (https://www.hl7.org/fhir/codesystem-administrative-gender.html)""",
+        description="Sex of an individual",
     )
 
 class Status(EnumDefinitionImpl):

@@ -15,7 +15,22 @@ classes:
       assay: 
         annotations: 
           rank: 2
-        description: "An ontology class which describes the assay used to produce the measurement. For example \"body temperature\" (CMO:0000015) or \"Platelets [#/volume] in Blood\" (LOINC:26515-7) FHIR mapping: Observation.code"
+        description: An ontology class which describes the assay used to produce the measurement.
+        exact_mappings: 
+          - FHIR:Observation.code
+        examples: 
+          - 
+            description: body temperature
+            object: 
+              id: CMO:0000015
+              label: body temperature
+            value: CMO:0000015
+          - 
+            description: Platelets [#/volume] in Blood
+            object: 
+              id: LOINC:26515-7
+              label: Platelets [#/volume] in Blood
+            value: LOINC:26515-7
         inlined: true
         range: OntologyClass
       complexValue: 
@@ -26,7 +41,9 @@ classes:
       description: 
         annotations: 
           rank: 1
-        description: Free-text description of the feature. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.
+        comments: 
+          - Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.
+        description: Free-text description of the feature.
         range: string
       procedure: 
         annotations: 
@@ -44,7 +61,9 @@ classes:
           rank: 3
         description: ''
         range: Value
-    description: "FHIR mapping: Observation (https://www.hl7.org/fhir/observation.html)"
+    description: ''
+    exact_mappings: 
+      - FHIR:Observation
     rules: 
       - 
         annotations: 
@@ -63,6 +82,8 @@ classes:
               slot_conditions: 
                 complexValue: 
                   required: true
+    see_also: 
+      - https://www.hl7.org/fhir/observation.html
   Quantity: 
     attributes: 
       referenceRange: 
@@ -76,6 +97,8 @@ classes:
         description: For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo
         inlined: true
         range: OntologyClass
+        see_also: 
+          - https://www.ebi.ac.uk/ols/ontologies/uo
       value: 
         annotations: 
           rank: 2
@@ -153,6 +176,8 @@ imports:
   - base
 name: measurement
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -161,7 +186,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   measurement: https://w3id.org/linkml/phenopackets/measurement/
 slots: {}

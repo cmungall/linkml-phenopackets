@@ -10,7 +10,9 @@ classes:
       createdBy: 
         annotations: 
           rank: 2
-        description: some kind of identifier for the contributor/ program ARGO sample_registration::program_id
+        description: some kind of identifier for the contributor/ program
+        exact_mappings: 
+          - ARGO:sample_registration.program_id
         range: string
       externalReferences: 
         annotations: 
@@ -50,13 +52,26 @@ classes:
         annotations: 
           percent_encoded: true
           rank: 1
-        description: "for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Examples: hp, go, mp, mondo Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org"
+        description: for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org
+        examples: 
+          - 
+            value: hp
+          - 
+            value: go
+          - 
+            value: mp
+          - 
+            value: mondo
         range: string
+        see_also: 
+          - http://obofoundry.org
       iriPrefix: 
         annotations: 
           rank: 6
         description: "Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828"
         range: string
+        see_also: 
+          - https://github.com/prefixcommons/curie-util
       name: 
         annotations: 
           rank: 2
@@ -65,36 +80,55 @@ classes:
       namespacePrefix: 
         annotations: 
           rank: 5
-        description: The prefix used in the CURIE of an OntologyClass e.g. HP, MP, ECO For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI
+        description: The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI
+        examples: 
+          - 
+            value: HP
+          - 
+            value: MP
+          - 
+            value: ECO
         range: string
       url: 
         annotations: 
           rank: 3
-        description: For OBO ontologies, this should always be the PURL, e.g. http://purl.obolibrary.org/obo/hp.owl, http://purl.obolibrary.org/obo/hp.obo
+        description: For OBO ontologies, this should always be the PURL
+        examples: 
+          - 
+            value: http://purl.obolibrary.org/obo/hp.owl
+          - 
+            value: http://purl.obolibrary.org/obo/hp.obo
         range: string
       version: 
         annotations: 
           rank: 4
         description: for OBO ontologies, this should be the versionIRI
         range: string
-    description: "Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED. FHIR mapping: CodeSystem (http://www.hl7.org/fhir/codesystem.html)"
+    description: Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED.
+    exact_mappings: 
+      - FHIR:CodeSystem
+    see_also: 
+      - http://www.hl7.org/fhir/codesystem.html
   Update: 
     attributes: 
       comment: 
         annotations: 
           rank: 3
-        description: Textual comment about the changes made to the content and/or reason for the update. OPTIONAL
+        description: Textual comment about the changes made to the content and/or reason for the update.
         range: string
       timestamp: 
         annotations: 
           rank: 1
-        description: ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED
+        description: ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ
+        examples: 
+          - 
+            value: '2007-12-03T10:15:30.00Z'
         range: string
         required: true
       updatedBy: 
         annotations: 
           rank: 2
-        description: Information about the person/organisation/network that has updated the phenopacket. OPTIONAL
+        description: Information about the person/organisation/network that has updated the phenopacket.
         range: string
     description: Information about when an update to a record occurred, who or what made the update and any pertinent information regarding the content and/or reason for the update
 default_prefix: meta_data
@@ -108,6 +142,8 @@ imports:
   - base
 name: meta_data
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -116,7 +152,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   meta_data: https://w3id.org/linkml/phenopackets/meta_data/
 slots: {}
