@@ -15,7 +15,20 @@ classes:
       diagnosticMarkers: 
         annotations: 
           rank: 16
-        description: Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)
+        description: Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).
+        examples: 
+          - 
+            description: HER2/Neu Positive
+            object: 
+              id: NCIT:C68748
+              label: HER2/Neu Positive
+            value: NCIT:C68748
+          - 
+            description: Human Papillomavirus-18 Positive
+            object: 
+              id: NCIT:C131711
+              label: Human Papillomavirus-18 Positive
+            value: NCIT:C131711
         inlined_as_list: true
         multivalued: true
         range: OntologyClass
@@ -29,7 +42,7 @@ classes:
       histologicalDiagnosis: 
         annotations: 
           rank: 11
-        description: This is the pathologist’s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist’s findings. Normal samples would be tagged with the term "NCIT:C38757", "Negative Finding" ARGO mapping specimen::tumour_histological_type
+        description: This is the pathologist’s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist’s findings. Normal samples would be tagged with the term "NCIT:C38757", "Negative Finding"
         exact_mappings: 
           - ARGO:specimen.tumour_histological_type
         inlined: true
@@ -38,21 +51,21 @@ classes:
         annotations: 
           percent_encoded: true
           rank: 1
-        description: The Biosample id This is unique in the context of the server instance. ARGO mapping specimen::submitter_specimen_id
+        description: The Biosample id This is unique in the context of the server instance.
         exact_mappings: 
           - ARGO:specimen.submitter_specimen_id
         range: string
       individualId: 
         annotations: 
           rank: 2
-        description: The id of the individual this biosample was derived from. ARGO mapping specimen::submitter_donor_id
+        description: The id of the individual this biosample was derived from.
         exact_mappings: 
           - ARGO:specimen.submitter_donor_id
         range: string
       materialSample: 
         annotations: 
           rank: 19
-        description: "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation"
+        description: "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)"
         exact_mappings: 
           - ARGO:sample_registration.tumour_normal_designation
         inlined: true
@@ -67,19 +80,22 @@ classes:
       pathologicalStage: 
         annotations: 
           rank: 14
-        description: ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping specimen::pathological_stage_group
-        exact_mappings: 
-          - ARGO:specimen.pathological_tumour_staging_system
+        description: ''
         inlined: true
+        narrow_mappings: 
+          - ARGO:specimen.pathological_tumour_staging_system
+          - ARGO:specimen.pathological_stage_group
         range: OntologyClass
       pathologicalTnmFinding: 
         annotations: 
           rank: 15
-        description: ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category ARGO mapping specimen::pathological_m_category
-        exact_mappings: 
-          - ARGO:specimen.pathological_t_category
+        description: ''
         inlined_as_list: true
         multivalued: true
+        narrow_mappings: 
+          - ARGO:specimen.pathological_t_category
+          - ARGO:specimen.pathological_n_category
+          - ARGO:specimen.pathological_m_category
         range: OntologyClass
       phenotypicFeatures: 
         annotations: 
@@ -91,14 +107,18 @@ classes:
       procedure: 
         annotations: 
           rank: 17
-        description: Clinical procedure performed on the subject in order to extract the biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
-        exact_mappings: 
-          - ARGO:specimen.specimen_anatomic_location
+        comments: 
+          - ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site
+          - ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
+        description: Clinical procedure performed on the subject in order to extract the biosample.
         range: Procedure
+        related_mappings: 
+          - ARGO:specimen.specimen_anatomic_location
+          - ARGO:specimen.specimen_acquisition_interval
       sampleProcessing: 
         annotations: 
           rank: 20
-        description: Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing
+        description: Field to represent how the sample was processed.
         exact_mappings: 
           - ARGO:specimen.specimen_processing
         inlined: true
@@ -106,7 +126,7 @@ classes:
       sampleStorage: 
         annotations: 
           rank: 21
-        description: Field to represent how the sample was stored ARGO mapping specimen::specimen_storage
+        description: Field to represent how the sample was stored
         exact_mappings: 
           - ARGO:specimen.specimen_storage
         inlined: true
@@ -114,7 +134,7 @@ classes:
       sampleType: 
         annotations: 
           rank: 6
-        description: Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type
+        description: Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...
         exact_mappings: 
           - ARGO:sample_registration.sample_type
         inlined: true
@@ -122,29 +142,41 @@ classes:
       sampledTissue: 
         annotations: 
           rank: 5
-        description: "UBERON class describing the tissue from which the specimen was collected. PDX-MI mapping: 'Specimen tumor tissue' FHIR mapping: Specimen.type ARGO mapping sample_registration::specimen_tissue_source"
+        comments: 
+          - "PDX-MI mapping: 'Specimen tumor tissue'"
+        description: UBERON class describing the tissue from which the specimen was collected.
         exact_mappings: 
+          - FHIR:Specimen.type
           - ARGO:sample_registration.specimen_tissue_source
         inlined: true
         range: OntologyClass
       taxonomy: 
         annotations: 
           rank: 9
-        description: NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606
+        description: NCBI taxonomic identifier (NCBITaxon) of the sample
+        examples: 
+          - 
+            object: 
+              id: NCBITaxon:9606
+            value: NCBITaxon:9606
         inlined: true
         range: OntologyClass
       timeOfCollection: 
         annotations: 
           rank: 10
-        description: An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes
+        description: An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.
         inlined: true
         range: TimeElement
+        see_also: 
+          - http://build.fhir.org/datatypes
       tumorGrade: 
         annotations: 
           rank: 13
-        description: Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
+        description: Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent
         inlined: true
         range: OntologyClass
+        see_also: 
+          - https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
       tumorProgression: 
         annotations: 
           rank: 12
@@ -153,7 +185,11 @@ classes:
         range: OntologyClass
     comments: 
       - biosamples SAMN08666232 Human Cell Atlas
-    description: "A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html)."
+    description: A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.
+    exact_mappings: 
+      - FHIR:Specimen
+    see_also: 
+      - http://www.hl7.org/fhir/specimen.html
 default_prefix: biosample
 description: Automatic translation of phenopackets protobuf to LinkML.
 enums: {}
@@ -166,6 +202,8 @@ imports:
   - phenotypic_feature
 name: biosample
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -174,7 +212,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   biosample: https://w3id.org/linkml/phenopackets/biosample/
   linkml: https://w3id.org/linkml/
 slots: {}

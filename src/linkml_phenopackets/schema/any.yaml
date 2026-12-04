@@ -22,6 +22,8 @@ imports:
   - linkml:types
 name: any
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -31,7 +33,6 @@ prefixes:
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
   any: https://w3id.org/linkml/phenopackets/any/
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
 slots: {}
 

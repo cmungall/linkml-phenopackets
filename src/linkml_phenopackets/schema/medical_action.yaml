@@ -25,7 +25,7 @@ classes:
       adverseEvents: 
         annotations: 
           rank: 8
-        description: ARGO mapping treatment::adverse_events
+        description: ''
         exact_mappings: 
           - ARGO:treatment.adverse_events
         inlined_as_list: true
@@ -44,7 +44,7 @@ classes:
       responseToTreatment: 
         annotations: 
           rank: 7
-        description: ARGO mapping treatment::response_to_treatment
+        description: ''
         exact_mappings: 
           - ARGO:treatment.response_to_treatment
         inlined: true
@@ -62,7 +62,7 @@ classes:
       treatmentIntent: 
         annotations: 
           rank: 6
-        description: Whether the intention of the treatment was curative, palliative, ARGO mapping treatment::treatment_intent
+        description: Whether the intention of the treatment was curative, palliative,
         exact_mappings: 
           - ARGO:treatment.treatment_intent
         inlined: true
@@ -70,13 +70,15 @@ classes:
       treatmentTarget: 
         annotations: 
           rank: 5
-        description: The condition or disease that this treatment was intended to address. FHIR mapping Procedure::reasonCode
+        description: The condition or disease that this treatment was intended to address.
+        exact_mappings: 
+          - FHIR:Procedure.reasonCode
         inlined: true
         range: OntologyClass
       treatmentTerminationReason: 
         annotations: 
           rank: 9
-        description: ARGO mapping treatment::treatment_outcome
+        description: ''
         exact_mappings: 
           - ARGO:treatment.treatment_outcome
         inlined: true
@@ -88,7 +90,8 @@ classes:
       - 
         annotations: 
           oneof: action
-        description: ARGO mapping treatment::treatment_type
+        exact_mappings: 
+          - ARGO:treatment.treatment_type
         postconditions: 
           exactly_one_of: 
             - 
@@ -112,7 +115,7 @@ classes:
       bodySite: 
         annotations: 
           rank: 2
-        description: The anatomical site where radiation therapy was administered. REQUIRED. ARGO mapping radiation::anatomical_site_irradiated
+        description: The anatomical site where radiation therapy was administered.
         exact_mappings: 
           - ARGO:radiation.anatomical_site_irradiated
         inlined: true
@@ -121,7 +124,7 @@ classes:
       dosage: 
         annotations: 
           rank: 3
-        description: The total dose given in units of Gray (Gy). REQUIRED. ARGO mapping radiation::radiation_therapy_dosage
+        description: The total dose given in units of Gray (Gy).
         exact_mappings: 
           - ARGO:radiation.radiation_therapy_dosage
         range: integer
@@ -129,7 +132,7 @@ classes:
       fractions: 
         annotations: 
           rank: 4
-        description: The total number of fractions delivered as part of treatment. REQUIRED. ARGO mapping radiation::radiation_therapy_fractions
+        description: The total number of fractions delivered as part of treatment.
         exact_mappings: 
           - ARGO:radiation.radiation_therapy_fractions
         range: integer
@@ -137,7 +140,7 @@ classes:
       modality: 
         annotations: 
           rank: 1
-        description: The modality of radiation therapy (e.g., electron, photon,…). REQUIRED. ARGO mapping radiation::radiation_therapy_modality
+        description: The modality of radiation therapy (e.g., electron, photon,…).
         exact_mappings: 
           - ARGO:radiation.radiation_therapy_modality
         inlined: true
@@ -182,7 +185,6 @@ classes:
       - 
         annotations: 
           oneof: identifier
-        description: https://ctep.cancer.gov/protocolDevelopment/policies_nomenclature.htm
         postconditions: 
           exactly_one_of: 
             - 
@@ -193,6 +195,8 @@ classes:
               slot_conditions: 
                 ontologyClass: 
                   required: true
+        see_also: 
+          - https://ctep.cancer.gov/protocolDevelopment/policies_nomenclature.htm
   Treatment: 
     attributes: 
       agent: 
@@ -204,7 +208,7 @@ classes:
       cumulativeDose: 
         annotations: 
           rank: 5
-        description: ARGO mapping chemotherapy::cumulative_drug_dosage
+        description: ''
         exact_mappings: 
           - ARGO:chemotherapy.cumulative_drug_dosage
         range: Quantity
@@ -275,6 +279,8 @@ imports:
   - measurement
 name: medical_action
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -283,7 +289,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   linkml: https://w3id.org/linkml/
   medical_action: https://w3id.org/linkml/phenopackets/medical_action/
 slots: {}

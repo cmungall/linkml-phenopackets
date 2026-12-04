@@ -39,7 +39,9 @@ classes:
           rank: 4
         description: ''
         range: VariantInterpretation
-    description: A statement about the contribution of a genomic element towards the observed phenotype. Note that this does not intend to encode any knowledge or results of specific computations.
+    comments: 
+      - Note that this does not intend to encode any knowledge or results of specific computations.
+    description: A statement about the contribution of a genomic element towards the observed phenotype.
     rules: 
       - 
         annotations: 
@@ -195,6 +197,8 @@ imports:
   - vrsatile
 name: interpretation
 prefixes: 
+  ARGO: https://docs.icgc-argo.org/dictionary/
+  FHIR: http://hl7.org/fhir/
   GENO: http://purl.obolibrary.org/obo/GENO_
   HP: http://purl.obolibrary.org/obo/HP_
   LOINC: https://loinc.org/
@@ -203,7 +207,6 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   UCUM: http://unitsofmeasure.org/
   UO: http://purl.obolibrary.org/obo/UO_
-  argo: https://docs.icgc-argo.org/dictionary/
   interpretation: https://w3id.org/linkml/phenopackets/interpretation/
   linkml: https://w3id.org/linkml/
 slots: {}
