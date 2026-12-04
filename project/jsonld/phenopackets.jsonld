@@ -25,6 +25,14 @@
   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
   "prefixes": [
     {
+      "prefix_prefix": "ARGO",
+      "prefix_reference": "https://docs.icgc-argo.org/dictionary/"
+    },
+    {
+      "prefix_prefix": "FHIR",
+      "prefix_reference": "http://hl7.org/fhir/"
+    },
+    {
       "prefix_prefix": "GENO",
       "prefix_reference": "http://purl.obolibrary.org/obo/GENO_"
     },
@@ -55,10 +63,6 @@
     {
       "prefix_prefix": "UO",
       "prefix_reference": "http://purl.obolibrary.org/obo/UO_"
-    },
-    {
-      "prefix_prefix": "argo",
-      "prefix_reference": "https://docs.icgc-argo.org/dictionary/"
     },
     {
       "prefix_prefix": "linkml",
@@ -890,8 +894,14 @@
     {
       "name": "Sex",
       "definition_uri": "https://w3id.org/linkml/phenopackets/individual/Sex",
-      "description": "Sex of an individual FHIR mapping: AdministrativeGender (https://www.hl7.org/fhir/codesystem-administrative-gender.html)",
+      "description": "Sex of an individual",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
+      "see_also": [
+        "https://www.hl7.org/fhir/codesystem-administrative-gender.html"
+      ],
+      "exact_mappings": [
+        "FHIR:AdministrativeGender"
+      ],
       "permissible_values": [
         {
           "text": "UNKNOWN_SEX",
@@ -1906,7 +1916,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+      "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenopackets",
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenopackets/metaData",
       "alias": "metaData",
@@ -1997,7 +2007,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+      "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenopackets",
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenopackets/metaData",
       "alias": "metaData",
@@ -2250,7 +2260,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+      "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenopackets",
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenopackets/metaData",
       "alias": "metaData",
@@ -2318,7 +2328,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals. e.g. P40Y10M05D)",
+      "description": "The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals.",
+      "examples": [
+        {
+          "value": "P40Y10M05D",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/iso8601duration",
       "alias": "iso8601duration",
@@ -2424,8 +2440,14 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code",
+      "description": "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "http://purl.obolibrary.org/obo/eco.owl"
+      ],
+      "exact_mappings": [
+        "http://hl7.org/fhir/Condition.evidence.code"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/evidenceCode",
       "alias": "evidenceCode",
       "owner": "Evidence",
@@ -2445,8 +2467,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "FHIR mapping: Condition.evidence.detail",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Condition.evidence.detail"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/reference",
       "alias": "reference",
       "owner": "Evidence",
@@ -2467,8 +2492,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Human readable title or display string for the reference FHIR mapping: Reference.display",
+      "description": "Human readable title or display string for the reference",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Reference.display"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/description",
       "alias": "description",
       "owner": "ExternalReference",
@@ -2492,8 +2520,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier",
+      "description": "e.g. ISBN, PMID:123456, DOI:...,",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Reference.identifier"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/id",
       "alias": "id",
       "owner": "ExternalReference",
@@ -2512,8 +2543,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field FHIR mapping Reference.reference",
+      "description": "A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Reference.reference"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/reference",
       "alias": "reference",
       "owner": "ExternalReference",
@@ -2576,7 +2610,17 @@
           "@type": "Annotation"
         }
       ],
-      "description": "URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444",
+      "description": "URI for the file",
+      "examples": [
+        {
+          "value": "file://data/genomes/file1.vcf.gz",
+          "@type": "Example"
+        },
+        {
+          "value": "https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/uri",
       "alias": "uri",
@@ -2636,7 +2680,21 @@
           "@type": "Annotation"
         }
       ],
-      "description": "a CURIE-style identifier e.g. HP:0100024, MP:0001284, UBERON:0001690. This is the primary key for the ontology class REQUIRED!",
+      "description": "a CURIE-style identifier. This is the primary key for the ontology class",
+      "examples": [
+        {
+          "value": "HP:0100024",
+          "@type": "Example"
+        },
+        {
+          "value": "MP:0001284",
+          "@type": "Example"
+        },
+        {
+          "value": "UBERON:0001690",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/id",
       "identifier": true,
@@ -2658,8 +2716,17 @@
           "@type": "Annotation"
         }
       ],
-      "description": "class label, aka name. E.g. \"Abnormality of cardiovascular system\"",
+      "description": "class label, aka name.",
+      "examples": [
+        {
+          "value": "Abnormality of cardiovascular system",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "aliases": [
+        "name"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/label",
       "alias": "label",
       "owner": "OntologyClass",
@@ -2678,8 +2745,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "FHIR mapping: Procedure.bodySite",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Procedure.bodySite"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/bodySite",
       "alias": "bodySite",
       "owner": "Procedure",
@@ -2699,8 +2769,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "FHIR mapping: Procedure.code",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Procedure.code"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/base/code",
       "alias": "code",
       "owner": "Procedure",
@@ -2951,7 +3024,27 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)",
+      "description": "Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).",
+      "examples": [
+        {
+          "value": "NCIT:C68748",
+          "description": "HER2/Neu Positive",
+          "object": {
+            "id": "NCIT:C68748",
+            "label": "HER2/Neu Positive"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "NCIT:C131711",
+          "description": "Human Papillomavirus-18 Positive",
+          "object": {
+            "id": "NCIT:C131711",
+            "label": "Human Papillomavirus-18 Positive"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/diagnosticMarkers",
       "alias": "diagnosticMarkers",
@@ -2997,7 +3090,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "This is the pathologist\u2019s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist\u2019s findings. Normal samples would be tagged with the term \"NCIT:C38757\", \"Negative Finding\" ARGO mapping specimen::tumour_histological_type",
+      "description": "This is the pathologist\u2019s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist\u2019s findings. Normal samples would be tagged with the term \"NCIT:C38757\", \"Negative Finding\"",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/specimen.tumour_histological_type"
@@ -3026,7 +3119,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The Biosample id This is unique in the context of the server instance. ARGO mapping specimen::submitter_specimen_id",
+      "description": "The Biosample id This is unique in the context of the server instance.",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/specimen.submitter_specimen_id"
@@ -3049,7 +3142,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The id of the individual this biosample was derived from. ARGO mapping specimen::submitter_donor_id",
+      "description": "The id of the individual this biosample was derived from.",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/specimen.submitter_donor_id"
@@ -3072,7 +3165,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation",
+      "description": "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/sample_registration.tumour_normal_designation"
@@ -3119,10 +3212,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping specimen::pathological_stage_group",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
-      "exact_mappings": [
-        "https://docs.icgc-argo.org/dictionary/specimen.pathological_tumour_staging_system"
+      "narrow_mappings": [
+        "https://docs.icgc-argo.org/dictionary/specimen.pathological_tumour_staging_system",
+        "https://docs.icgc-argo.org/dictionary/specimen.pathological_stage_group"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/pathologicalStage",
       "alias": "pathologicalStage",
@@ -3143,10 +3237,12 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category ARGO mapping specimen::pathological_m_category",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
-      "exact_mappings": [
-        "https://docs.icgc-argo.org/dictionary/specimen.pathological_t_category"
+      "narrow_mappings": [
+        "https://docs.icgc-argo.org/dictionary/specimen.pathological_t_category",
+        "https://docs.icgc-argo.org/dictionary/specimen.pathological_n_category",
+        "https://docs.icgc-argo.org/dictionary/specimen.pathological_m_category"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/pathologicalTnmFinding",
       "alias": "pathologicalTnmFinding",
@@ -3192,10 +3288,15 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Clinical procedure performed on the subject in order to extract the biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed",
+      "description": "Clinical procedure performed on the subject in order to extract the biosample.",
+      "comments": [
+        "ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site",
+        "ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed"
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
-      "exact_mappings": [
-        "https://docs.icgc-argo.org/dictionary/specimen.specimen_anatomic_location"
+      "related_mappings": [
+        "https://docs.icgc-argo.org/dictionary/specimen.specimen_anatomic_location",
+        "https://docs.icgc-argo.org/dictionary/specimen.specimen_acquisition_interval"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/procedure",
       "alias": "procedure",
@@ -3217,7 +3318,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing",
+      "description": "Field to represent how the sample was processed.",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/specimen.specimen_processing"
@@ -3241,7 +3342,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Field to represent how the sample was stored ARGO mapping specimen::specimen_storage",
+      "description": "Field to represent how the sample was stored",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/specimen.specimen_storage"
@@ -3265,7 +3366,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type",
+      "description": "Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/sample_registration.sample_type"
@@ -3289,9 +3390,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "UBERON class describing the tissue from which the specimen was collected. PDX-MI mapping: 'Specimen tumor tissue' FHIR mapping: Specimen.type ARGO mapping sample_registration::specimen_tissue_source",
+      "description": "UBERON class describing the tissue from which the specimen was collected.",
+      "comments": [
+        "PDX-MI mapping: 'Specimen tumor tissue'"
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "exact_mappings": [
+        "http://hl7.org/fhir/Specimen.type",
         "https://docs.icgc-argo.org/dictionary/sample_registration.specimen_tissue_source"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/sampledTissue",
@@ -3313,7 +3418,16 @@
           "@type": "Annotation"
         }
       ],
-      "description": "NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606",
+      "description": "NCBI taxonomic identifier (NCBITaxon) of the sample",
+      "examples": [
+        {
+          "value": "NCBITaxon:9606",
+          "object": {
+            "id": "NCBITaxon:9606"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/taxonomy",
       "alias": "taxonomy",
@@ -3334,8 +3448,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes",
+      "description": "An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
+      "see_also": [
+        "http://build.fhir.org/datatypes"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/timeOfCollection",
       "alias": "timeOfCollection",
       "owner": "Biosample",
@@ -3356,8 +3473,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet",
+      "description": "Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent",
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
+      "see_also": [
+        "https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/biosample/tumorGrade",
       "alias": "tumorGrade",
       "owner": "Biosample",
@@ -3398,10 +3518,15 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Cancer findings in the TNM system that is relevant to the diagnosis of cancer. See https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C48232 (Cancer TNM Finding) ARGO mapping primary_diagnosis::clinical_t_category ARGO mapping primary_diagnosis::clinical_n_category ARGO mapping primary_diagnosis::clinical_m_category",
+      "description": "Cancer findings in the TNM system that is relevant to the diagnosis of cancer. Valid values include child terms of NCIT:C48232 (Cancer TNM Finding)",
       "from_schema": "https://w3id.org/linkml/phenopackets/disease",
-      "exact_mappings": [
-        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_t_category"
+      "see_also": [
+        "https://www.cancer.gov/about-cancer/diagnosis-staging/staging"
+      ],
+      "narrow_mappings": [
+        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_t_category",
+        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_n_category",
+        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_m_category"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/disease/clinicalTnmFinding",
       "alias": "clinicalTnmFinding",
@@ -3424,10 +3549,14 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier) ARGO mapping primary_diagnosis::clinical_tumour_staging_system ARGO mapping primary_diagnosis::clinical_stage_group",
+      "description": "Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier)",
       "from_schema": "https://w3id.org/linkml/phenopackets/disease",
-      "exact_mappings": [
-        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_tumour_staging_system"
+      "see_also": [
+        "https://www.cancer.gov/about-cancer/diagnosis-staging/staging"
+      ],
+      "narrow_mappings": [
+        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_tumour_staging_system",
+        "https://docs.icgc-argo.org/dictionary/primary_diagnosis.clinical_stage_group"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/disease/diseaseStage",
       "alias": "diseaseStage",
@@ -3450,7 +3579,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Flag to indicate whether the disease was observed or not. Default is 'false', in other words the disease was observed. Therefore it is only required in cases to indicate that the disease was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'term' field. *CAUTION* It is imperative to check this field for correct interpretation of the disease!",
+      "description": "Flag to indicate whether the disease was observed or not. Default is 'false', in other words the disease was observed. Therefore it is only required in cases to indicate that the disease was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'term' field.",
+      "comments": [
+        "*CAUTION* It is imperative to check this field for correct interpretation of the disease!"
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/disease",
       "slot_uri": "https://w3id.org/linkml/phenopackets/disease/excluded",
       "alias": "excluded",
@@ -3491,9 +3623,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The onset of the disease. The values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674 FHIR mapping: Condition.onset ARGO mapping primary_diagnosis::age_at_diagnosis",
+      "description": "The onset of the disease. The values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674",
       "from_schema": "https://w3id.org/linkml/phenopackets/disease",
       "exact_mappings": [
+        "http://hl7.org/fhir/Condition.onset",
         "https://docs.icgc-argo.org/dictionary/primary_diagnosis.age_at_diagnosis"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/disease/onset",
@@ -3559,7 +3692,40 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent) ARGO mapping primary_diagnosis::submitter_primary_diagnosis_id",
+      "description": "The identifier of this disease",
+      "comments": [
+        "note these are all equivalent"
+      ],
+      "examples": [
+        {
+          "value": "MONDO:0007043",
+          "object": {
+            "id": "MONDO:0007043"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "OMIM:101600",
+          "object": {
+            "id": "OMIM:101600"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "Orphanet:710",
+          "object": {
+            "id": "Orphanet:710"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "DOID:14705",
+          "object": {
+            "id": "DOID:14705"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/disease",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/primary_diagnosis.submitter_primary_diagnosis_id"
@@ -3881,7 +4047,19 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute e.g. \"2018-03-01T00:00:00Z\" for someone born on an unknown day in March 2018 or \"2018-01-01T00:00:00Z\" for someone born on an unknown day in 2018 or empty if unknown/ not stated.",
+      "description": "The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute or empty if unknown/ not stated.",
+      "examples": [
+        {
+          "value": "2018-03-01T00:00:00Z",
+          "description": "someone born on an unknown day in March 2018",
+          "@type": "Example"
+        },
+        {
+          "value": "2018-01-01T00:00:00Z",
+          "description": "someone born on an unknown day in 2018",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "slot_uri": "https://w3id.org/linkml/phenopackets/individual/dateOfBirth",
       "alias": "dateOfBirth",
@@ -3927,7 +4105,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "An identifier for the individual. This must be unique within the record. ARGO mapping donor::submitter_donor_id",
+      "description": "An identifier for the individual. This must be unique within the record.",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/donor.submitter_donor_id"
@@ -3970,9 +4148,12 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The phenotypic sex of the individual ARGO mapping sample_registration::gender (this is complicated as ARGO only have male/female/other which maps to the phenopacket Sex field)",
+      "description": "The phenotypic sex of the individual",
+      "comments": [
+        "ARGO mapping sample_registration::gender (this is complicated as ARGO only have male/female/other which maps to the phenopacket Sex field)"
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
-      "exact_mappings": [
+      "related_mappings": [
         "https://docs.icgc-argo.org/dictionary/sample_registration.gender"
       ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/individual/sex",
@@ -3993,7 +4174,23 @@
           "@type": "Annotation"
         }
       ],
-      "description": "NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level",
+      "description": "NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level",
+      "examples": [
+        {
+          "value": "NCBITaxon:9606",
+          "object": {
+            "id": "NCBITaxon:9606"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "NCBITaxon:1337",
+          "object": {
+            "id": "NCBITaxon:1337"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "slot_uri": "https://w3id.org/linkml/phenopackets/individual/taxonomy",
       "alias": "taxonomy",
@@ -4014,8 +4211,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object. See http://build.fhir.org/datatypes",
+      "description": "An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
+      "see_also": [
+        "http://build.fhir.org/datatypes"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/individual/timeAtLastEncounter",
       "alias": "timeAtLastEncounter",
       "owner": "Individual",
@@ -4036,7 +4236,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected. ARGO mapping donor::vital_status",
+      "description": "Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected.",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/donor.vital_status"
@@ -4061,7 +4261,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping donor::cause_of_death",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/donor.cause_of_death"
@@ -4105,7 +4305,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping donor::survival_time",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/donor.survival_time"
@@ -4173,8 +4373,31 @@
           "@type": "Annotation"
         }
       ],
-      "description": "An ontology class which describes the assay used to produce the measurement. For example \"body temperature\" (CMO:0000015) or \"Platelets [#/volume] in Blood\" (LOINC:26515-7) FHIR mapping: Observation.code",
+      "description": "An ontology class which describes the assay used to produce the measurement.",
+      "examples": [
+        {
+          "value": "CMO:0000015",
+          "description": "body temperature",
+          "object": {
+            "id": "CMO:0000015",
+            "label": "body temperature"
+          },
+          "@type": "Example"
+        },
+        {
+          "value": "LOINC:26515-7",
+          "description": "Platelets [#/volume] in Blood",
+          "object": {
+            "id": "LOINC:26515-7",
+            "label": "Platelets [#/volume] in Blood"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/measurement",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Observation.code"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/measurement/assay",
       "alias": "assay",
       "owner": "Measurement",
@@ -4216,7 +4439,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Free-text description of the feature. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.",
+      "description": "Free-text description of the feature.",
+      "comments": [
+        "Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose."
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/measurement",
       "slot_uri": "https://w3id.org/linkml/phenopackets/measurement/description",
       "alias": "description",
@@ -4326,6 +4552,9 @@
       ],
       "description": "For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo",
       "from_schema": "https://w3id.org/linkml/phenopackets/measurement",
+      "see_also": [
+        "https://www.ebi.ac.uk/ols/ontologies/uo"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/measurement/unit",
       "alias": "unit",
       "owner": "Quantity",
@@ -4577,7 +4806,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping treatment::adverse_events",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/treatment.adverse_events"
@@ -4647,7 +4876,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping treatment::response_to_treatment",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/treatment.response_to_treatment"
@@ -4715,7 +4944,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Whether the intention of the treatment was curative, palliative, ARGO mapping treatment::treatment_intent",
+      "description": "Whether the intention of the treatment was curative, palliative,",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/treatment.treatment_intent"
@@ -4739,8 +4968,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The condition or disease that this treatment was intended to address. FHIR mapping Procedure::reasonCode",
+      "description": "The condition or disease that this treatment was intended to address.",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Procedure.reasonCode"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/medical_action/treatmentTarget",
       "alias": "treatmentTarget",
       "owner": "MedicalAction",
@@ -4760,7 +4992,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping treatment::treatment_outcome",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/treatment.treatment_outcome"
@@ -4784,7 +5016,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The anatomical site where radiation therapy was administered. REQUIRED. ARGO mapping radiation::anatomical_site_irradiated",
+      "description": "The anatomical site where radiation therapy was administered.",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/radiation.anatomical_site_irradiated"
@@ -4809,7 +5041,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The total dose given in units of Gray (Gy). REQUIRED. ARGO mapping radiation::radiation_therapy_dosage",
+      "description": "The total dose given in units of Gray (Gy).",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/radiation.radiation_therapy_dosage"
@@ -4833,7 +5065,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The total number of fractions delivered as part of treatment. REQUIRED. ARGO mapping radiation::radiation_therapy_fractions",
+      "description": "The total number of fractions delivered as part of treatment.",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/radiation.radiation_therapy_fractions"
@@ -4857,7 +5089,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The modality of radiation therapy (e.g., electron, photon,\u2026). REQUIRED. ARGO mapping radiation::radiation_therapy_modality",
+      "description": "The modality of radiation therapy (e.g., electron, photon,\u2026).",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/radiation.radiation_therapy_modality"
@@ -5010,7 +5242,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ARGO mapping chemotherapy::cumulative_drug_dosage",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/medical_action",
       "exact_mappings": [
         "https://docs.icgc-argo.org/dictionary/chemotherapy.cumulative_drug_dosage"
@@ -5119,8 +5351,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "some kind of identifier for the contributor/ program ARGO sample_registration::program_id",
+      "description": "some kind of identifier for the contributor/ program",
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
+      "exact_mappings": [
+        "https://docs.icgc-argo.org/dictionary/sample_registration.program_id"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/createdBy",
       "alias": "createdBy",
       "owner": "MetaData",
@@ -5253,8 +5488,29 @@
           "@type": "Annotation"
         }
       ],
-      "description": "for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Examples: hp, go, mp, mondo Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org",
+      "description": "for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org",
+      "examples": [
+        {
+          "value": "hp",
+          "@type": "Example"
+        },
+        {
+          "value": "go",
+          "@type": "Example"
+        },
+        {
+          "value": "mp",
+          "@type": "Example"
+        },
+        {
+          "value": "mondo",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
+      "see_also": [
+        "http://obofoundry.org"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/id",
       "alias": "id",
       "owner": "Resource",
@@ -5275,6 +5531,9 @@
       ],
       "description": "Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828",
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
+      "see_also": [
+        "https://github.com/prefixcommons/curie-util"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/iriPrefix",
       "alias": "iriPrefix",
       "owner": "Resource",
@@ -5313,7 +5572,21 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The prefix used in the CURIE of an OntologyClass e.g. HP, MP, ECO For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI",
+      "description": "The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI",
+      "examples": [
+        {
+          "value": "HP",
+          "@type": "Example"
+        },
+        {
+          "value": "MP",
+          "@type": "Example"
+        },
+        {
+          "value": "ECO",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/namespacePrefix",
       "alias": "namespacePrefix",
@@ -5333,7 +5606,17 @@
           "@type": "Annotation"
         }
       ],
-      "description": "For OBO ontologies, this should always be the PURL, e.g. http://purl.obolibrary.org/obo/hp.owl, http://purl.obolibrary.org/obo/hp.obo",
+      "description": "For OBO ontologies, this should always be the PURL",
+      "examples": [
+        {
+          "value": "http://purl.obolibrary.org/obo/hp.owl",
+          "@type": "Example"
+        },
+        {
+          "value": "http://purl.obolibrary.org/obo/hp.obo",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/url",
       "alias": "url",
@@ -5373,7 +5656,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Textual comment about the changes made to the content and/or reason for the update. OPTIONAL",
+      "description": "Textual comment about the changes made to the content and/or reason for the update.",
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/comment",
       "alias": "comment",
@@ -5393,7 +5676,13 @@
           "@type": "Annotation"
         }
       ],
-      "description": "ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED",
+      "description": "ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ",
+      "examples": [
+        {
+          "value": "2007-12-03T10:15:30.00Z",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/timestamp",
       "alias": "timestamp",
@@ -5414,7 +5703,7 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Information about the person/organisation/network that has updated the phenopacket. OPTIONAL",
+      "description": "Information about the person/organisation/network that has updated the phenopacket.",
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
       "slot_uri": "https://w3id.org/linkml/phenopackets/meta_data/updatedBy",
       "alias": "updatedBy",
@@ -5577,7 +5866,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Free-text description of the phenotype. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.",
+      "description": "Free-text description of the phenotype.",
+      "comments": [
+        "Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose."
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/description",
       "alias": "description",
@@ -5620,7 +5912,10 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field. *CAUTION* It is imperative to check this field for correct interpretation of the phenotype!",
+      "description": "Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field.",
+      "comments": [
+        "*CAUTION* It is imperative to check this field for correct interpretation of the phenotype!"
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/excluded",
       "alias": "excluded",
@@ -5663,8 +5958,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674 FHIR mapping: Condition.onset",
+      "description": "the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Condition.onset"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/onset",
       "alias": "onset",
       "owner": "PhenotypicFeature",
@@ -5707,8 +6005,11 @@
           "@type": "Annotation"
         }
       ],
-      "description": "Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities FHIR mapping: Condition.severity",
+      "description": "Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Condition.severity"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/severity",
       "alias": "severity",
       "owner": "PhenotypicFeature",
@@ -5728,8 +6029,22 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The primary ontology class which describes the phenotype. For example \"HP:0001363\"  \"Craniosynostosis\" FHIR mapping: Condition.identifier",
+      "description": "The primary ontology class which describes the phenotype.",
+      "examples": [
+        {
+          "value": "HP:0001363",
+          "description": "Craniosynostosis",
+          "object": {
+            "id": "HP:0001363",
+            "label": "Craniosynostosis"
+          },
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
+      "exact_mappings": [
+        "http://hl7.org/fhir/Condition.identifier"
+      ],
       "slot_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/type",
       "alias": "type",
       "owner": "PhenotypicFeature",
@@ -5972,7 +6287,17 @@
           "@type": "Annotation"
         }
       ],
-      "description": "The official gene identifier as designated by the organism gene nomenclature committee e.g. HGNC:3477 or MGI:2385071 This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor",
+      "description": "The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor",
+      "examples": [
+        {
+          "value": "HGNC:3477",
+          "@type": "Example"
+        },
+        {
+          "value": "MGI:2385071",
+          "@type": "Example"
+        }
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/vrsatile",
       "slot_uri": "https://w3id.org/linkml/phenopackets/vrsatile/valueId",
       "alias": "valueId",
@@ -8390,7 +8715,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+          "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
           "range": "MetaData",
           "required": true,
           "inlined": true,
@@ -8403,8 +8728,11 @@
     {
       "name": "Family",
       "definition_uri": "https://w3id.org/linkml/phenopackets/phenopackets/Family",
-      "description": "Phenotype, sample and pedigree data required for a genomic diagnosis. Equivalent to the Genomics England InterpretationRequestRD https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl",
+      "description": "Phenotype, sample and pedigree data required for a genomic diagnosis. Equivalent to the Genomics England InterpretationRequestRD",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenopackets",
+      "see_also": [
+        "https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl"
+      ],
       "slots": [
         "family__consanguinousParents",
         "family__files",
@@ -8471,7 +8799,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+          "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
           "range": "MetaData",
           "required": true,
           "inlined": true,
@@ -8659,7 +8987,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Structured definitions of the resources and ontologies used within the phenopacket. REQUIRED",
+          "description": "Structured definitions of the resources and ontologies used within the phenopacket.",
           "range": "MetaData",
           "required": true,
           "inlined": true,
@@ -8702,8 +9030,13 @@
     {
       "name": "Age",
       "definition_uri": "https://w3id.org/linkml/phenopackets/base/Age",
-      "description": "See http://build.fhir.org/datatypes and http://build.fhir.org/condition-definitions.html#Condition.onset_x_ In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/",
+      "description": "In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "http://build.fhir.org/datatypes",
+        "http://build.fhir.org/condition-definitions.html#Condition.onset_x_",
+        "http://unitsofmeasure.org/trac/"
+      ],
       "slots": [
         "age__iso8601duration"
       ],
@@ -8718,7 +9051,13 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals. e.g. P40Y10M05D)",
+          "description": "The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals.",
+          "examples": [
+            {
+              "value": "P40Y10M05D",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -8812,8 +9151,14 @@
     {
       "name": "Evidence",
       "definition_uri": "https://w3id.org/linkml/phenopackets/base/Evidence",
-      "description": "FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence"
+      ],
+      "exact_mappings": [
+        "FHIR:Condition.evidence"
+      ],
       "slots": [
         "evidence__evidenceCode",
         "evidence__reference"
@@ -8829,7 +9174,13 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code",
+          "description": "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)",
+          "see_also": [
+            "http://purl.obolibrary.org/obo/eco.owl"
+          ],
+          "exact_mappings": [
+            "FHIR:Condition.evidence.code"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -8843,7 +9194,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "FHIR mapping: Condition.evidence.detail",
+          "description": "",
+          "exact_mappings": [
+            "FHIR:Condition.evidence.detail"
+          ],
           "range": "ExternalReference",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -8855,8 +9209,14 @@
     {
       "name": "ExternalReference",
       "definition_uri": "https://w3id.org/linkml/phenopackets/base/ExternalReference",
-      "description": "FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "https://www.hl7.org/fhir/references.html"
+      ],
+      "exact_mappings": [
+        "FHIR:Reference"
+      ],
       "slots": [
         "externalReference__description",
         "externalReference__id",
@@ -8873,7 +9233,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Human readable title or display string for the reference FHIR mapping: Reference.display",
+          "description": "Human readable title or display string for the reference",
+          "exact_mappings": [
+            "FHIR:Reference.display"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -8891,7 +9254,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier",
+          "description": "e.g. ISBN, PMID:123456, DOI:...,",
+          "exact_mappings": [
+            "FHIR:Reference.identifier"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -8904,7 +9270,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field FHIR mapping Reference.reference",
+          "description": "A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field",
+          "exact_mappings": [
+            "FHIR:Reference.reference"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -8963,7 +9332,17 @@
               "@type": "Annotation"
             }
           ],
-          "description": "URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444",
+          "description": "URI for the file",
+          "examples": [
+            {
+              "value": "file://data/genomes/file1.vcf.gz",
+              "@type": "Example"
+            },
+            {
+              "value": "https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -9015,8 +9394,22 @@
     {
       "name": "OntologyClass",
       "definition_uri": "https://w3id.org/linkml/phenopackets/base/OntologyClass",
-      "description": "A class (aka term, concept) in an ontology. FHIR mapping: CodeableConcept (http://www.hl7.org/fhir/datatypes.html#CodeableConcept) see also Coding (http://www.hl7.org/fhir/datatypes.html#Coding)",
+      "description": "A class (aka term, concept) in an ontology.",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "http://www.hl7.org/fhir/datatypes.html#CodeableConcept",
+        "http://www.hl7.org/fhir/datatypes.html#Coding"
+      ],
+      "aliases": [
+        "term",
+        "concept"
+      ],
+      "exact_mappings": [
+        "FHIR:CodeableConcept"
+      ],
+      "related_mappings": [
+        "FHIR:Coding"
+      ],
       "slots": [
         "ontologyClass__id",
         "ontologyClass__label"
@@ -9032,7 +9425,21 @@
               "@type": "Annotation"
             }
           ],
-          "description": "a CURIE-style identifier e.g. HP:0100024, MP:0001284, UBERON:0001690. This is the primary key for the ontology class REQUIRED!",
+          "description": "a CURIE-style identifier. This is the primary key for the ontology class",
+          "examples": [
+            {
+              "value": "HP:0100024",
+              "@type": "Example"
+            },
+            {
+              "value": "MP:0001284",
+              "@type": "Example"
+            },
+            {
+              "value": "UBERON:0001690",
+              "@type": "Example"
+            }
+          ],
           "identifier": true,
           "range": "string",
           "required": true,
@@ -9047,7 +9454,16 @@
               "@type": "Annotation"
             }
           ],
-          "description": "class label, aka name. E.g. \"Abnormality of cardiovascular system\"",
+          "description": "class label, aka name.",
+          "examples": [
+            {
+              "value": "Abnormality of cardiovascular system",
+              "@type": "Example"
+            }
+          ],
+          "aliases": [
+            "name"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -9058,8 +9474,14 @@
     {
       "name": "Procedure",
       "definition_uri": "https://w3id.org/linkml/phenopackets/base/Procedure",
-      "description": "A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {\"code\":{\"NCIT:C51585\": \"Biopsy of Soft Palate\"}} {\"code\":{\"NCIT:C28743\": \"Punch Biopsy\"}, \"body_site\":{\"UBERON:0003403\": \"skin of forearm\"}} - a punch biopsy of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)",
+      "description": "A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {\"code\":{\"NCIT:C51585\": \"Biopsy of Soft Palate\"}} {\"code\":{\"NCIT:C28743\": \"Punch Biopsy\"}, \"body_site\":{\"UBERON:0003403\": \"skin of forearm\"}} - a punch biopsy of the skin from the forearm",
       "from_schema": "https://w3id.org/linkml/phenopackets/base",
+      "see_also": [
+        "https://www.hl7.org/fhir/procedure.html"
+      ],
+      "exact_mappings": [
+        "FHIR:Procedure"
+      ],
       "slots": [
         "procedure__bodySite",
         "procedure__code",
@@ -9076,7 +9498,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "FHIR mapping: Procedure.bodySite",
+          "description": "",
+          "exact_mappings": [
+            "FHIR:Procedure.bodySite"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -9090,7 +9515,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "FHIR mapping: Procedure.code",
+          "description": "",
+          "exact_mappings": [
+            "FHIR:Procedure.code"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -9333,11 +9761,17 @@
     {
       "name": "Biosample",
       "definition_uri": "https://w3id.org/linkml/phenopackets/biosample/Biosample",
-      "description": "A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).",
+      "description": "A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.",
       "comments": [
         "biosamples SAMN08666232 Human Cell Atlas"
       ],
       "from_schema": "https://w3id.org/linkml/phenopackets/biosample",
+      "see_also": [
+        "http://www.hl7.org/fhir/specimen.html"
+      ],
+      "exact_mappings": [
+        "FHIR:Specimen"
+      ],
       "slots": [
         "biosample__derivedFromId",
         "biosample__description",
@@ -9398,7 +9832,27 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)",
+          "description": "Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).",
+          "examples": [
+            {
+              "value": "NCIT:C68748",
+              "description": "HER2/Neu Positive",
+              "object": {
+                "id": "NCIT:C68748",
+                "label": "HER2/Neu Positive"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "NCIT:C131711",
+              "description": "Human Papillomavirus-18 Positive",
+              "object": {
+                "id": "NCIT:C131711",
+                "label": "Human Papillomavirus-18 Positive"
+              },
+              "@type": "Example"
+            }
+          ],
           "range": "OntologyClass",
           "multivalued": true,
           "inlined_as_list": true,
@@ -9428,7 +9882,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "This is the pathologist\u2019s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist\u2019s findings. Normal samples would be tagged with the term \"NCIT:C38757\", \"Negative Finding\" ARGO mapping specimen::tumour_histological_type",
+          "description": "This is the pathologist\u2019s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist\u2019s findings. Normal samples would be tagged with the term \"NCIT:C38757\", \"Negative Finding\"",
           "exact_mappings": [
             "ARGO:specimen.tumour_histological_type"
           ],
@@ -9450,7 +9904,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The Biosample id This is unique in the context of the server instance. ARGO mapping specimen::submitter_specimen_id",
+          "description": "The Biosample id This is unique in the context of the server instance.",
           "exact_mappings": [
             "ARGO:specimen.submitter_specimen_id"
           ],
@@ -9466,7 +9920,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The id of the individual this biosample was derived from. ARGO mapping specimen::submitter_donor_id",
+          "description": "The id of the individual this biosample was derived from.",
           "exact_mappings": [
             "ARGO:specimen.submitter_donor_id"
           ],
@@ -9482,7 +9936,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation",
+          "description": "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)",
           "exact_mappings": [
             "ARGO:sample_registration.tumour_normal_designation"
           ],
@@ -9514,9 +9968,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping specimen::pathological_stage_group",
-          "exact_mappings": [
-            "ARGO:specimen.pathological_tumour_staging_system"
+          "description": "",
+          "narrow_mappings": [
+            "ARGO:specimen.pathological_tumour_staging_system",
+            "ARGO:specimen.pathological_stage_group"
           ],
           "range": "OntologyClass",
           "inlined": true,
@@ -9531,9 +9986,11 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category ARGO mapping specimen::pathological_m_category",
-          "exact_mappings": [
-            "ARGO:specimen.pathological_t_category"
+          "description": "",
+          "narrow_mappings": [
+            "ARGO:specimen.pathological_t_category",
+            "ARGO:specimen.pathological_n_category",
+            "ARGO:specimen.pathological_m_category"
           ],
           "range": "OntologyClass",
           "multivalued": true,
@@ -9564,9 +10021,14 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Clinical procedure performed on the subject in order to extract the biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed",
-          "exact_mappings": [
-            "ARGO:specimen.specimen_anatomic_location"
+          "description": "Clinical procedure performed on the subject in order to extract the biosample.",
+          "comments": [
+            "ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site",
+            "ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed"
+          ],
+          "related_mappings": [
+            "ARGO:specimen.specimen_anatomic_location",
+            "ARGO:specimen.specimen_acquisition_interval"
           ],
           "range": "Procedure",
           "@type": "SlotDefinition"
@@ -9580,7 +10042,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing",
+          "description": "Field to represent how the sample was processed.",
           "exact_mappings": [
             "ARGO:specimen.specimen_processing"
           ],
@@ -9597,7 +10059,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Field to represent how the sample was stored ARGO mapping specimen::specimen_storage",
+          "description": "Field to represent how the sample was stored",
           "exact_mappings": [
             "ARGO:specimen.specimen_storage"
           ],
@@ -9614,7 +10076,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type",
+          "description": "Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...",
           "exact_mappings": [
             "ARGO:sample_registration.sample_type"
           ],
@@ -9631,8 +10093,12 @@
               "@type": "Annotation"
             }
           ],
-          "description": "UBERON class describing the tissue from which the specimen was collected. PDX-MI mapping: 'Specimen tumor tissue' FHIR mapping: Specimen.type ARGO mapping sample_registration::specimen_tissue_source",
+          "description": "UBERON class describing the tissue from which the specimen was collected.",
+          "comments": [
+            "PDX-MI mapping: 'Specimen tumor tissue'"
+          ],
           "exact_mappings": [
+            "FHIR:Specimen.type",
             "ARGO:sample_registration.specimen_tissue_source"
           ],
           "range": "OntologyClass",
@@ -9648,7 +10114,16 @@
               "@type": "Annotation"
             }
           ],
-          "description": "NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606",
+          "description": "NCBI taxonomic identifier (NCBITaxon) of the sample",
+          "examples": [
+            {
+              "value": "NCBITaxon:9606",
+              "object": {
+                "id": "NCBITaxon:9606"
+              },
+              "@type": "Example"
+            }
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -9662,7 +10137,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes",
+          "description": "An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.",
+          "see_also": [
+            "http://build.fhir.org/datatypes"
+          ],
           "range": "TimeElement",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -9676,7 +10154,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet",
+          "description": "Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent",
+          "see_also": [
+            "https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -9725,9 +10206,14 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Cancer findings in the TNM system that is relevant to the diagnosis of cancer. See https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C48232 (Cancer TNM Finding) ARGO mapping primary_diagnosis::clinical_t_category ARGO mapping primary_diagnosis::clinical_n_category ARGO mapping primary_diagnosis::clinical_m_category",
-          "exact_mappings": [
-            "ARGO:primary_diagnosis.clinical_t_category"
+          "description": "Cancer findings in the TNM system that is relevant to the diagnosis of cancer. Valid values include child terms of NCIT:C48232 (Cancer TNM Finding)",
+          "see_also": [
+            "https://www.cancer.gov/about-cancer/diagnosis-staging/staging"
+          ],
+          "narrow_mappings": [
+            "ARGO:primary_diagnosis.clinical_t_category",
+            "ARGO:primary_diagnosis.clinical_n_category",
+            "ARGO:primary_diagnosis.clinical_m_category"
           ],
           "range": "OntologyClass",
           "multivalued": true,
@@ -9743,9 +10229,13 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier) ARGO mapping primary_diagnosis::clinical_tumour_staging_system ARGO mapping primary_diagnosis::clinical_stage_group",
-          "exact_mappings": [
-            "ARGO:primary_diagnosis.clinical_tumour_staging_system"
+          "description": "Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier)",
+          "see_also": [
+            "https://www.cancer.gov/about-cancer/diagnosis-staging/staging"
+          ],
+          "narrow_mappings": [
+            "ARGO:primary_diagnosis.clinical_tumour_staging_system",
+            "ARGO:primary_diagnosis.clinical_stage_group"
           ],
           "range": "OntologyClass",
           "multivalued": true,
@@ -9761,7 +10251,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Flag to indicate whether the disease was observed or not. Default is 'false', in other words the disease was observed. Therefore it is only required in cases to indicate that the disease was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'term' field. *CAUTION* It is imperative to check this field for correct interpretation of the disease!",
+          "description": "Flag to indicate whether the disease was observed or not. Default is 'false', in other words the disease was observed. Therefore it is only required in cases to indicate that the disease was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'term' field.",
+          "comments": [
+            "*CAUTION* It is imperative to check this field for correct interpretation of the disease!"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
@@ -9788,8 +10281,9 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The onset of the disease. The values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674 FHIR mapping: Condition.onset ARGO mapping primary_diagnosis::age_at_diagnosis",
+          "description": "The onset of the disease. The values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674",
           "exact_mappings": [
+            "FHIR:Condition.onset",
             "ARGO:primary_diagnosis.age_at_diagnosis"
           ],
           "range": "TimeElement",
@@ -9833,7 +10327,40 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent) ARGO mapping primary_diagnosis::submitter_primary_diagnosis_id",
+          "description": "The identifier of this disease",
+          "comments": [
+            "note these are all equivalent"
+          ],
+          "examples": [
+            {
+              "value": "MONDO:0007043",
+              "object": {
+                "id": "MONDO:0007043"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "OMIM:101600",
+              "object": {
+                "id": "OMIM:101600"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "Orphanet:710",
+              "object": {
+                "id": "Orphanet:710"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "DOID:14705",
+              "object": {
+                "id": "DOID:14705"
+              },
+              "@type": "Example"
+            }
+          ],
           "exact_mappings": [
             "ARGO:primary_diagnosis.submitter_primary_diagnosis_id"
           ],
@@ -9892,7 +10419,10 @@
     {
       "name": "GenomicInterpretation",
       "definition_uri": "https://w3id.org/linkml/phenopackets/interpretation/GenomicInterpretation",
-      "description": "A statement about the contribution of a genomic element towards the observed phenotype. Note that this does not intend to encode any knowledge or results of specific computations.",
+      "description": "A statement about the contribution of a genomic element towards the observed phenotype.",
+      "comments": [
+        "Note that this does not intend to encode any knowledge or results of specific computations."
+      ],
       "from_schema": "https://w3id.org/linkml/phenopackets/interpretation",
       "slots": [
         "genomicInterpretation__gene",
@@ -10129,8 +10659,17 @@
     {
       "name": "Individual",
       "definition_uri": "https://w3id.org/linkml/phenopackets/individual/Individual",
-      "description": "An individual (or subject) typically corresponds to an individual human or another organism. FHIR mapping: Patient (https://www.hl7.org/fhir/patient.html).",
+      "description": "An individual (or subject) typically corresponds to an individual human or another organism.",
       "from_schema": "https://w3id.org/linkml/phenopackets/individual",
+      "see_also": [
+        "https://www.hl7.org/fhir/patient.html"
+      ],
+      "aliases": [
+        "subject"
+      ],
+      "exact_mappings": [
+        "FHIR:Patient"
+      ],
       "slots": [
         "individual__alternateIds",
         "individual__dateOfBirth",
@@ -10167,7 +10706,19 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute e.g. \"2018-03-01T00:00:00Z\" for someone born on an unknown day in March 2018 or \"2018-01-01T00:00:00Z\" for someone born on an unknown day in 2018 or empty if unknown/ not stated.",
+          "description": "The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute or empty if unknown/ not stated.",
+          "examples": [
+            {
+              "value": "2018-03-01T00:00:00Z",
+              "description": "someone born on an unknown day in March 2018",
+              "@type": "Example"
+            },
+            {
+              "value": "2018-01-01T00:00:00Z",
+              "description": "someone born on an unknown day in 2018",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -10199,7 +10750,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "An identifier for the individual. This must be unique within the record. ARGO mapping donor::submitter_donor_id",
+          "description": "An identifier for the individual. This must be unique within the record.",
           "exact_mappings": [
             "ARGO:donor.submitter_donor_id"
           ],
@@ -10228,8 +10779,11 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The phenotypic sex of the individual ARGO mapping sample_registration::gender (this is complicated as ARGO only have male/female/other which maps to the phenopacket Sex field)",
-          "exact_mappings": [
+          "description": "The phenotypic sex of the individual",
+          "comments": [
+            "ARGO mapping sample_registration::gender (this is complicated as ARGO only have male/female/other which maps to the phenopacket Sex field)"
+          ],
+          "related_mappings": [
             "ARGO:sample_registration.gender"
           ],
           "range": "Sex",
@@ -10244,7 +10798,23 @@
               "@type": "Annotation"
             }
           ],
-          "description": "NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level",
+          "description": "NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level",
+          "examples": [
+            {
+              "value": "NCBITaxon:9606",
+              "object": {
+                "id": "NCBITaxon:9606"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "NCBITaxon:1337",
+              "object": {
+                "id": "NCBITaxon:1337"
+              },
+              "@type": "Example"
+            }
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -10258,7 +10828,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object. See http://build.fhir.org/datatypes",
+          "description": "An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.",
+          "see_also": [
+            "http://build.fhir.org/datatypes"
+          ],
           "range": "TimeElement",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -10272,7 +10845,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected. ARGO mapping donor::vital_status",
+          "description": "Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected.",
           "exact_mappings": [
             "ARGO:donor.vital_status"
           ],
@@ -10305,7 +10878,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping donor::cause_of_death",
+          "description": "",
           "exact_mappings": [
             "ARGO:donor.cause_of_death"
           ],
@@ -10335,7 +10908,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping donor::survival_time",
+          "description": "",
           "exact_mappings": [
             "ARGO:donor.survival_time"
           ],
@@ -10392,8 +10965,14 @@
     {
       "name": "Measurement",
       "definition_uri": "https://w3id.org/linkml/phenopackets/measurement/Measurement",
-      "description": "FHIR mapping: Observation (https://www.hl7.org/fhir/observation.html)",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/measurement",
+      "see_also": [
+        "https://www.hl7.org/fhir/observation.html"
+      ],
+      "exact_mappings": [
+        "FHIR:Observation"
+      ],
       "slots": [
         "measurement__assay",
         "measurement__complexValue",
@@ -10413,7 +10992,30 @@
               "@type": "Annotation"
             }
           ],
-          "description": "An ontology class which describes the assay used to produce the measurement. For example \"body temperature\" (CMO:0000015) or \"Platelets [#/volume] in Blood\" (LOINC:26515-7) FHIR mapping: Observation.code",
+          "description": "An ontology class which describes the assay used to produce the measurement.",
+          "examples": [
+            {
+              "value": "CMO:0000015",
+              "description": "body temperature",
+              "object": {
+                "id": "CMO:0000015",
+                "label": "body temperature"
+              },
+              "@type": "Example"
+            },
+            {
+              "value": "LOINC:26515-7",
+              "description": "Platelets [#/volume] in Blood",
+              "object": {
+                "id": "LOINC:26515-7",
+                "label": "Platelets [#/volume] in Blood"
+              },
+              "@type": "Example"
+            }
+          ],
+          "exact_mappings": [
+            "FHIR:Observation.code"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -10440,7 +11042,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Free-text description of the feature. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.",
+          "description": "Free-text description of the feature.",
+          "comments": [
+            "Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose."
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -10565,6 +11170,9 @@
             }
           ],
           "description": "For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo",
+          "see_also": [
+            "https://www.ebi.ac.uk/ols/ontologies/uo"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -10850,7 +11458,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping treatment::adverse_events",
+          "description": "",
           "exact_mappings": [
             "ARGO:treatment.adverse_events"
           ],
@@ -10894,7 +11502,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping treatment::response_to_treatment",
+          "description": "",
           "exact_mappings": [
             "ARGO:treatment.response_to_treatment"
           ],
@@ -10937,7 +11545,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Whether the intention of the treatment was curative, palliative, ARGO mapping treatment::treatment_intent",
+          "description": "Whether the intention of the treatment was curative, palliative,",
           "exact_mappings": [
             "ARGO:treatment.treatment_intent"
           ],
@@ -10954,7 +11562,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The condition or disease that this treatment was intended to address. FHIR mapping Procedure::reasonCode",
+          "description": "The condition or disease that this treatment was intended to address.",
+          "exact_mappings": [
+            "FHIR:Procedure.reasonCode"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -10968,7 +11579,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping treatment::treatment_outcome",
+          "description": "",
           "exact_mappings": [
             "ARGO:treatment.treatment_outcome"
           ],
@@ -11032,7 +11643,9 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping treatment::treatment_type",
+          "exact_mappings": [
+            "ARGO:treatment.treatment_type"
+          ],
           "@type": "ClassRule"
         }
       ],
@@ -11063,7 +11676,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The anatomical site where radiation therapy was administered. REQUIRED. ARGO mapping radiation::anatomical_site_irradiated",
+          "description": "The anatomical site where radiation therapy was administered.",
           "exact_mappings": [
             "ARGO:radiation.anatomical_site_irradiated"
           ],
@@ -11081,7 +11694,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The total dose given in units of Gray (Gy). REQUIRED. ARGO mapping radiation::radiation_therapy_dosage",
+          "description": "The total dose given in units of Gray (Gy).",
           "exact_mappings": [
             "ARGO:radiation.radiation_therapy_dosage"
           ],
@@ -11098,7 +11711,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The total number of fractions delivered as part of treatment. REQUIRED. ARGO mapping radiation::radiation_therapy_fractions",
+          "description": "The total number of fractions delivered as part of treatment.",
           "exact_mappings": [
             "ARGO:radiation.radiation_therapy_fractions"
           ],
@@ -11115,7 +11728,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The modality of radiation therapy (e.g., electron, photon,\u2026). REQUIRED. ARGO mapping radiation::radiation_therapy_modality",
+          "description": "The modality of radiation therapy (e.g., electron, photon,\u2026).",
           "exact_mappings": [
             "ARGO:radiation.radiation_therapy_modality"
           ],
@@ -11247,7 +11860,9 @@
               "@type": "Annotation"
             }
           ],
-          "description": "https://ctep.cancer.gov/protocolDevelopment/policies_nomenclature.htm",
+          "see_also": [
+            "https://ctep.cancer.gov/protocolDevelopment/policies_nomenclature.htm"
+          ],
           "@type": "ClassRule"
         }
       ],
@@ -11290,7 +11905,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ARGO mapping chemotherapy::cumulative_drug_dosage",
+          "description": "",
           "exact_mappings": [
             "ARGO:chemotherapy.cumulative_drug_dosage"
           ],
@@ -11381,7 +11996,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "some kind of identifier for the contributor/ program ARGO sample_registration::program_id",
+          "description": "some kind of identifier for the contributor/ program",
+          "exact_mappings": [
+            "ARGO:sample_registration.program_id"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11463,8 +12081,14 @@
     {
       "name": "Resource",
       "definition_uri": "https://w3id.org/linkml/phenopackets/meta_data/Resource",
-      "description": "Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED. FHIR mapping: CodeSystem (http://www.hl7.org/fhir/codesystem.html)",
+      "description": "Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED.",
       "from_schema": "https://w3id.org/linkml/phenopackets/meta_data",
+      "see_also": [
+        "http://www.hl7.org/fhir/codesystem.html"
+      ],
+      "exact_mappings": [
+        "FHIR:CodeSystem"
+      ],
       "slots": [
         "resource__id",
         "resource__iriPrefix",
@@ -11489,7 +12113,28 @@
               "@type": "Annotation"
             }
           ],
-          "description": "for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Examples: hp, go, mp, mondo Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org",
+          "description": "for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org",
+          "examples": [
+            {
+              "value": "hp",
+              "@type": "Example"
+            },
+            {
+              "value": "go",
+              "@type": "Example"
+            },
+            {
+              "value": "mp",
+              "@type": "Example"
+            },
+            {
+              "value": "mondo",
+              "@type": "Example"
+            }
+          ],
+          "see_also": [
+            "http://obofoundry.org"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11503,6 +12148,9 @@
             }
           ],
           "description": "Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828",
+          "see_also": [
+            "https://github.com/prefixcommons/curie-util"
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11528,7 +12176,21 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The prefix used in the CURIE of an OntologyClass e.g. HP, MP, ECO For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI",
+          "description": "The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI",
+          "examples": [
+            {
+              "value": "HP",
+              "@type": "Example"
+            },
+            {
+              "value": "MP",
+              "@type": "Example"
+            },
+            {
+              "value": "ECO",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11541,7 +12203,17 @@
               "@type": "Annotation"
             }
           ],
-          "description": "For OBO ontologies, this should always be the PURL, e.g. http://purl.obolibrary.org/obo/hp.owl, http://purl.obolibrary.org/obo/hp.obo",
+          "description": "For OBO ontologies, this should always be the PURL",
+          "examples": [
+            {
+              "value": "http://purl.obolibrary.org/obo/hp.owl",
+              "@type": "Example"
+            },
+            {
+              "value": "http://purl.obolibrary.org/obo/hp.obo",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11583,7 +12255,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Textual comment about the changes made to the content and/or reason for the update. OPTIONAL",
+          "description": "Textual comment about the changes made to the content and/or reason for the update.",
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11596,7 +12268,13 @@
               "@type": "Annotation"
             }
           ],
-          "description": "ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED",
+          "description": "ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ",
+          "examples": [
+            {
+              "value": "2007-12-03T10:15:30.00Z",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "required": true,
           "@type": "SlotDefinition"
@@ -11610,7 +12288,7 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Information about the person/organisation/network that has updated the phenopacket. OPTIONAL",
+          "description": "Information about the person/organisation/network that has updated the phenopacket.",
           "range": "string",
           "@type": "SlotDefinition"
         }
@@ -11621,8 +12299,11 @@
     {
       "name": "Pedigree",
       "definition_uri": "https://w3id.org/linkml/phenopackets/pedigree/Pedigree",
-      "description": "https://software.broadinstitute.org/gatk/documentation/article?id=11016",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/pedigree",
+      "see_also": [
+        "https://software.broadinstitute.org/gatk/documentation/article?id=11016"
+      ],
       "slots": [
         "pedigree__persons"
       ],
@@ -11747,8 +12428,16 @@
     {
       "name": "PhenotypicFeature",
       "definition_uri": "https://w3id.org/linkml/phenopackets/phenotypic_feature/PhenotypicFeature",
-      "description": "An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency FHIR mapping: Condition (https://www.hl7.org/fhir/condition.html) or Observation (https://www.hl7.org/fhir/observation.html)",
+      "description": "An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency",
       "from_schema": "https://w3id.org/linkml/phenopackets/phenotypic_feature",
+      "see_also": [
+        "https://www.hl7.org/fhir/condition.html",
+        "https://www.hl7.org/fhir/observation.html"
+      ],
+      "related_mappings": [
+        "FHIR:Condition",
+        "FHIR:Observation"
+      ],
       "slots": [
         "phenotypicFeature__description",
         "phenotypicFeature__evidence",
@@ -11770,7 +12459,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Free-text description of the phenotype. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.",
+          "description": "Free-text description of the phenotype.",
+          "comments": [
+            "Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose."
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -11797,7 +12489,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field. *CAUTION* It is imperative to check this field for correct interpretation of the phenotype!",
+          "description": "Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field.",
+          "comments": [
+            "*CAUTION* It is imperative to check this field for correct interpretation of the phenotype!"
+          ],
           "range": "boolean",
           "@type": "SlotDefinition"
         },
@@ -11825,7 +12520,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674 FHIR mapping: Condition.onset",
+          "description": "the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674",
+          "exact_mappings": [
+            "FHIR:Condition.onset"
+          ],
           "range": "TimeElement",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -11853,7 +12551,10 @@
               "@type": "Annotation"
             }
           ],
-          "description": "Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities FHIR mapping: Condition.severity",
+          "description": "Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities",
+          "exact_mappings": [
+            "FHIR:Condition.severity"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -11867,7 +12568,21 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The primary ontology class which describes the phenotype. For example \"HP:0001363\"  \"Craniosynostosis\" FHIR mapping: Condition.identifier",
+          "description": "The primary ontology class which describes the phenotype.",
+          "examples": [
+            {
+              "value": "HP:0001363",
+              "description": "Craniosynostosis",
+              "object": {
+                "id": "HP:0001363",
+                "label": "Craniosynostosis"
+              },
+              "@type": "Example"
+            }
+          ],
+          "exact_mappings": [
+            "FHIR:Condition.identifier"
+          ],
           "range": "OntologyClass",
           "inlined": true,
           "@type": "SlotDefinition"
@@ -11920,8 +12635,11 @@
     {
       "name": "Expression",
       "definition_uri": "https://w3id.org/linkml/phenopackets/vrsatile/Expression",
-      "description": "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/vrsatile",
+      "see_also": [
+        "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression"
+      ],
       "slots": [
         "expression__syntax",
         "expression__value",
@@ -11975,8 +12693,11 @@
     {
       "name": "Extension",
       "definition_uri": "https://w3id.org/linkml/phenopackets/vrsatile/Extension",
-      "description": "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/vrsatile",
+      "see_also": [
+        "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension"
+      ],
       "slots": [
         "extension__name",
         "extension__value"
@@ -12017,8 +12738,11 @@
     {
       "name": "GeneDescriptor",
       "definition_uri": "https://w3id.org/linkml/phenopackets/vrsatile/GeneDescriptor",
-      "description": "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor",
+      "description": "",
       "from_schema": "https://w3id.org/linkml/phenopackets/vrsatile",
+      "see_also": [
+        "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor"
+      ],
       "slots": [
         "geneDescriptor__alternateIds",
         "geneDescriptor__alternateSymbols",
@@ -12092,7 +12816,17 @@
               "@type": "Annotation"
             }
           ],
-          "description": "The official gene identifier as designated by the organism gene nomenclature committee e.g. HGNC:3477 or MGI:2385071 This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor",
+          "description": "The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor",
+          "examples": [
+            {
+              "value": "HGNC:3477",
+              "@type": "Example"
+            },
+            {
+              "value": "MGI:2385071",
+              "@type": "Example"
+            }
+          ],
           "range": "string",
           "@type": "SlotDefinition"
         },
@@ -14925,8 +15659,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "phenopackets.yaml",
-  "source_file_date": "2026-11-23T17:21:29",
-  "source_file_size": 7109,
+  "source_file_date": "2026-12-03T17:03:29",
+  "source_file_size": 7134,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/phenopackets.context.jsonld",
