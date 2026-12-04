@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-uri">Slot: uri</h1>
-<p><em>URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444</em></p>
+<p><em>URI for the file</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/uri">phenopackets:uri</a></p>
 <!-- no inheritance hierarchy -->
@@ -544,6 +551,22 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file://data/genomes/file1.vcf.gz</td>
+</tr>
+<tr>
+<td>https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444</td>
+</tr>
+</tbody>
+</table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -591,7 +614,10 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
+description: URI for the file
+examples:
+- value: file://data/genomes/file1.vcf.gz
+- value: https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: File

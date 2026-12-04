@@ -212,6 +212,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -260,7 +265,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-biosample">Class: Biosample</h1>
-<p><em>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).</em></p>
+<p><em>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Biosample">phenopackets:Biosample</a></p>
 <div class="mermaid">erDiagram
@@ -377,7 +382,7 @@ Value ||--|o Quantity : "quantity"
 <tr>
 <td><a href="../diagnosticMarkers/">diagnosticMarkers</a></td>
 <td>* <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)</td>
+<td>Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -389,25 +394,25 @@ Value ||--|o Quantity : "quantity"
 <tr>
 <td><a href="../histologicalDiagnosis/">histologicalDiagnosis</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>This is the pathologist’s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist’s findings. Normal samples would be tagged with the term "NCIT:C38757", "Negative Finding" ARGO mapping specimen::tumour_histological_type</td>
+<td>This is the pathologist’s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist’s findings. Normal samples would be tagged with the term "NCIT:C38757", "Negative Finding"</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The Biosample id This is unique in the context of the server instance. ARGO mapping specimen::submitter_specimen_id</td>
+<td>The Biosample id This is unique in the context of the server instance.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../individualId/">individualId</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The id of the individual this biosample was derived from. ARGO mapping specimen::submitter_donor_id</td>
+<td>The id of the individual this biosample was derived from.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../materialSample/">materialSample</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation</td>
+<td>This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -419,13 +424,13 @@ Value ||--|o Quantity : "quantity"
 <tr>
 <td><a href="../pathologicalStage/">pathologicalStage</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping specimen::pathological_stage_group</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../pathologicalTnmFinding/">pathologicalTnmFinding</a></td>
 <td>* <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category ARGO mapping specimen::pathological_m_category</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
@@ -437,49 +442,49 @@ Value ||--|o Quantity : "quantity"
 <tr>
 <td><a href="../procedure/">procedure</a></td>
 <td>0..1 <br/> <a href="../Procedure/">Procedure</a></td>
-<td>Clinical procedure performed on the subject in order to extract the biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed</td>
+<td>Clinical procedure performed on the subject in order to extract the biosample.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../sampleProcessing/">sampleProcessing</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing</td>
+<td>Field to represent how the sample was processed.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../sampleStorage/">sampleStorage</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Field to represent how the sample was stored ARGO mapping specimen::specimen_storage</td>
+<td>Field to represent how the sample was stored</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../sampleType/">sampleType</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type</td>
+<td>Recommended use of EFO term to describe the sample. e.g. Amplified DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../sampledTissue/">sampledTissue</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>UBERON class describing the tissue from which the specimen was collected. PDX-MI mapping: 'Specimen tumor tissue' FHIR mapping: Specimen.type ARGO mapping sample_registration::specimen_tissue_source</td>
+<td>UBERON class describing the tissue from which the specimen was collected.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../taxonomy/">taxonomy</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606</td>
+<td>NCBI taxonomic identifier (NCBITaxon) of the sample</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timeOfCollection/">timeOfCollection</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td>An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes</td>
+<td>An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../tumorGrade/">tumorGrade</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet</td>
+<td>Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -513,6 +518,10 @@ Value ||--|o Quantity : "quantity"
 <ul>
 <li>biosamples SAMN08666232 Human Cell Atlas</li>
 </ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="http://www.hl7.org/fhir/specimen.html">http://www.hl7.org/fhir/specimen.html</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -535,6 +544,10 @@ Value ||--|o Quantity : "quantity"
 <td>native</td>
 <td>phenopackets:Biosample</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Specimen</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -542,16 +555,20 @@ Value ||--|o Quantity : "quantity"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Biosample
-description: 'A Biosample refers to a unit of biological material from which the substrate
+description: A Biosample refers to a unit of biological material from which the substrate
   molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing,
   array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue
   biopsy, a single cell from a culture for single cell genome sequencing or a protein
   fraction from a gradient centrifugation. Several instances (e.g. technical replicates)
   or types of experiments (e.g. genomic array as well as RNA-seq experiments) may
-  refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).'
+  refer to the same Biosample.
 comments:
 - biosamples SAMN08666232 Human Cell Atlas
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- http://www.hl7.org/fhir/specimen.html
+exact_mappings:
+- FHIR:Specimen
 attributes:
   derivedFromId:
     name: derivedFromId
@@ -591,8 +608,17 @@ attributes:
         value: 16
     description: Clinically relevant bio markers. Most of the assays such as IHC are
       covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).
-      e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18
-      Positive)
+    examples:
+    - value: NCIT:C68748
+      description: HER2/Neu Positive
+      object:
+        id: NCIT:C68748
+        label: HER2/Neu Positive
+    - value: NCIT:C131711
+      description: Human Papillomavirus-18 Positive
+      object:
+        id: NCIT:C131711
+        label: Human Papillomavirus-18 Positive
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -627,8 +653,7 @@ attributes:
     description: This is the pathologist’s diagnosis and may often represent a refinement
       of the clinical diagnosis given in the Patient/Clinical module. Should use the
       same terminology as diagnosis, but represent the pathologist’s findings. Normal
-      samples would be tagged with the term "NCIT:C38757", "Negative Finding" ARGO
-      mapping specimen::tumour_histological_type
+      samples would be tagged with the term "NCIT:C38757", "Negative Finding"
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.tumour_histological_type
@@ -647,7 +672,6 @@ attributes:
         tag: rank
         value: 1
     description: The Biosample id This is unique in the context of the server instance.
-      ARGO mapping specimen::submitter_specimen_id
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.submitter_specimen_id
@@ -670,8 +694,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: The id of the individual this biosample was derived from. ARGO mapping
-      specimen::submitter_donor_id
+    description: The id of the individual this biosample was derived from.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.submitter_donor_id
@@ -690,7 +713,7 @@ attributes:
       instance, a status may be used as a normal control, often in combination with
       another sample that is thought to contain a pathological finding. We recommend
       use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655
-      (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation'
+      (abnormal sample)'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:sample_registration.tumour_normal_designation
@@ -719,11 +742,11 @@ attributes:
       rank:
         tag: rank
         value: 14
-    description: ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping
-      specimen::pathological_stage_group
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    narrow_mappings:
     - ARGO:specimen.pathological_tumour_staging_system
+    - ARGO:specimen.pathological_stage_group
     rank: 1000
     domain_of:
     - Biosample
@@ -735,11 +758,12 @@ attributes:
       rank:
         tag: rank
         value: 15
-    description: ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category
-      ARGO mapping specimen::pathological_m_category
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    narrow_mappings:
     - ARGO:specimen.pathological_t_category
+    - ARGO:specimen.pathological_n_category
+    - ARGO:specimen.pathological_m_category
     rank: 1000
     domain_of:
     - Biosample
@@ -768,11 +792,14 @@ attributes:
         tag: rank
         value: 17
     description: Clinical procedure performed on the subject in order to extract the
-      biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site
-      ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
+      biosample.
+    comments:
+    - ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site
+    - ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    related_mappings:
     - ARGO:specimen.specimen_anatomic_location
+    - ARGO:specimen.specimen_acquisition_interval
     domain_of:
     - Measurement
     - Biosample
@@ -784,7 +811,7 @@ attributes:
       rank:
         tag: rank
         value: 20
-    description: Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing
+    description: Field to represent how the sample was processed.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.specimen_processing
@@ -799,7 +826,7 @@ attributes:
       rank:
         tag: rank
         value: 21
-    description: Field to represent how the sample was stored ARGO mapping specimen::specimen_storage
+    description: Field to represent how the sample was stored
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.specimen_storage
@@ -815,7 +842,7 @@ attributes:
         tag: rank
         value: 6
     description: Recommended use of EFO term to describe the sample. e.g. Amplified
-      DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type
+      DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:sample_registration.sample_type
@@ -830,11 +857,12 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: 'UBERON class describing the tissue from which the specimen was collected.
-      PDX-MI mapping: ''Specimen tumor tissue'' FHIR mapping: Specimen.type ARGO mapping
-      sample_registration::specimen_tissue_source'
+    description: UBERON class describing the tissue from which the specimen was collected.
+    comments:
+    - 'PDX-MI mapping: ''Specimen tumor tissue'''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
+    - FHIR:Specimen.type
     - ARGO:sample_registration.specimen_tissue_source
     rank: 1000
     domain_of:
@@ -847,7 +875,11 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606
+    description: NCBI taxonomic identifier (NCBITaxon) of the sample
+    examples:
+    - value: NCBITaxon:9606
+      object:
+        id: NCBITaxon:9606
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -862,8 +894,10 @@ attributes:
         tag: rank
         value: 10
     description: An TimeElement describing either the age of the individual this biosample
-      was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes
+      was derived from at the time of collection, or the time itself.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://build.fhir.org/datatypes
     rank: 1000
     domain_of:
     - Biosample
@@ -876,8 +910,10 @@ attributes:
         tag: rank
         value: 13
     description: Potentially a child term of NCIT:C28076 (Disease Grade Qualifier)
-      or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
+      or equivalent
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
     rank: 1000
     domain_of:
     - Biosample
@@ -906,16 +942,20 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Biosample
-description: 'A Biosample refers to a unit of biological material from which the substrate
+description: A Biosample refers to a unit of biological material from which the substrate
   molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing,
   array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue
   biopsy, a single cell from a culture for single cell genome sequencing or a protein
   fraction from a gradient centrifugation. Several instances (e.g. technical replicates)
   or types of experiments (e.g. genomic array as well as RNA-seq experiments) may
-  refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).'
+  refer to the same Biosample.
 comments:
 - biosamples SAMN08666232 Human Cell Atlas
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- http://www.hl7.org/fhir/specimen.html
+exact_mappings:
+- FHIR:Specimen
 attributes:
   derivedFromId:
     name: derivedFromId
@@ -957,8 +997,17 @@ attributes:
         value: 16
     description: Clinically relevant bio markers. Most of the assays such as IHC are
       covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).
-      e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18
-      Positive)
+    examples:
+    - value: NCIT:C68748
+      description: HER2/Neu Positive
+      object:
+        id: NCIT:C68748
+        label: HER2/Neu Positive
+    - value: NCIT:C131711
+      description: Human Papillomavirus-18 Positive
+      object:
+        id: NCIT:C131711
+        label: Human Papillomavirus-18 Positive
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Biosample
@@ -997,8 +1046,7 @@ attributes:
     description: This is the pathologist’s diagnosis and may often represent a refinement
       of the clinical diagnosis given in the Patient/Clinical module. Should use the
       same terminology as diagnosis, but represent the pathologist’s findings. Normal
-      samples would be tagged with the term "NCIT:C38757", "Negative Finding" ARGO
-      mapping specimen::tumour_histological_type
+      samples would be tagged with the term "NCIT:C38757", "Negative Finding"
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.tumour_histological_type
@@ -1018,7 +1066,6 @@ attributes:
         tag: rank
         value: 1
     description: The Biosample id This is unique in the context of the server instance.
-      ARGO mapping specimen::submitter_specimen_id
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.submitter_specimen_id
@@ -1042,8 +1089,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: The id of the individual this biosample was derived from. ARGO mapping
-      specimen::submitter_donor_id
+    description: The id of the individual this biosample was derived from.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.submitter_donor_id
@@ -1063,7 +1109,7 @@ attributes:
       instance, a status may be used as a normal control, often in combination with
       another sample that is thought to contain a pathological finding. We recommend
       use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655
-      (abnormal sample) ARGO mapping sample_registration::tumour_normal_designation'
+      (abnormal sample)'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:sample_registration.tumour_normal_designation
@@ -1095,11 +1141,11 @@ attributes:
       rank:
         tag: rank
         value: 14
-    description: ARGO mapping specimen::pathological_tumour_staging_system ARGO mapping
-      specimen::pathological_stage_group
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    narrow_mappings:
     - ARGO:specimen.pathological_tumour_staging_system
+    - ARGO:specimen.pathological_stage_group
     rank: 1000
     owner: Biosample
     domain_of:
@@ -1112,11 +1158,12 @@ attributes:
       rank:
         tag: rank
         value: 15
-    description: ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category
-      ARGO mapping specimen::pathological_m_category
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    narrow_mappings:
     - ARGO:specimen.pathological_t_category
+    - ARGO:specimen.pathological_n_category
+    - ARGO:specimen.pathological_m_category
     rank: 1000
     owner: Biosample
     domain_of:
@@ -1149,11 +1196,14 @@ attributes:
         tag: rank
         value: 17
     description: Clinical procedure performed on the subject in order to extract the
-      biosample. ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site
-      ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
+      biosample.
+    comments:
+    - ARGO mapping specimen::specimen_anatomic_location - Procedure::body_site
+    - ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    related_mappings:
     - ARGO:specimen.specimen_anatomic_location
+    - ARGO:specimen.specimen_acquisition_interval
     owner: Biosample
     domain_of:
     - Measurement
@@ -1166,7 +1216,7 @@ attributes:
       rank:
         tag: rank
         value: 20
-    description: Field to represent how the sample was processed. ARGO mapping specimen::specimen_processing
+    description: Field to represent how the sample was processed.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.specimen_processing
@@ -1182,7 +1232,7 @@ attributes:
       rank:
         tag: rank
         value: 21
-    description: Field to represent how the sample was stored ARGO mapping specimen::specimen_storage
+    description: Field to represent how the sample was stored
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:specimen.specimen_storage
@@ -1199,7 +1249,7 @@ attributes:
         tag: rank
         value: 6
     description: Recommended use of EFO term to describe the sample. e.g. Amplified
-      DNA, ctDNA, Total RNA, Lung tissue, Cultured cells... ARGO mapping sample_registration::sample_type
+      DNA, ctDNA, Total RNA, Lung tissue, Cultured cells...
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:sample_registration.sample_type
@@ -1215,11 +1265,12 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: 'UBERON class describing the tissue from which the specimen was collected.
-      PDX-MI mapping: ''Specimen tumor tissue'' FHIR mapping: Specimen.type ARGO mapping
-      sample_registration::specimen_tissue_source'
+    description: UBERON class describing the tissue from which the specimen was collected.
+    comments:
+    - 'PDX-MI mapping: ''Specimen tumor tissue'''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
+    - FHIR:Specimen.type
     - ARGO:sample_registration.specimen_tissue_source
     rank: 1000
     owner: Biosample
@@ -1233,7 +1284,11 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606
+    description: NCBI taxonomic identifier (NCBITaxon) of the sample
+    examples:
+    - value: NCBITaxon:9606
+      object:
+        id: NCBITaxon:9606
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Biosample
@@ -1249,8 +1304,10 @@ attributes:
         tag: rank
         value: 10
     description: An TimeElement describing either the age of the individual this biosample
-      was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes
+      was derived from at the time of collection, or the time itself.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://build.fhir.org/datatypes
     rank: 1000
     owner: Biosample
     domain_of:
@@ -1264,8 +1321,10 @@ attributes:
         tag: rank
         value: 13
     description: Potentially a child term of NCIT:C28076 (Disease Grade Qualifier)
-      or equivalent See https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
+      or equivalent
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet
     rank: 1000
     owner: Biosample
     domain_of:

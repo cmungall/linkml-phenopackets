@@ -354,7 +354,7 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../adverseEvents/">adverseEvents</a></td>
 <td>* <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>ARGO mapping treatment::adverse_events</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
@@ -372,7 +372,7 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../responseToTreatment/">responseToTreatment</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>ARGO mapping treatment::response_to_treatment</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
@@ -390,19 +390,19 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../treatmentIntent/">treatmentIntent</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Whether the intention of the treatment was curative, palliative, ARGO mapping treatment::treatment_intent</td>
+<td>Whether the intention of the treatment was curative, palliative,</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../treatmentTarget/">treatmentTarget</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>The condition or disease that this treatment was intended to address. FHIR mapping Procedure::reasonCode</td>
+<td>The condition or disease that this treatment was intended to address.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../treatmentTerminationReason/">treatmentTerminationReason</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>ARGO mapping treatment::treatment_outcome</td>
+<td></td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -490,7 +490,7 @@ attributes:
       rank:
         tag: rank
         value: 8
-    description: ARGO mapping treatment::adverse_events
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.adverse_events
@@ -531,7 +531,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ARGO mapping treatment::response_to_treatment
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.response_to_treatment
@@ -571,7 +571,6 @@ attributes:
         tag: rank
         value: 6
     description: Whether the intention of the treatment was curative, palliative,
-      ARGO mapping treatment::treatment_intent
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_intent
@@ -587,8 +586,9 @@ attributes:
         tag: rank
         value: 5
     description: The condition or disease that this treatment was intended to address.
-      FHIR mapping Procedure::reasonCode
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.reasonCode
     rank: 1000
     domain_of:
     - MedicalAction
@@ -600,7 +600,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ARGO mapping treatment::treatment_outcome
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_outcome
@@ -632,7 +632,8 @@ rules:
     oneof:
       tag: oneof
       value: action
-  description: ARGO mapping treatment::treatment_type
+  exact_mappings:
+  - ARGO:treatment.treatment_type
 
 </code></pre>
 </details>
@@ -650,7 +651,7 @@ attributes:
       rank:
         tag: rank
         value: 8
-    description: ARGO mapping treatment::adverse_events
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.adverse_events
@@ -695,7 +696,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ARGO mapping treatment::response_to_treatment
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.response_to_treatment
@@ -738,7 +739,6 @@ attributes:
         tag: rank
         value: 6
     description: Whether the intention of the treatment was curative, palliative,
-      ARGO mapping treatment::treatment_intent
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_intent
@@ -755,8 +755,9 @@ attributes:
         tag: rank
         value: 5
     description: The condition or disease that this treatment was intended to address.
-      FHIR mapping Procedure::reasonCode
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.reasonCode
     rank: 1000
     owner: MedicalAction
     domain_of:
@@ -769,7 +770,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ARGO mapping treatment::treatment_outcome
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_outcome
@@ -802,7 +803,8 @@ rules:
     oneof:
       tag: oneof
       value: action
-  description: ARGO mapping treatment::treatment_type
+  exact_mappings:
+  - ARGO:treatment.treatment_type
 
 </code></pre>
 </details>

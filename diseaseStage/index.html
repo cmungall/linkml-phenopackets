@@ -431,6 +431,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    See Also
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -492,7 +499,7 @@
 
 
 <h1 id="slot-diseasestage">Slot: diseaseStage</h1>
-<p><em>Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier) ARGO mapping primary_diagnosis::clinical_tumour_staging_system ARGO mapping primary_diagnosis::clinical_stage_group</em></p>
+<p><em>Disease staging, the extent to which a disease has developed. For cancers, see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C28108 (Disease Stage Qualifier)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/diseaseStage">phenopackets:diseaseStage</a></p>
 <!-- no inheritance hierarchy -->
@@ -566,6 +573,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.cancer.gov/about-cancer/diagnosis-staging/staging">https://www.cancer.gov/about-cancer/diagnosis-staging/staging</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -604,8 +615,8 @@
 <td>phenopackets:diseaseStage</td>
 </tr>
 <tr>
-<td>exact</td>
-<td>ARGO:primary_diagnosis.clinical_tumour_staging_system</td>
+<td>narrow</td>
+<td>ARGO:primary_diagnosis.clinical_tumour_staging_system, ARGO:primary_diagnosis.clinical_stage_group</td>
 </tr>
 </tbody>
 </table>
@@ -619,11 +630,13 @@ annotations:
     value: 5
 description: Disease staging, the extent to which a disease has developed. For cancers,
   see https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include
-  child terms of NCIT:C28108 (Disease Stage Qualifier) ARGO mapping primary_diagnosis::clinical_tumour_staging_system
-  ARGO mapping primary_diagnosis::clinical_stage_group
+  child terms of NCIT:C28108 (Disease Stage Qualifier)
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-exact_mappings:
+see_also:
+- https://www.cancer.gov/about-cancer/diagnosis-staging/staging
+narrow_mappings:
 - ARGO:primary_diagnosis.clinical_tumour_staging_system
+- ARGO:primary_diagnosis.clinical_stage_group
 rank: 1000
 owner: Disease
 domain_of:

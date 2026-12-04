@@ -309,7 +309,7 @@ MetaData ||--}o Update : "updates"
 <tr>
 <td><a href="../createdBy/">createdBy</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>some kind of identifier for the contributor/ program ARGO sample_registration::program_id</td>
+<td>some kind of identifier for the contributor/ program</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -426,8 +426,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: some kind of identifier for the contributor/ program ARGO sample_registration::program_id
+    description: some kind of identifier for the contributor/ program
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - ARGO:sample_registration.program_id
     rank: 1000
     domain_of:
     - MetaData
@@ -531,8 +533,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: some kind of identifier for the contributor/ program ARGO sample_registration::program_id
+    description: some kind of identifier for the contributor/ program
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - ARGO:sample_registration.program_id
     rank: 1000
     owner: MetaData
     domain_of:

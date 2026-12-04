@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-assay">Slot: assay</h1>
-<p><em>An ontology class which describes the assay used to produce the measurement. For example "body temperature" (CMO:0000015) or "Platelets [#/volume] in Blood" (LOINC:26515-7) FHIR mapping: Observation.code</em></p>
+<p><em>An ontology class which describes the assay used to produce the measurement.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/assay">phenopackets:assay</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Measurement/">Measurement</a></td>
-<td>FHIR mapping: Observation (https://www.hl7.org/fhir/observation.html)</td>
+<td></td>
 <td>no</td>
 </tr>
 </tbody>
@@ -544,6 +551,22 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMO:0000015</td>
+</tr>
+<tr>
+<td>LOINC:26515-7</td>
+</tr>
+</tbody>
+</table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -581,6 +604,10 @@
 <td>native</td>
 <td>phenopackets:assay</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Observation.code</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -591,10 +618,21 @@ annotations:
   rank:
     tag: rank
     value: 2
-description: 'An ontology class which describes the assay used to produce the measurement.
-  For example &quot;body temperature&quot; (CMO:0000015) or &quot;Platelets [#/volume] in Blood&quot;
-  (LOINC:26515-7) FHIR mapping: Observation.code'
+description: An ontology class which describes the assay used to produce the measurement.
+examples:
+- value: CMO:0000015
+  description: body temperature
+  object:
+    id: CMO:0000015
+    label: body temperature
+- value: LOINC:26515-7
+  description: Platelets [#/volume] in Blood
+  object:
+    id: LOINC:26515-7
+    label: Platelets [#/volume] in Blood
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+exact_mappings:
+- FHIR:Observation.code
 rank: 1000
 owner: Measurement
 domain_of:

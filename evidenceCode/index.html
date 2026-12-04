@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    See Also
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-evidencecode">Slot: evidenceCode</h1>
-<p><em>The encoded evidence type using, for example the Evidence &amp; Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code</em></p>
+<p><em>The encoded evidence type using, for example the Evidence &amp; Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/evidenceCode">phenopackets:evidenceCode</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Evidence/">Evidence</a></td>
-<td>FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)</td>
+<td></td>
 <td>no</td>
 </tr>
 </tbody>
@@ -544,6 +551,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="http://purl.obolibrary.org/obo/eco.owl">http://purl.obolibrary.org/obo/eco.owl</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -581,6 +592,10 @@
 <td>native</td>
 <td>phenopackets:evidenceCode</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Condition.evidence.code</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -591,9 +606,13 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: 'The encoded evidence type using, for example the Evidence &amp; Conclusion
-  Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code'
+description: The encoded evidence type using, for example the Evidence &amp; Conclusion
+  Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- http://purl.obolibrary.org/obo/eco.owl
+exact_mappings:
+- FHIR:Condition.evidence.code
 rank: 1000
 owner: Evidence
 domain_of:

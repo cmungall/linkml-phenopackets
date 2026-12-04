@@ -207,6 +207,16 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#aliases">
+    Aliases
+  </a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,7 +265,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-individual">Class: Individual</h1>
-<p><em>An individual (or subject) typically corresponds to an individual human or another organism. FHIR mapping: Patient (https://www.hl7.org/fhir/patient.html).</em></p>
+<p><em>An individual (or subject) typically corresponds to an individual human or another organism.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Individual">phenopackets:Individual</a></p>
 <div class="mermaid">erDiagram
@@ -311,7 +321,7 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../dateOfBirth/">dateOfBirth</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute e.g. "2018-03-01T00:00:00Z" for someone born on an unknown day in March 2018 or "2018-01-01T00:00:00Z" for someone born on an unknown day in 2018 or empty if unknown/ not stated.</td>
+<td>The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute or empty if unknown/ not stated.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -323,7 +333,7 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../id/">id</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>An identifier for the individual. This must be unique within the record. ARGO mapping donor::submitter_donor_id</td>
+<td>An identifier for the individual. This must be unique within the record.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -335,25 +345,25 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../sex/">sex</a></td>
 <td>0..1 <br/> <a href="../Sex/">Sex</a></td>
-<td>The phenotypic sex of the individual ARGO mapping sample_registration::gender (this is complicated as ARGO only have male/female/other which maps to the phenopacket Sex field)</td>
+<td>The phenotypic sex of the individual</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../taxonomy/">taxonomy</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level</td>
+<td>NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timeAtLastEncounter/">timeAtLastEncounter</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td>An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object. See http://build.fhir.org/datatypes</td>
+<td>An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../vitalStatus/">vitalStatus</a></td>
 <td>0..1 <br/> <a href="../VitalStatus/">VitalStatus</a></td>
-<td>Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected. ARGO mapping donor::vital_status</td>
+<td>Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -377,6 +387,14 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 </tr>
 </tbody>
 </table>
+<h2 id="aliases">Aliases</h2>
+<ul>
+<li>subject</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/patient.html">https://www.hl7.org/fhir/patient.html</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -399,6 +417,10 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <td>native</td>
 <td>phenopackets:Individual</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Patient</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -406,9 +428,15 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Individual
-description: 'An individual (or subject) typically corresponds to an individual human
-  or another organism. FHIR mapping: Patient (https://www.hl7.org/fhir/patient.html).'
+description: An individual (or subject) typically corresponds to an individual human
+  or another organism.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/patient.html
+aliases:
+- subject
+exact_mappings:
+- FHIR:Patient
 attributes:
   alternateIds:
     name: alternateIds
@@ -432,9 +460,13 @@ attributes:
         tag: rank
         value: 3
     description: The date of birth of the individual as an ISO8601 UTC timestamp -
-      rounded down to the closest known year/month/day/hour/minute e.g. "2018-03-01T00:00:00Z"
-      for someone born on an unknown day in March 2018 or "2018-01-01T00:00:00Z" for
-      someone born on an unknown day in 2018 or empty if unknown/ not stated.
+      rounded down to the closest known year/month/day/hour/minute or empty if unknown/
+      not stated.
+    examples:
+    - value: '2018-03-01T00:00:00Z'
+      description: someone born on an unknown day in March 2018
+    - value: '2018-01-01T00:00:00Z'
+      description: someone born on an unknown day in 2018
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -463,7 +495,7 @@ attributes:
         tag: rank
         value: 1
     description: An identifier for the individual. This must be unique within the
-      record. ARGO mapping donor::submitter_donor_id
+      record.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.submitter_donor_id
@@ -498,11 +530,12 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: The phenotypic sex of the individual ARGO mapping sample_registration::gender
-      (this is complicated as ARGO only have male/female/other which maps to the phenopacket
-      Sex field)
+    description: The phenotypic sex of the individual
+    comments:
+    - ARGO mapping sample_registration::gender (this is complicated as ARGO only have
+      male/female/other which maps to the phenopacket Sex field)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    related_mappings:
     - ARGO:sample_registration.gender
     rank: 1000
     domain_of:
@@ -515,10 +548,16 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337
-      For resources where there may be more than one organism being studied it is
-      advisable to indicate the taxonomic identifier of that organism, to its most
-      specific level
+    description: NCBI taxonomic identifier NCBITaxon For resources where there may
+      be more than one organism being studied it is advisable to indicate the taxonomic
+      identifier of that organism, to its most specific level
+    examples:
+    - value: NCBITaxon:9606
+      object:
+        id: NCBITaxon:9606
+    - value: NCBITaxon:1337
+      object:
+        id: NCBITaxon:1337
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - Biosample
@@ -534,8 +573,9 @@ attributes:
     description: An TimeElement object describing the age of the individual at the
       last time of collection. The Age object allows the encoding of the age either
       as ISO8601 duration or time interval (preferred), or as ontology term object.
-      See http://build.fhir.org/datatypes
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://build.fhir.org/datatypes
     rank: 1000
     domain_of:
     - Individual
@@ -549,7 +589,7 @@ attributes:
         value: 5
     description: Vital status of the individual. If not present it is assumed that
       the individual is alive. If present it will default to 'false' i.e. the individual
-      was alive when the data was collected. ARGO mapping donor::vital_status
+      was alive when the data was collected.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.vital_status
@@ -563,9 +603,15 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Individual
-description: 'An individual (or subject) typically corresponds to an individual human
-  or another organism. FHIR mapping: Patient (https://www.hl7.org/fhir/patient.html).'
+description: An individual (or subject) typically corresponds to an individual human
+  or another organism.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/patient.html
+aliases:
+- subject
+exact_mappings:
+- FHIR:Patient
 attributes:
   alternateIds:
     name: alternateIds
@@ -590,9 +636,13 @@ attributes:
         tag: rank
         value: 3
     description: The date of birth of the individual as an ISO8601 UTC timestamp -
-      rounded down to the closest known year/month/day/hour/minute e.g. "2018-03-01T00:00:00Z"
-      for someone born on an unknown day in March 2018 or "2018-01-01T00:00:00Z" for
-      someone born on an unknown day in 2018 or empty if unknown/ not stated.
+      rounded down to the closest known year/month/day/hour/minute or empty if unknown/
+      not stated.
+    examples:
+    - value: '2018-03-01T00:00:00Z'
+      description: someone born on an unknown day in March 2018
+    - value: '2018-01-01T00:00:00Z'
+      description: someone born on an unknown day in 2018
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Individual
@@ -623,7 +673,7 @@ attributes:
         tag: rank
         value: 1
     description: An identifier for the individual. This must be unique within the
-      record. ARGO mapping donor::submitter_donor_id
+      record.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.submitter_donor_id
@@ -660,11 +710,12 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: The phenotypic sex of the individual ARGO mapping sample_registration::gender
-      (this is complicated as ARGO only have male/female/other which maps to the phenopacket
-      Sex field)
+    description: The phenotypic sex of the individual
+    comments:
+    - ARGO mapping sample_registration::gender (this is complicated as ARGO only have
+      male/female/other which maps to the phenopacket Sex field)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-    exact_mappings:
+    related_mappings:
     - ARGO:sample_registration.gender
     rank: 1000
     owner: Individual
@@ -678,10 +729,16 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337
-      For resources where there may be more than one organism being studied it is
-      advisable to indicate the taxonomic identifier of that organism, to its most
-      specific level
+    description: NCBI taxonomic identifier NCBITaxon For resources where there may
+      be more than one organism being studied it is advisable to indicate the taxonomic
+      identifier of that organism, to its most specific level
+    examples:
+    - value: NCBITaxon:9606
+      object:
+        id: NCBITaxon:9606
+    - value: NCBITaxon:1337
+      object:
+        id: NCBITaxon:1337
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Individual
     domain_of:
@@ -698,8 +755,9 @@ attributes:
     description: An TimeElement object describing the age of the individual at the
       last time of collection. The Age object allows the encoding of the age either
       as ISO8601 duration or time interval (preferred), or as ontology term object.
-      See http://build.fhir.org/datatypes
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://build.fhir.org/datatypes
     rank: 1000
     owner: Individual
     domain_of:
@@ -714,7 +772,7 @@ attributes:
         value: 5
     description: Vital status of the individual. If not present it is assumed that
       the individual is alive. If present it will default to 'false' i.e. the individual
-      was alive when the data was collected. ARGO mapping donor::vital_status
+      was alive when the data was collected.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.vital_status

@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-namespaceprefix">Slot: namespacePrefix</h1>
-<p><em>The prefix used in the CURIE of an OntologyClass e.g. HP, MP, ECO For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI</em></p>
+<p><em>The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/namespacePrefix">phenopackets:namespacePrefix</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Resource/">Resource</a></td>
-<td>Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED. FHIR mapping: CodeSystem (http://www.hl7.org/fhir/codesystem.html)</td>
+<td>Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -541,6 +548,25 @@
 <tr>
 <td>Owner</td>
 <td><a href="../Resource/">Resource</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HP</td>
+</tr>
+<tr>
+<td>MP</td>
+</tr>
+<tr>
+<td>ECO</td>
 </tr>
 </tbody>
 </table>
@@ -591,9 +617,13 @@ annotations:
   rank:
     tag: rank
     value: 5
-description: The prefix used in the CURIE of an OntologyClass e.g. HP, MP, ECO For
-  example an HPO term will have a CURIE like this - HP:0012828 which should be used
-  in combination with the iri_prefix to form a fully-resolvable IRI
+description: The prefix used in the CURIE of an OntologyClass For example an HPO term
+  will have a CURIE like this - HP:0012828 which should be used in combination with
+  the iri_prefix to form a fully-resolvable IRI
+examples:
+- value: HP
+- value: MP
+- value: ECO
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Resource

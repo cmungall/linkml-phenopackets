@@ -431,6 +431,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    See Also
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -492,7 +499,7 @@
 
 
 <h1 id="slot-clinicaltnmfinding">Slot: clinicalTnmFinding</h1>
-<p><em>Cancer findings in the TNM system that is relevant to the diagnosis of cancer. See https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid values include child terms of NCIT:C48232 (Cancer TNM Finding) ARGO mapping primary_diagnosis::clinical_t_category ARGO mapping primary_diagnosis::clinical_n_category ARGO mapping primary_diagnosis::clinical_m_category</em></p>
+<p><em>Cancer findings in the TNM system that is relevant to the diagnosis of cancer. Valid values include child terms of NCIT:C48232 (Cancer TNM Finding)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/clinicalTnmFinding">phenopackets:clinicalTnmFinding</a></p>
 <!-- no inheritance hierarchy -->
@@ -566,6 +573,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.cancer.gov/about-cancer/diagnosis-staging/staging">https://www.cancer.gov/about-cancer/diagnosis-staging/staging</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -604,8 +615,8 @@
 <td>phenopackets:clinicalTnmFinding</td>
 </tr>
 <tr>
-<td>exact</td>
-<td>ARGO:primary_diagnosis.clinical_t_category</td>
+<td>narrow</td>
+<td>ARGO:primary_diagnosis.clinical_t_category, ARGO:primary_diagnosis.clinical_n_category, ARGO:primary_diagnosis.clinical_m_category</td>
 </tr>
 </tbody>
 </table>
@@ -618,12 +629,14 @@ annotations:
     tag: rank
     value: 6
 description: Cancer findings in the TNM system that is relevant to the diagnosis of
-  cancer. See https://www.cancer.gov/about-cancer/diagnosis-staging/staging Valid
-  values include child terms of NCIT:C48232 (Cancer TNM Finding) ARGO mapping primary_diagnosis::clinical_t_category
-  ARGO mapping primary_diagnosis::clinical_n_category ARGO mapping primary_diagnosis::clinical_m_category
+  cancer. Valid values include child terms of NCIT:C48232 (Cancer TNM Finding)
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-exact_mappings:
+see_also:
+- https://www.cancer.gov/about-cancer/diagnosis-staging/staging
+narrow_mappings:
 - ARGO:primary_diagnosis.clinical_t_category
+- ARGO:primary_diagnosis.clinical_n_category
+- ARGO:primary_diagnosis.clinical_m_category
 rank: 1000
 owner: Disease
 domain_of:

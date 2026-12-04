@@ -485,7 +485,7 @@
 
 
 <h1 id="slot-severity">Slot: severity</h1>
-<p><em>Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities FHIR mapping: Condition.severity</em></p>
+<p><em>Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/severity">phenopackets:severity</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +501,7 @@
 <tbody>
 <tr>
 <td><a href="../PhenotypicFeature/">PhenotypicFeature</a></td>
-<td>An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency FHIR mapping: Condition (https://www.hl7.org/fhir/condition.html) or Observation (https://www.hl7.org/fhir/observation.html)</td>
+<td>An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -581,6 +581,10 @@
 <td>native</td>
 <td>phenopackets:severity</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Condition.severity</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -591,9 +595,10 @@ annotations:
   rank:
     tag: rank
     value: 4
-description: 'Severity of the condition e.g. subclasses of HP:0012824-Severity or
-  SNOMED:272141005-Severities FHIR mapping: Condition.severity'
+description: Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+exact_mappings:
+- FHIR:Condition.severity
 rank: 1000
 owner: PhenotypicFeature
 domain_of:

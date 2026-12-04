@@ -283,19 +283,19 @@ Update {
 <tr>
 <td><a href="../comment/">comment</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Textual comment about the changes made to the content and/or reason for the update. OPTIONAL</td>
+<td>Textual comment about the changes made to the content and/or reason for the update.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timestamp/">timestamp</a></td>
 <td>1 <br/> <a href="../String/">String</a></td>
-<td>ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED</td>
+<td>ISO8601 UTC timestamps at which this record was updated, in the format YYYY-MM-DDTHH:MM:SS.SSSZ</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../updatedBy/">updatedBy</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Information about the person/organisation/network that has updated the phenopacket. OPTIONAL</td>
+<td>Information about the person/organisation/network that has updated the phenopacket.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -360,7 +360,7 @@ attributes:
         tag: rank
         value: 3
     description: Textual comment about the changes made to the content and/or reason
-      for the update. OPTIONAL
+      for the update.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -373,7 +373,9 @@ attributes:
         tag: rank
         value: 1
     description: ISO8601 UTC timestamps at which this record was updated, in the format
-      YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED
+      YYYY-MM-DDTHH:MM:SS.SSSZ
+    examples:
+    - value: '2007-12-03T10:15:30.00Z'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - TimeElement
@@ -387,7 +389,7 @@ attributes:
         tag: rank
         value: 2
     description: Information about the person/organisation/network that has updated
-      the phenopacket. OPTIONAL
+      the phenopacket.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -411,7 +413,7 @@ attributes:
         tag: rank
         value: 3
     description: Textual comment about the changes made to the content and/or reason
-      for the update. OPTIONAL
+      for the update.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Update
@@ -425,7 +427,9 @@ attributes:
         tag: rank
         value: 1
     description: ISO8601 UTC timestamps at which this record was updated, in the format
-      YYYY-MM-DDTHH:MM:SS.SSSZ e.g. 2007-12-03T10:15:30.00Z REQUIRED
+      YYYY-MM-DDTHH:MM:SS.SSSZ
+    examples:
+    - value: '2007-12-03T10:15:30.00Z'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Update
     domain_of:
@@ -440,7 +444,7 @@ attributes:
         tag: rank
         value: 2
     description: Information about the person/organisation/network that has updated
-      the phenopacket. OPTIONAL
+      the phenopacket.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Update

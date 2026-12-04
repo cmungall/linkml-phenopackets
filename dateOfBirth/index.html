@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-dateofbirth">Slot: dateOfBirth</h1>
-<p><em>The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute e.g. "2018-03-01T00:00:00Z" for someone born on an unknown day in March 2018 or "2018-01-01T00:00:00Z" for someone born on an unknown day in 2018 or empty if unknown/ not stated.</em></p>
+<p><em>The date of birth of the individual as an ISO8601 UTC timestamp - rounded down to the closest known year/month/day/hour/minute or empty if unknown/ not stated.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/dateOfBirth">phenopackets:dateOfBirth</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Individual/">Individual</a></td>
-<td>An individual (or subject) typically corresponds to an individual human or another organism. FHIR mapping: Patient (https://www.hl7.org/fhir/patient.html).</td>
+<td>An individual (or subject) typically corresponds to an individual human or another organism.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -541,6 +548,22 @@
 <tr>
 <td>Owner</td>
 <td><a href="../Individual/">Individual</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2018-03-01T00:00:00Z</td>
+</tr>
+<tr>
+<td>2018-01-01T00:00:00Z</td>
 </tr>
 </tbody>
 </table>
@@ -592,9 +615,12 @@ annotations:
     tag: rank
     value: 3
 description: The date of birth of the individual as an ISO8601 UTC timestamp - rounded
-  down to the closest known year/month/day/hour/minute e.g. &quot;2018-03-01T00:00:00Z&quot;
-  for someone born on an unknown day in March 2018 or &quot;2018-01-01T00:00:00Z&quot; for someone
-  born on an unknown day in 2018 or empty if unknown/ not stated.
+  down to the closest known year/month/day/hour/minute or empty if unknown/ not stated.
+examples:
+- value: '2018-03-01T00:00:00Z'
+  description: someone born on an unknown day in March 2018
+- value: '2018-01-01T00:00:00Z'
+  description: someone born on an unknown day in 2018
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Individual

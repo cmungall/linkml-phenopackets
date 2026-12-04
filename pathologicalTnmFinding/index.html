@@ -492,7 +492,6 @@
 
 
 <h1 id="slot-pathologicaltnmfinding">Slot: pathologicalTnmFinding</h1>
-<p><em>ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category ARGO mapping specimen::pathological_m_category</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/pathologicalTnmFinding">phenopackets:pathologicalTnmFinding</a></p>
 <!-- no inheritance hierarchy -->
@@ -508,7 +507,7 @@
 <tbody>
 <tr>
 <td><a href="../Biosample/">Biosample</a></td>
-<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).</td>
+<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -604,8 +603,8 @@
 <td>phenopackets:pathologicalTnmFinding</td>
 </tr>
 <tr>
-<td>exact</td>
-<td>ARGO:specimen.pathological_t_category</td>
+<td>narrow</td>
+<td>ARGO:specimen.pathological_t_category, ARGO:specimen.pathological_n_category, ARGO:specimen.pathological_m_category</td>
 </tr>
 </tbody>
 </table>
@@ -617,11 +616,12 @@ annotations:
   rank:
     tag: rank
     value: 15
-description: ARGO mapping specimen::pathological_t_category ARGO mapping specimen::pathological_n_category
-  ARGO mapping specimen::pathological_m_category
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
-exact_mappings:
+narrow_mappings:
 - ARGO:specimen.pathological_t_category
+- ARGO:specimen.pathological_n_category
+- ARGO:specimen.pathological_m_category
 rank: 1000
 owner: Biosample
 domain_of:

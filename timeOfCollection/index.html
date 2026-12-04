@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    See Also
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-timeofcollection">Slot: timeOfCollection</h1>
-<p><em>An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes</em></p>
+<p><em>An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/timeOfCollection">phenopackets:timeOfCollection</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Biosample/">Biosample</a></td>
-<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).</td>
+<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -544,6 +551,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="http://build.fhir.org/datatypes">http://build.fhir.org/datatypes</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -592,8 +603,10 @@ annotations:
     tag: rank
     value: 10
 description: An TimeElement describing either the age of the individual this biosample
-  was derived from at the time of collection, or the time itself. See http://build.fhir.org/datatypes
+  was derived from at the time of collection, or the time itself.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- http://build.fhir.org/datatypes
 rank: 1000
 owner: Biosample
 domain_of:

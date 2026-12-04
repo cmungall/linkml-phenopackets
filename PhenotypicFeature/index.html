@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,7 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-phenotypicfeature">Class: PhenotypicFeature</h1>
-<p><em>An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency FHIR mapping: Condition (https://www.hl7.org/fhir/condition.html) or Observation (https://www.hl7.org/fhir/observation.html)</em></p>
+<p><em>An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/PhenotypicFeature">phenopackets:PhenotypicFeature</a></p>
 <div class="mermaid">erDiagram
@@ -322,7 +327,7 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../description/">description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Free-text description of the phenotype. Note this is not a acceptable place to document/describe the phenotype - the type and onset etc... fields should be used for this purpose.</td>
+<td>Free-text description of the phenotype.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -334,7 +339,7 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../excluded/">excluded</a></td>
 <td>0..1 <br/> <a href="../Boolean/">Boolean</a></td>
-<td>Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field. <em>CAUTION</em> It is imperative to check this field for correct interpretation of the phenotype!</td>
+<td>Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -346,7 +351,7 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../onset/">onset</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td>the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674 FHIR mapping: Condition.onset</td>
+<td>the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -358,13 +363,13 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../severity/">severity</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities FHIR mapping: Condition.severity</td>
+<td>Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../type/">type</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>The primary ontology class which describes the phenotype. For example "HP:0001363"  "Craniosynostosis" FHIR mapping: Condition.identifier</td>
+<td>The primary ontology class which describes the phenotype.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -394,6 +399,11 @@ TimeElement ||--|o TimeInterval : "interval"
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/condition.html">https://www.hl7.org/fhir/condition.html</a></li>
+<li><a href="https://www.hl7.org/fhir/observation.html">https://www.hl7.org/fhir/observation.html</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -416,6 +426,10 @@ TimeElement ||--|o TimeInterval : "interval"
 <td>native</td>
 <td>phenopackets:PhenotypicFeature</td>
 </tr>
+<tr>
+<td>related</td>
+<td>FHIR:Condition, FHIR:Observation</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -423,10 +437,15 @@ TimeElement ||--|o TimeInterval : "interval"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: PhenotypicFeature
-description: 'An individual phenotypic feature, observed as either present or absent
-  (negated), with possible onset, modifiers and frequency FHIR mapping: Condition
-  (https://www.hl7.org/fhir/condition.html) or Observation (https://www.hl7.org/fhir/observation.html)'
+description: An individual phenotypic feature, observed as either present or absent
+  (negated), with possible onset, modifiers and frequency
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/condition.html
+- https://www.hl7.org/fhir/observation.html
+related_mappings:
+- FHIR:Condition
+- FHIR:Observation
 attributes:
   description:
     name: description
@@ -434,9 +453,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: Free-text description of the phenotype. Note this is not a acceptable
-      place to document/describe the phenotype - the type and onset etc... fields
-      should be used for this purpose.
+    description: Free-text description of the phenotype.
+    comments:
+    - Note this is not a acceptable place to document/describe the phenotype - the
+      type and onset etc... fields should be used for this purpose.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - Cohort
@@ -470,8 +490,10 @@ attributes:
       is 'false', in other words the phenotype was observed. Therefore it is only
       required in cases to indicate that the phenotype was looked for, but found to
       be absent. More formally, this modifier indicates the logical negation of the
-      OntologyClass used in the 'type' field. *CAUTION* It is imperative to check
-      this field for correct interpretation of the phenotype!
+      OntologyClass used in the 'type' field.
+    comments:
+    - '*CAUTION* It is imperative to check this field for correct interpretation of
+      the phenotype!'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -499,9 +521,11 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: 'the values of this will come from the HPO onset hierarchy i.e. subclasses
-      of HP:0003674 FHIR mapping: Condition.onset'
+    description: the values of this will come from the HPO onset hierarchy i.e. subclasses
+      of HP:0003674
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.onset
     rank: 1000
     domain_of:
     - PhenotypicFeature
@@ -528,9 +552,11 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: 'Severity of the condition e.g. subclasses of HP:0012824-Severity
-      or SNOMED:272141005-Severities FHIR mapping: Condition.severity'
+    description: Severity of the condition e.g. subclasses of HP:0012824-Severity
+      or SNOMED:272141005-Severities
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.severity
     rank: 1000
     domain_of:
     - PhenotypicFeature
@@ -542,9 +568,16 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'The primary ontology class which describes the phenotype. For example
-      "HP:0001363"  "Craniosynostosis" FHIR mapping: Condition.identifier'
+    description: The primary ontology class which describes the phenotype.
+    examples:
+    - value: HP:0001363
+      description: Craniosynostosis
+      object:
+        id: HP:0001363
+        label: Craniosynostosis
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.identifier
     domain_of:
     - TypedQuantity
     - PhenotypicFeature
@@ -556,10 +589,15 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: PhenotypicFeature
-description: 'An individual phenotypic feature, observed as either present or absent
-  (negated), with possible onset, modifiers and frequency FHIR mapping: Condition
-  (https://www.hl7.org/fhir/condition.html) or Observation (https://www.hl7.org/fhir/observation.html)'
+description: An individual phenotypic feature, observed as either present or absent
+  (negated), with possible onset, modifiers and frequency
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/condition.html
+- https://www.hl7.org/fhir/observation.html
+related_mappings:
+- FHIR:Condition
+- FHIR:Observation
 attributes:
   description:
     name: description
@@ -567,9 +605,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: Free-text description of the phenotype. Note this is not a acceptable
-      place to document/describe the phenotype - the type and onset etc... fields
-      should be used for this purpose.
+    description: Free-text description of the phenotype.
+    comments:
+    - Note this is not a acceptable place to document/describe the phenotype - the
+      type and onset etc... fields should be used for this purpose.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: PhenotypicFeature
     domain_of:
@@ -605,8 +644,10 @@ attributes:
       is 'false', in other words the phenotype was observed. Therefore it is only
       required in cases to indicate that the phenotype was looked for, but found to
       be absent. More formally, this modifier indicates the logical negation of the
-      OntologyClass used in the 'type' field. *CAUTION* It is imperative to check
-      this field for correct interpretation of the phenotype!
+      OntologyClass used in the 'type' field.
+    comments:
+    - '*CAUTION* It is imperative to check this field for correct interpretation of
+      the phenotype!'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: PhenotypicFeature
@@ -637,9 +678,11 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: 'the values of this will come from the HPO onset hierarchy i.e. subclasses
-      of HP:0003674 FHIR mapping: Condition.onset'
+    description: the values of this will come from the HPO onset hierarchy i.e. subclasses
+      of HP:0003674
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.onset
     rank: 1000
     owner: PhenotypicFeature
     domain_of:
@@ -668,9 +711,11 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: 'Severity of the condition e.g. subclasses of HP:0012824-Severity
-      or SNOMED:272141005-Severities FHIR mapping: Condition.severity'
+    description: Severity of the condition e.g. subclasses of HP:0012824-Severity
+      or SNOMED:272141005-Severities
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.severity
     rank: 1000
     owner: PhenotypicFeature
     domain_of:
@@ -683,9 +728,16 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'The primary ontology class which describes the phenotype. For example
-      "HP:0001363"  "Craniosynostosis" FHIR mapping: Condition.identifier'
+    description: The primary ontology class which describes the phenotype.
+    examples:
+    - value: HP:0001363
+      description: Craniosynostosis
+      object:
+        id: HP:0001363
+        label: Craniosynostosis
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.identifier
     owner: PhenotypicFeature
     domain_of:
     - TypedQuantity

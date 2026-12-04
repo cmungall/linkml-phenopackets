@@ -424,6 +424,20 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    Comments
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +499,7 @@
 
 
 <h1 id="slot-term">Slot: term</h1>
-<p><em>The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent) ARGO mapping primary_diagnosis::submitter_primary_diagnosis_id</em></p>
+<p><em>The identifier of this disease</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/term">phenopackets:term</a></p>
 <!-- no inheritance hierarchy -->
@@ -544,6 +558,32 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MONDO:0007043</td>
+</tr>
+<tr>
+<td>OMIM:101600</td>
+</tr>
+<tr>
+<td>Orphanet:710</td>
+</tr>
+<tr>
+<td>DOID:14705</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>note these are all equivalent</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -595,8 +635,22 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710,
-  DOID:14705 (note these are all equivalent) ARGO mapping primary_diagnosis::submitter_primary_diagnosis_id
+description: The identifier of this disease
+comments:
+- note these are all equivalent
+examples:
+- value: MONDO:0007043
+  object:
+    id: MONDO:0007043
+- value: OMIM:101600
+  object:
+    id: OMIM:101600
+- value: Orphanet:710
+  object:
+    id: Orphanet:710
+- value: DOID:14705
+  object:
+    id: DOID:14705
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 exact_mappings:
 - ARGO:primary_diagnosis.submitter_primary_diagnosis_id

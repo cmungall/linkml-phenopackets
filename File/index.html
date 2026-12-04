@@ -296,7 +296,7 @@ File ||--}o DictionaryEntry : "fileAttributes, individualToFileIdentifiers"
 <tr>
 <td><a href="../uri/">uri</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444</td>
+<td>URI for the file</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -408,7 +408,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
+    description: URI for the file
+    examples:
+    - value: file://data/genomes/file1.vcf.gz
+    - value: https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -463,7 +466,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: URI for the file e.g. file://data/genomes/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
+    description: URI for the file
+    examples:
+    - value: file://data/genomes/file1.vcf.gz
+    - value: https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: File

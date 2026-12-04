@@ -485,7 +485,6 @@
 
 
 <h1 id="slot-code">Slot: code</h1>
-<p><em>FHIR mapping: Procedure.code</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/code">phenopackets:code</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +500,7 @@
 <tbody>
 <tr>
 <td><a href="../Procedure/">Procedure</a></td>
-<td>A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743": "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)</td>
+<td>A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743": "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -581,6 +580,10 @@
 <td>native</td>
 <td>phenopackets:code</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Procedure.code</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -591,8 +594,10 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: 'FHIR mapping: Procedure.code'
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+exact_mappings:
+- FHIR:Procedure.code
 rank: 1000
 owner: Procedure
 domain_of:

@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-iso8601duration">Slot: iso8601duration</h1>
-<p><em>The :ref:<code>ISO 8601&lt;metadata_date_time&gt;</code> age of this object as ISO8601 duration or time intervals. e.g. P40Y10M05D)</em></p>
+<p><em>The :ref:<code>ISO 8601&lt;metadata_date_time&gt;</code> age of this object as ISO8601 duration or time intervals.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/iso8601duration">phenopackets:iso8601duration</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Age/">Age</a></td>
-<td>See http://build.fhir.org/datatypes and http://build.fhir.org/condition-definitions.html#Condition.onset_x_ In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/</td>
+<td>In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -541,6 +548,19 @@
 <tr>
 <td>Owner</td>
 <td><a href="../Age/">Age</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P40Y10M05D</td>
 </tr>
 </tbody>
 </table>
@@ -592,7 +612,9 @@ annotations:
     tag: rank
     value: 1
 description: The :ref:`ISO 8601&lt;metadata_date_time&gt;` age of this object as ISO8601
-  duration or time intervals. e.g. P40Y10M05D)
+  duration or time intervals.
+examples:
+- value: P40Y10M05D
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Age

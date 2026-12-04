@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,7 +260,6 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-externalreference">Class: ExternalReference</h1>
-<p><em>FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/ExternalReference">phenopackets:ExternalReference</a></p>
 <div class="mermaid">erDiagram
@@ -283,19 +287,19 @@ ExternalReference {
 <tr>
 <td><a href="../description/">description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>Human readable title or display string for the reference FHIR mapping: Reference.display</td>
+<td>Human readable title or display string for the reference</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier</td>
+<td>e.g. ISBN, PMID:123456, DOI:...,</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../reference/">reference</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td>A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the <code>id</code> field FHIR mapping Reference.reference</td>
+<td>A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the <code>id</code> field</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -331,6 +335,10 @@ ExternalReference {
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/references.html">https://www.hl7.org/fhir/references.html</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -353,6 +361,10 @@ ExternalReference {
 <td>native</td>
 <td>phenopackets:ExternalReference</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Reference</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -360,8 +372,12 @@ ExternalReference {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: ExternalReference
-description: 'FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)'
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/references.html
+exact_mappings:
+- FHIR:Reference
 attributes:
   description:
     name: description
@@ -369,9 +385,10 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: 'Human readable title or display string for the reference FHIR mapping:
-      Reference.display'
+    description: Human readable title or display string for the reference
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.display
     domain_of:
     - Cohort
     - ExternalReference
@@ -390,8 +407,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier'
+    description: e.g. ISBN, PMID:123456, DOI:...,
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.identifier
     domain_of:
     - Cohort
     - Family
@@ -412,8 +431,10 @@ attributes:
         tag: rank
         value: 2
     description: A full or partial URL pointing to the external reference if no commonly
-      resolvable identifier can be used in the `id` field FHIR mapping Reference.reference
+      resolvable identifier can be used in the `id` field
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.reference
     domain_of:
     - Evidence
     - ExternalReference
@@ -424,8 +445,12 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: ExternalReference
-description: 'FHIR mapping: Reference (https://www.hl7.org/fhir/references.html)'
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/references.html
+exact_mappings:
+- FHIR:Reference
 attributes:
   description:
     name: description
@@ -433,9 +458,10 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: 'Human readable title or display string for the reference FHIR mapping:
-      Reference.display'
+    description: Human readable title or display string for the reference
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.display
     owner: ExternalReference
     domain_of:
     - Cohort
@@ -455,8 +481,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'e.g. ISBN, PMID:123456, DOI:..., FHIR mapping: Reference.identifier'
+    description: e.g. ISBN, PMID:123456, DOI:...,
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.identifier
     owner: ExternalReference
     domain_of:
     - Cohort
@@ -478,8 +506,10 @@ attributes:
         tag: rank
         value: 2
     description: A full or partial URL pointing to the external reference if no commonly
-      resolvable identifier can be used in the `id` field FHIR mapping Reference.reference
+      resolvable identifier can be used in the `id` field
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Reference.reference
     owner: ExternalReference
     domain_of:
     - Evidence

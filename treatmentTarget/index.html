@@ -485,7 +485,7 @@
 
 
 <h1 id="slot-treatmenttarget">Slot: treatmentTarget</h1>
-<p><em>The condition or disease that this treatment was intended to address. FHIR mapping Procedure::reasonCode</em></p>
+<p><em>The condition or disease that this treatment was intended to address.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/treatmentTarget">phenopackets:treatmentTarget</a></p>
 <!-- no inheritance hierarchy -->
@@ -581,6 +581,10 @@
 <td>native</td>
 <td>phenopackets:treatmentTarget</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Procedure.reasonCode</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -592,8 +596,9 @@ annotations:
     tag: rank
     value: 5
 description: The condition or disease that this treatment was intended to address.
-  FHIR mapping Procedure::reasonCode
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+exact_mappings:
+- FHIR:Procedure.reasonCode
 rank: 1000
 owner: MedicalAction
 domain_of:

@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-url">Slot: url</h1>
-<p><em>For OBO ontologies, this should always be the PURL, e.g. http://purl.obolibrary.org/obo/hp.owl, http://purl.obolibrary.org/obo/hp.obo</em></p>
+<p><em>For OBO ontologies, this should always be the PURL</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/url">phenopackets:url</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Resource/">Resource</a></td>
-<td>Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED. FHIR mapping: CodeSystem (http://www.hl7.org/fhir/codesystem.html)</td>
+<td>Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -541,6 +548,22 @@
 <tr>
 <td>Owner</td>
 <td><a href="../Resource/">Resource</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>http://purl.obolibrary.org/obo/hp.owl</td>
+</tr>
+<tr>
+<td>http://purl.obolibrary.org/obo/hp.obo</td>
 </tr>
 </tbody>
 </table>
@@ -591,8 +614,10 @@ annotations:
   rank:
     tag: rank
     value: 3
-description: For OBO ontologies, this should always be the PURL, e.g. http://purl.obolibrary.org/obo/hp.owl,
-  http://purl.obolibrary.org/obo/hp.obo
+description: For OBO ontologies, this should always be the PURL
+examples:
+- value: http://purl.obolibrary.org/obo/hp.owl
+- value: http://purl.obolibrary.org/obo/hp.obo
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Resource

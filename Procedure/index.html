@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,7 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-procedure">Class: Procedure</h1>
-<p><em>A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743": "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)</em></p>
+<p><em>A clinical procedure performed on a subject. By preference a single concept to indicate both the procedure and the body site should be used. In cases where this is not possible, the body site should be indicated using a separate ontology class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743": "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy of the skin from the forearm</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Procedure">phenopackets:Procedure</a></p>
 <div class="mermaid">erDiagram
@@ -309,13 +314,13 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../bodySite/">bodySite</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>FHIR mapping: Procedure.bodySite</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../code/">code</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>FHIR mapping: Procedure.code</td>
+<td></td>
 <td>direct</td>
 </tr>
 <tr>
@@ -357,6 +362,10 @@ TimeElement ||--|o TimeInterval : "interval"
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/procedure.html">https://www.hl7.org/fhir/procedure.html</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -379,6 +388,10 @@ TimeElement ||--|o TimeInterval : "interval"
 <td>native</td>
 <td>phenopackets:Procedure</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Procedure</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -391,8 +404,12 @@ description: 'A clinical procedure performed on a subject. By preference a singl
   where this is not possible, the body site should be indicated using a separate ontology
   class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743":
   "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy
-  of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)'
+  of the skin from the forearm'
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/procedure.html
+exact_mappings:
+- FHIR:Procedure
 attributes:
   bodySite:
     name: bodySite
@@ -400,8 +417,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'FHIR mapping: Procedure.bodySite'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.bodySite
     rank: 1000
     domain_of:
     - Procedure
@@ -414,8 +433,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'FHIR mapping: Procedure.code'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.code
     rank: 1000
     domain_of:
     - Procedure
@@ -445,8 +466,12 @@ description: 'A clinical procedure performed on a subject. By preference a singl
   where this is not possible, the body site should be indicated using a separate ontology
   class. e.g. {"code":{"NCIT:C51585": "Biopsy of Soft Palate"}} {"code":{"NCIT:C28743":
   "Punch Biopsy"}, "body_site":{"UBERON:0003403": "skin of forearm"}} - a punch biopsy
-  of the skin from the forearm FHIR mapping: Procedure (https://www.hl7.org/fhir/procedure.html)'
+  of the skin from the forearm'
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/procedure.html
+exact_mappings:
+- FHIR:Procedure
 attributes:
   bodySite:
     name: bodySite
@@ -454,8 +479,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'FHIR mapping: Procedure.bodySite'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.bodySite
     rank: 1000
     owner: Procedure
     domain_of:
@@ -469,8 +496,10 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'FHIR mapping: Procedure.code'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Procedure.code
     rank: 1000
     owner: Procedure
     domain_of:

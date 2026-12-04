@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,7 +260,6 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-evidence">Class: Evidence</h1>
-<p><em>FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Evidence">phenopackets:Evidence</a></p>
 <div class="mermaid">erDiagram
@@ -291,13 +295,13 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <tr>
 <td><a href="../evidenceCode/">evidenceCode</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>The encoded evidence type using, for example the Evidence &amp; Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code</td>
+<td>The encoded evidence type using, for example the Evidence &amp; Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../reference/">reference</a></td>
 <td>0..1 <br/> <a href="../ExternalReference/">ExternalReference</a></td>
-<td>FHIR mapping: Condition.evidence.detail</td>
+<td></td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -321,6 +325,10 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence">https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -343,6 +351,10 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <td>native</td>
 <td>phenopackets:Evidence</td>
 </tr>
+<tr>
+<td>exact</td>
+<td>FHIR:Condition.evidence</td>
+</tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source</h2>
@@ -350,8 +362,12 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Evidence
-description: 'FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)'
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
+exact_mappings:
+- FHIR:Condition.evidence
 attributes:
   evidenceCode:
     name: evidenceCode
@@ -359,9 +375,13 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'The encoded evidence type using, for example the Evidence &amp; Conclusion
-      Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code'
+    description: The encoded evidence type using, for example the Evidence &amp; Conclusion
+      Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://purl.obolibrary.org/obo/eco.owl
+    exact_mappings:
+    - FHIR:Condition.evidence.code
     rank: 1000
     domain_of:
     - Evidence
@@ -373,8 +393,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'FHIR mapping: Condition.evidence.detail'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.evidence.detail
     rank: 1000
     domain_of:
     - Evidence
@@ -387,8 +409,12 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Evidence
-description: 'FHIR mapping: Condition.evidence (https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence)'
+description: ''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
+exact_mappings:
+- FHIR:Condition.evidence
 attributes:
   evidenceCode:
     name: evidenceCode
@@ -396,9 +422,13 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: 'The encoded evidence type using, for example the Evidence &amp; Conclusion
-      Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl) FHIR mapping: Condition.evidence.code'
+    description: The encoded evidence type using, for example the Evidence &amp; Conclusion
+      Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    see_also:
+    - http://purl.obolibrary.org/obo/eco.owl
+    exact_mappings:
+    - FHIR:Condition.evidence.code
     rank: 1000
     owner: Evidence
     domain_of:
@@ -411,8 +441,10 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: 'FHIR mapping: Condition.evidence.detail'
+    description: ''
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+    exact_mappings:
+    - FHIR:Condition.evidence.detail
     rank: 1000
     owner: Evidence
     domain_of:

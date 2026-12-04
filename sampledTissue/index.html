@@ -424,6 +424,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    Comments
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -485,7 +492,7 @@
 
 
 <h1 id="slot-sampledtissue">Slot: sampledTissue</h1>
-<p><em>UBERON class describing the tissue from which the specimen was collected. PDX-MI mapping: 'Specimen tumor tissue' FHIR mapping: Specimen.type ARGO mapping sample_registration::specimen_tissue_source</em></p>
+<p><em>UBERON class describing the tissue from which the specimen was collected.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/sampledTissue">phenopackets:sampledTissue</a></p>
 <!-- no inheritance hierarchy -->
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Biosample/">Biosample</a></td>
-<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).</td>
+<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -544,6 +551,10 @@
 </tr>
 </tbody>
 </table>
+<h2 id="comments">Comments</h2>
+<ul>
+<li>PDX-MI mapping: 'Specimen tumor tissue'</li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -583,7 +594,7 @@
 </tr>
 <tr>
 <td>exact</td>
-<td>ARGO:sample_registration.specimen_tissue_source</td>
+<td>FHIR:Specimen.type, ARGO:sample_registration.specimen_tissue_source</td>
 </tr>
 </tbody>
 </table>
@@ -595,11 +606,12 @@ annotations:
   rank:
     tag: rank
     value: 5
-description: 'UBERON class describing the tissue from which the specimen was collected.
-  PDX-MI mapping: ''Specimen tumor tissue'' FHIR mapping: Specimen.type ARGO mapping
-  sample_registration::specimen_tissue_source'
+description: UBERON class describing the tissue from which the specimen was collected.
+comments:
+- 'PDX-MI mapping: ''Specimen tumor tissue'''
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 exact_mappings:
+- FHIR:Specimen.type
 - ARGO:sample_registration.specimen_tissue_source
 rank: 1000
 owner: Biosample

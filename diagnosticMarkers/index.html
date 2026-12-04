@@ -431,6 +431,13 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    Examples
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#identifier-and-mapping-information" class="md-nav__link">
     Identifier and Mapping Information
   </a>
@@ -492,7 +499,7 @@
 
 
 <h1 id="slot-diagnosticmarkers">Slot: diagnosticMarkers</h1>
-<p><em>Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748 (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)</em></p>
+<p><em>Clinically relevant bio markers. Most of the assays such as IHC are covered by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/diagnosticMarkers">phenopackets:diagnosticMarkers</a></p>
 <!-- no inheritance hierarchy -->
@@ -508,7 +515,7 @@
 <tbody>
 <tr>
 <td><a href="../Biosample/">Biosample</a></td>
-<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample. FHIR mapping: Specimen (http://www.hl7.org/fhir/specimen.html).</td>
+<td>A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -566,6 +573,22 @@
 </tr>
 </tbody>
 </table>
+<h2 id="examples">Examples</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NCIT:C68748</td>
+</tr>
+<tr>
+<td>NCIT:C131711</td>
+</tr>
+</tbody>
+</table>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="annotations">Annotations</h3>
 <table>
@@ -614,8 +637,18 @@ annotations:
     tag: rank
     value: 16
 description: Clinically relevant bio markers. Most of the assays such as IHC are covered
-  by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure). e.g. NCIT:C68748
-  (HER2/Neu Positive), NCIT:C131711 (Human Papillomavirus-18 Positive)
+  by the NCIT under the sub-hierarchy NCIT:C25294 (Laboratory Procedure).
+examples:
+- value: NCIT:C68748
+  description: HER2/Neu Positive
+  object:
+    id: NCIT:C68748
+    label: HER2/Neu Positive
+- value: NCIT:C131711
+  description: Human Papillomavirus-18 Positive
+  object:
+    id: NCIT:C131711
+    label: Human Papillomavirus-18 Positive
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Biosample
