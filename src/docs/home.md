@@ -8,7 +8,8 @@ This is a [LinkML](https://linkml.io/) rendering of the Phenopackets schema. It 
 tooling adds to the Protobuf source: additional validation, Python classes, and conversion to and from RDF.
 
 The schema corresponds to [release 2.0.0](https://github.com/phenopackets/phenopacket-schema/releases/tag/2.0.0)
-of phenopacket-schema. It is not edited by hand: a script converts the protobuf files of that release. The
+of phenopacket-schema. It is not edited by hand: a script converts the protobuf files of that release, and takes
+the requirement levels and the descriptions that they do not have from the pages of its documentation. The
 [README](https://github.com/cmungall/linkml-phenopackets#readme) of the repository describes how to generate it
 again, and lists the
 [differences from protobuf](https://github.com/cmungall/linkml-phenopackets#differences-from-protobuf).

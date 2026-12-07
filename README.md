@@ -27,8 +27,9 @@ The LinkML schema is generated using a script [proto2linkml](https://github.com/
 use of specific *conventions* in the Protobuf source, such as the use of particular controlled
 keywords in `//` comments. As such, this code is *not* generalizable to other protobuf schemas.
 
-Note we intentionally don't use out of band-info. We have not done additional curation based on the `.rst` docs,
-it comes from protobuf.
+The script also reads the `.rst` pages of the documentation of the same release, for the requirement levels and
+descriptions that the Protobuf source does not have. Note we have not done additional curation by hand: what is in
+the generated modules comes from the Protobuf source or from those pages.
 
 ### Which version of Phenopackets is this?
 
@@ -42,13 +43,14 @@ version of Protobuf that its `Timestamp` and `Any` types come from. To generate 
 everything that is derived from it:
 
 ```bash
-make auto deploy    # downloads the protobuf files of the release and converts them
+make auto deploy    # downloads the protobuf files and the documentation pages of the release and converts them
 make descriptors    # only needed after changing the release or a pin, see below
 make all py jsonschema src/linkml_phenopackets/pydantic/model.py
 make test sync-examples
 ```
 
-`make test` compares the schema with what `protoc` makes of the same protobuf files, which is stored in
+`make test` compares the schema with what `protoc` makes of the same protobuf files, and with what docutils reads
+in the same documentation pages. Both are stored in
 [tests/input](https://github.com/cmungall/linkml-phenopackets/tree/main/tests/input) by `make descriptors`. Every message, field, oneof and enum of the release has to be
 in the schema, with its documentation, and the generated modules may not define anything else. See
 [tests/test_schema](https://github.com/cmungall/linkml-phenopackets/blob/main/tests/test_schema/test_protobuf_conformance.py), which also describes how each protobuf
@@ -63,7 +65,7 @@ each of these, so a line in one of these forms is taken out of the description:
 
 | In the comment | In the schema |
 |---|---|
-| `REQUIRED`, `OPTIONAL` | `required: true` for `REQUIRED`. An attribute is optional without it |
+| `REQUIRED`, `OPTIONAL` | `required: true` for `REQUIRED`. Most required fields are marked on the documentation pages instead, see below |
 | `FHIR mapping: Condition.onset` | a mapping to `FHIR:Condition.onset`. A link behind it is in `see_also` |
 | `ARGO mapping donor::vital_status` | a mapping to `ARGO:donor.vital_status` |
 | a link on a line of its own, or `See <link>` | `see_also` |
@@ -81,9 +83,35 @@ and another name of the element, as in `(aka term, concept)` (`aliases`).
   comment. So is a mapping that cannot be written as a CURIE.
 - **Examples.** An example of an ontology class has the CURIE as its `value`, the label as its `description`, and
   the class itself as its `object`. The documentation shows the value, and the JSON Schema gets the object, which
-  is what is valid there.
+  is what is valid there. An ontology class needs its label, so a CURIE without one is not an example of a class:
+  it stays in the description (`e.g. NCBITaxon:9606`).
 - **Other comments.** Only the comment that documents an element is treated this way. The comments around it are
   `comments`, as they are written. The comments of Google's `Timestamp` and `Any` are descriptions as they are.
+
+### What is taken from the documentation pages
+
+The [documentation](https://phenopacket-schema.readthedocs.io/) of phenopacket-schema describes each element on a
+page, with a table of its fields, or of its values for an enumeration. The pages say things that the protobuf files
+do not. The schema takes these from the pages of the same release:
+
+| On the page | In the schema |
+|---|---|
+| a multiplicity of `1..1` or `1..*`, or `REQUIRED` | `required: true` |
+| `RECOMMENDED` | `recommended: true` |
+| the description of a field or of an enum value | its `description`, when the protobuf comment gives none |
+| the first paragraph about a message | the `description` of its class, when the protobuf comment gives none |
+
+- **Required fields.** 72 fields are required: 9 by their protobuf comment and 63 by their page. These are the
+  fields that the JSON Schema of the [phenopacket-tools](https://github.com/phenopackets/phenopacket-tools)
+  validator requires, apart from its enum and boolean fields. The pages mark ten more fields as required, which
+  the schema leaves optional: the nine fields that are an enum, such as `VitalStatus.status`, and
+  `MetaData.resources`. Protobuf leaves an enum out of JSON when it has its default value (`UNKNOWN_STATUS`), and
+  the command line tool of that validator writes it back before it checks a file. It does not require `resources`.
+- **Recommended fields.** A recommended field that is missing is not an error. LinkML reports it as a warning when
+  the validator is run with its `RecommendedSlotsPlugin`.
+- **Descriptions.** The text of a page is taken as plain text: a link is its text, with its target in `see_also`.
+  A description that only says `see text` is left out. So is a table that the pages do not show because it is
+  malformed, which is the case for the values of `MoleculeContext`.
 
 ### Differences from protobuf
 
@@ -91,9 +119,12 @@ The schema describes a phenopacket as it is written in JSON or YAML: attributes 
 of the fields (`individual_id` is `individualId`, and the VRS `_id` fields are `Id`). A few things are not
 carried over exactly:
 
-- **Requirement levels.** A field is required only if its protobuf comment says `REQUIRED`. The documentation
-  of the release marks many more fields as required or recommended (`Phenopacket.id` for example). These
-  are not in the protobuf files, and so they are not in the schema.
+- **Requirement levels.** Protobuf has no required fields. The schema requires the fields that the comments and
+  the documentation pages mark as required, see above. Two phenopackets that the release tests its own Python
+  classes with lack such fields (a dose interval without a schedule frequency, a variation descriptor without an
+  id): `linkml-validate` reports them as invalid, and the Python classes of this package do not load them. A
+  number can be required, and protobuf leaves out a number that is 0: a reference range that starts at 0 has no
+  `low` in a file that protobuf wrote, and is reported as incomplete.
 - **Maps.** `File.fileAttributes` and `File.individualToFileIdentifiers` are `map<string, string>` fields.
   They are dictionaries of `DictionaryEntry` objects. The `{key: value}` form of protobuf is valid; the Python
   classes write `{key: {key: ..., value: ...}}`.
