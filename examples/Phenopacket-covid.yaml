@@ -1,12 +1,13 @@
+id: arbitrary.phenopacket.id
 metaData:
   created: '2021-08-17T00:00:00Z'
   createdBy: anonymous biocurator
+  phenopacketSchemaVersion: 2.0.0
   externalReferences:
   - description: 'The Imperfect Cytokine Storm: Severe COVID-19 With ARDS in a Patient
       on Durable LVAD Support'
     id: DOI:10.1016/j.jaccas.2020.04.001
     reference: PMID:32292915
-  phenopacketSchemaVersion: 2.0.0
   resources:
   - id: hp
     iriPrefix: http://purl.obolibrary.org/obo/HP_
@@ -51,21 +52,20 @@ metaData:
     url: https://ucum.org
     version: '2.1'
 diseases:
-- excluded: true
-  term:
+- term:
     id: MONDO:0005015
     label: diabetes mellitus
-- excluded: false
-  term:
+  excluded: true
+- term:
     id: MONDO:0004994
     label: cardiomyopathy
-- excluded: false
-  onset:
-    timestamp: '2020-03-17T00:00:00Z'
-  term:
+  excluded: false
+- term:
     id: MONDO:0100096
     label: COVID-19
-id: arbitrary.phenopacket.id
+  excluded: false
+  onset:
+    timestamp: '2020-03-17T00:00:00Z'
 measurements:
 - assay:
     id: LOINC:26474-7
@@ -190,60 +190,60 @@ medicalActions:
         label: Every Four Weeks
     drugType: UNKNOWN_DRUG_TYPE
 phenotypicFeatures:
-- excluded: false
-  onset:
-    timestamp: '2021-02-01T05:00:00Z'
-  type:
+- type:
     id: HP:0001945
     label: 'Fever '
-- excluded: false
+  excluded: false
   onset:
     timestamp: '2021-02-01T05:00:00Z'
-  type:
+- type:
     id: HP:0030157
     label: Flank pain
-- excluded: false
+  excluded: false
   onset:
     timestamp: '2021-02-01T05:00:00Z'
-  type:
+- type:
     id: HP:0000790
     label: Hematuria
-- excluded: false
+  excluded: false
   onset:
     timestamp: '2021-02-01T05:00:00Z'
-  type:
+- type:
     id: HP:0012625
     label: Stage 3 chronic kidney disease
-- excluded: false
+  excluded: false
   onset:
-    interval:
-      end: '2020-03-20T00:00:00Z'
-      start: '2020-03-18T00:00:00Z'
-  type:
+    timestamp: '2021-02-01T05:00:00Z'
+- type:
     id: HP:0003326
     label: Myalgia
-- excluded: false
+  excluded: false
   onset:
     interval:
       end: '2020-03-20T00:00:00Z'
       start: '2020-03-18T00:00:00Z'
-  type:
+- type:
     id: HP:0002014
     label: Diarrhea
-- excluded: false
+  excluded: false
   onset:
     interval:
       end: '2020-03-20T00:00:00Z'
       start: '2020-03-18T00:00:00Z'
-  type:
+- type:
     id: HP:0002094
     label: Dyspnea
-- excluded: false
+  excluded: false
   onset:
-    timestamp: '2020-03-20T00:00:00Z'
-  type:
+    interval:
+      end: '2020-03-20T00:00:00Z'
+      start: '2020-03-18T00:00:00Z'
+- type:
     id: HP:0033677
     label: Acute respiratory distress syndrome
+  excluded: false
+  onset:
+    timestamp: '2020-03-20T00:00:00Z'
 subject:
   id: P123542
   karyotypicSex: UNKNOWN_KARYOTYPE

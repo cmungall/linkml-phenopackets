@@ -1,4 +1,5 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -64,6 +65,10 @@
   },
   "diseases": [
     {
+      "term": {
+        "id": "MONDO:0008327",
+        "label": "exfoliation syndrome"
+      },
       "excluded": false,
       "onset": {
         "ontologyClass": {
@@ -74,14 +79,9 @@
       "primarySite": {
         "id": "UBERON:0004549",
         "label": "right eye"
-      },
-      "term": {
-        "id": "MONDO:0008327",
-        "label": "exfoliation syndrome"
       }
     }
   ],
-  "id": "arbitrary.id",
   "measurements": [
     {
       "assay": {
@@ -95,6 +95,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm[Hg]",
+            "label": "millimetres of mercury"
+          },
+          "value": 14.0,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -102,12 +107,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm[Hg]",
-            "label": "millimetres of mercury"
-          },
-          "value": 14.0
+          }
         }
       }
     },
@@ -146,6 +146,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm",
+            "label": "millimeter"
+          },
+          "value": 3.93,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -153,12 +158,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm",
-            "label": "millimeter"
-          },
-          "value": 3.93
+          }
         }
       }
     },
@@ -174,6 +174,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm",
+            "label": "millimeter"
+          },
+          "value": 5.21,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -181,12 +186,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm",
-            "label": "millimeter"
-          },
-          "value": 5.21
+          }
         }
       }
     },
@@ -230,6 +230,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:[diop]",
+            "label": "diopter"
+          },
+          "value": -0.25,
           "referenceRange": {
             "high": 30.0,
             "low": -30.0,
@@ -237,12 +242,7 @@
               "id": "LOINC:79895-9",
               "label": "Subjective refraction method"
             }
-          },
-          "unit": {
-            "id": "UCUM:[diop]",
-            "label": "diopter"
-          },
-          "value": -0.25
+          }
         }
       }
     },
@@ -255,6 +255,11 @@
         "typedQuantities": [
           {
             "quantity": {
+              "unit": {
+                "id": "UCUM:[diop]",
+                "label": "diopter"
+              },
+              "value": -0.5,
               "referenceRange": {
                 "high": 30.0,
                 "low": -30.0,
@@ -262,12 +267,7 @@
                   "id": "LOINC:79895-9",
                   "label": "Subjective refraction method"
                 }
-              },
-              "unit": {
-                "id": "UCUM:[diop]",
-                "label": "diopter"
-              },
-              "value": -0.5
+              }
             },
             "type": {
               "id": "LOINC:79846-2",
@@ -276,6 +276,11 @@
           },
           {
             "quantity": {
+              "unit": {
+                "id": "UCUM:degree",
+                "label": "degree (plane angle)"
+              },
+              "value": 110.0,
               "referenceRange": {
                 "high": 30.0,
                 "low": -30.0,
@@ -283,12 +288,7 @@
                   "id": "LOINC:79895-9",
                   "label": "Subjective refraction method"
                 }
-              },
-              "unit": {
-                "id": "UCUM:degree",
-                "label": "degree (plane angle)"
-              },
-              "value": 110.0
+              }
             },
             "type": {
               "id": "LOINC:9829-8",
@@ -315,6 +315,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:[diop]",
+            "label": "diopter"
+          },
+          "value": -0.25,
           "referenceRange": {
             "high": 30.0,
             "low": -30.0,
@@ -322,12 +327,7 @@
               "id": "LOINC:79895-9",
               "label": "Subjective refraction method"
             }
-          },
-          "unit": {
-            "id": "UCUM:[diop]",
-            "label": "diopter"
-          },
-          "value": -0.25
+          }
         }
       }
     },
@@ -343,6 +343,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm[Hg]",
+            "label": "millimetres of mercury"
+          },
+          "value": 29.0,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -350,12 +355,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm[Hg]",
-            "label": "millimetres of mercury"
-          },
-          "value": 29.0
+          }
         }
       }
     }
@@ -363,13 +363,13 @@
   "medicalActions": [
     {
       "procedure": {
-        "bodySite": {
-          "id": "UBERON:0004549",
-          "label": "right eye"
-        },
         "code": {
           "id": "NCIT:C157809",
           "label": "Cataract Surgery"
+        },
+        "bodySite": {
+          "id": "UBERON:0004549",
+          "label": "right eye"
         },
         "performed": {
           "age": {
@@ -388,13 +388,13 @@
     },
     {
       "procedure": {
-        "bodySite": {
-          "id": "UBERON:0004548",
-          "label": "left eye"
-        },
         "code": {
           "id": "NCIT:C157809",
           "label": "Cataract Surgery"
+        },
+        "bodySite": {
+          "id": "UBERON:0004548",
+          "label": "left eye"
         },
         "performed": {
           "age": {
@@ -459,13 +459,13 @@
     },
     {
       "procedure": {
-        "bodySite": {
-          "id": "UBERON:0004549",
-          "label": "right eye"
-        },
         "code": {
           "id": "LOINC:29031-2",
           "label": "Right eye YAG mode"
+        },
+        "bodySite": {
+          "id": "UBERON:0004549",
+          "label": "right eye"
         },
         "performed": {
           "age": {
@@ -485,6 +485,10 @@
   ],
   "phenotypicFeatures": [
     {
+      "type": {
+        "id": "HP:0000539",
+        "label": "Abnormality of refraction"
+      },
       "excluded": true,
       "modifiers": [
         {
@@ -496,31 +500,13 @@
         "age": {
           "iso8601duration": "P70Y"
         }
-      },
-      "type": {
-        "id": "HP:0000539",
-        "label": "Abnormality of refraction"
       }
     },
     {
-      "excluded": false,
-      "modifiers": [
-        {
-          "id": "HP:0012834",
-          "label": "Right"
-        }
-      ],
-      "onset": {
-        "age": {
-          "iso8601duration": "P71Y1M"
-        }
-      },
       "type": {
         "id": "HP:0000545",
         "label": "Myopia"
-      }
-    },
-    {
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -532,32 +518,46 @@
         "age": {
           "iso8601duration": "P71Y1M"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "NCIT:C50618",
         "label": "Intraocular Pressure Increased"
+      },
+      "excluded": false,
+      "modifiers": [
+        {
+          "id": "HP:0012834",
+          "label": "Right"
+        }
+      ],
+      "onset": {
+        "age": {
+          "iso8601duration": "P71Y1M"
+        }
       }
     },
     {
-      "excluded": true,
       "type": {
         "id": "HP:0007686",
         "label": "Abnormal pupillary function"
-      }
+      },
+      "excluded": true
     },
     {
-      "excluded": true,
       "type": {
         "id": "HP:0012629",
         "label": "Phakodonesis"
-      }
+      },
+      "excluded": true
     },
     {
-      "excluded": true,
       "type": {
         "id": "SCTID:414775001",
         "label": "monovision"
-      }
+      },
+      "excluded": true
     }
   ],
   "subject": {

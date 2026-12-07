@@ -1,4 +1,5 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -48,11 +49,11 @@
   },
   "biosamples": [
     {
+      "id": "prostate biosample ID",
       "histologicalDiagnosis": {
         "id": "NCIT:C5596",
         "label": "Prostate Acinar Adenocarcinoma"
       },
-      "id": "prostate biosample ID",
       "individualId": "patient1",
       "procedure": {
         "code": {
@@ -79,11 +80,11 @@
       }
     },
     {
+      "id": "right ureter biosample ID",
       "histologicalDiagnosis": {
         "id": "NCIT:C38757",
         "label": "Negative Finding"
       },
-      "id": "right ureter biosample ID",
       "individualId": "patient1",
       "procedure": {
         "code": {
@@ -102,11 +103,11 @@
       }
     },
     {
+      "id": "left ureter biosample ID",
       "histologicalDiagnosis": {
         "id": "NCIT:C38757",
         "label": "Negative Finding"
       },
-      "id": "left ureter biosample ID",
       "individualId": "patient1",
       "procedure": {
         "code": {
@@ -125,8 +126,10 @@
       }
     },
     {
+      "id": "bladder biopsy id",
       "files": [
         {
+          "uri": "file://data/genomes/urothelial_ca_wgs.vcf.gz",
           "fileAttributes": {
             "genomeAssembly": {
               "key": "genomeAssembly",
@@ -146,15 +149,13 @@
               "key": "sample1",
               "value": "BS342730"
             }
-          },
-          "uri": "file://data/genomes/urothelial_ca_wgs.vcf.gz"
+          }
         }
       ],
       "histologicalDiagnosis": {
         "id": "NCIT:C39853",
         "label": "Infiltrating Urothelial Carcinoma"
       },
-      "id": "bladder biopsy id",
       "individualId": "patient1",
       "procedure": {
         "code": {
@@ -177,8 +178,10 @@
       }
     },
     {
+      "id": "pelvic lymph node biosample ID",
       "files": [
         {
+          "uri": "file://data/genomes/metastasis_wgs.vcf.gz",
           "fileAttributes": {
             "genomeAssembly": {
               "key": "genomeAssembly",
@@ -198,11 +201,9 @@
               "key": "sample5",
               "value": "BS730275"
             }
-          },
-          "uri": "file://data/genomes/metastasis_wgs.vcf.gz"
+          }
         }
       ],
-      "id": "pelvic lymph node biosample ID",
       "individualId": "patient1",
       "procedure": {
         "code": {
@@ -227,6 +228,10 @@
   ],
   "diseases": [
     {
+      "term": {
+        "id": "NCIT:C39853",
+        "label": "Infiltrating Urothelial Carcinoma"
+      },
       "clinicalTnmFinding": [
         {
           "id": "NCIT:C48766",
@@ -247,15 +252,12 @@
           "label": "Stage IV"
         }
       ],
-      "excluded": false,
-      "term": {
-        "id": "NCIT:C39853",
-        "label": "Infiltrating Urothelial Carcinoma"
-      }
+      "excluded": false
     }
   ],
   "files": [
     {
+      "uri": "file://data/genomes/germline_wgs.vcf.gz",
       "fileAttributes": {
         "genomeAssembly": {
           "key": "genomeAssembly",
@@ -275,34 +277,32 @@
           "key": "example case",
           "value": "NA12345"
         }
-      },
-      "uri": "file://data/genomes/germline_wgs.vcf.gz"
+      }
     }
   ],
-  "id": "arbitrary.id",
   "phenotypicFeatures": [
     {
+      "type": {
+        "id": "HP:0100518",
+        "label": "Dysuria"
+      },
       "excluded": false,
       "severity": {
         "id": "HP:0012828",
         "label": "Severe"
-      },
-      "type": {
-        "id": "HP:0100518",
-        "label": "Dysuria"
       }
     },
     {
-      "excluded": false,
       "type": {
         "id": "HP:0000790",
         "label": "Hematuria"
-      }
+      },
+      "excluded": false
     }
   ],
   "subject": {
-    "dateOfBirth": "1964-03-15T00:00:00Z",
     "id": "patient1",
+    "dateOfBirth": "1964-03-15T00:00:00Z",
     "karyotypicSex": "UNKNOWN_KARYOTYPE",
     "sex": "MALE"
   },

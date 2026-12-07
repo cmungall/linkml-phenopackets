@@ -1,10 +1,11 @@
+id: '1'
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
+  phenopacketSchemaVersion: 2.0.0
   externalReferences:
   - description: Xiong J, et al., 2019
     id: PMID:30855487
-  phenopacketSchemaVersion: 2.0.0
   resources:
   - id: hp
     iriPrefix: http://purl.obolibrary.org/obo/HP_
@@ -30,19 +31,18 @@ metaData:
     namespacePrefix: OMIM
     url: https://www.omim.org
     version: '2022-11-23'
-id: '1'
 interpretations:
-- diagnosis:
+- id: arbitrary interpretation id
+  diagnosis:
     disease:
       id: OMIM:609637
       label: Holoprosencephaly 5
     genomicInterpretations:
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: genomic interpretation id
+    - subjectOrBiosampleId: genomic interpretation id
+      interpretationStatus: CAUSATIVE
       variantInterpretation:
-        acmgPathogenicityClassification: PATHOGENIC
-        therapeuticActionability: UNKNOWN_ACTIONABILITY
         variationDescriptor:
+          id: variant id
           allelicState:
             id: GENO:0000135
             label: heterozygous
@@ -52,7 +52,6 @@ interpretations:
           geneContext:
             symbol: ZIC2
             valueId: 'HGNC:12873 '
-          id: variant id
           moleculeContext: unspecified_molecule_context
           vcfRecord:
             alt: G
@@ -60,10 +59,14 @@ interpretations:
             genomeAssembly: GRCh38
             pos: 99983133
             ref: C
-  id: arbitrary interpretation id
+        acmgPathogenicityClassification: PATHOGENIC
+        therapeuticActionability: UNKNOWN_ACTIONABILITY
   progressStatus: COMPLETED
 phenotypicFeatures:
-- evidence:
+- type:
+    id: HP:0000238
+    label: Hydrocephalus
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -74,10 +77,10 @@ phenotypicFeatures:
   onset:
     gestationalAge:
       weeks: 40
-  type:
-    id: HP:0000238
-    label: Hydrocephalus
-- evidence:
+- type:
+    id: HP:0002507
+    label: Semilobar holoprosencephaly
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -89,10 +92,10 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
-    id: HP:0002507
-    label: Semilobar holoprosencephaly
-- evidence:
+- type:
+    id: HP:0001750
+    label: Single ventricle
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -103,24 +106,10 @@ phenotypicFeatures:
   onset:
     gestationalAge:
       weeks: 40
-  type:
-    id: HP:0001750
-    label: Single ventricle
-- evidence:
-  - evidenceCode:
-      id: ECO:0000033
-      label: author statement supported by traceable reference
-    reference:
-      description: Xiong J, et al., 2019
-      id: PMID:30855487
-  excluded: false
-  onset:
-    age:
-      iso8601duration: P9M
-  type:
+- type:
     id: HP:0001272
     label: Cerebellar atrophy
-- evidence:
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -131,10 +120,10 @@ phenotypicFeatures:
   onset:
     age:
       iso8601duration: P9M
-  type:
+- type:
     id: HP:0100702
     label: Arachnoid cyst
-- evidence:
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -145,10 +134,24 @@ phenotypicFeatures:
   onset:
     age:
       iso8601duration: P9M
-  type:
+- type:
     id: HP:0001272
     label: Cerebellar atrophy
-- evidence:
+  evidence:
+  - evidenceCode:
+      id: ECO:0000033
+      label: author statement supported by traceable reference
+    reference:
+      description: Xiong J, et al., 2019
+      id: PMID:30855487
+  excluded: false
+  onset:
+    age:
+      iso8601duration: P9M
+- type:
+    id: HP:0001263
+    label: Global developmental delay
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -160,10 +163,10 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003593
       label: Infantile onset
-  type:
-    id: HP:0001263
-    label: Global developmental delay
-- evidence:
+- type:
+    id: HP:0001347
+    label: Hyperreflexia
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -174,9 +177,6 @@ phenotypicFeatures:
   onset:
     gestationalAge:
       weeks: 40
-  type:
-    id: HP:0001347
-    label: Hyperreflexia
 subject:
   id: nine-month old infant
   karyotypicSex: UNKNOWN_KARYOTYPE

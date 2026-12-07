@@ -1,3 +1,4 @@
+id: arbitrary.id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -34,10 +35,10 @@ metaData:
     url: http://purl.obolibrary.org/obo/hp.owl
     version: '2022-06-11'
 biosamples:
-- histologicalDiagnosis:
+- id: prostate biosample ID
+  histologicalDiagnosis:
     id: NCIT:C5596
     label: Prostate Acinar Adenocarcinoma
-  id: prostate biosample ID
   individualId: patient1
   procedure:
     code:
@@ -55,10 +56,10 @@ biosamples:
   tumorProgression:
     id: NCIT:C95606
     label: Second Primary Malignant Neoplasm
-- histologicalDiagnosis:
+- id: right ureter biosample ID
+  histologicalDiagnosis:
     id: NCIT:C38757
     label: Negative Finding
-  id: right ureter biosample ID
   individualId: patient1
   procedure:
     code:
@@ -70,10 +71,10 @@ biosamples:
   timeOfCollection:
     age:
       iso8601duration: P52Y2M
-- histologicalDiagnosis:
+- id: left ureter biosample ID
+  histologicalDiagnosis:
     id: NCIT:C38757
     label: Negative Finding
-  id: left ureter biosample ID
   individualId: patient1
   procedure:
     code:
@@ -85,8 +86,10 @@ biosamples:
   timeOfCollection:
     age:
       iso8601duration: P52Y2M
-- files:
-  - fileAttributes:
+- id: bladder biopsy id
+  files:
+  - uri: file://data/genomes/urothelial_ca_wgs.vcf.gz
+    fileAttributes:
       genomeAssembly:
         key: genomeAssembly
         value: GRCh38
@@ -100,11 +103,9 @@ biosamples:
       sample1:
         key: sample1
         value: BS342730
-    uri: file://data/genomes/urothelial_ca_wgs.vcf.gz
   histologicalDiagnosis:
     id: NCIT:C39853
     label: Infiltrating Urothelial Carcinoma
-  id: bladder biopsy id
   individualId: patient1
   procedure:
     code:
@@ -119,8 +120,10 @@ biosamples:
   tumorProgression:
     id: NCIT:C84509
     label: Primary Malignant Neoplasm
-- files:
-  - fileAttributes:
+- id: pelvic lymph node biosample ID
+  files:
+  - uri: file://data/genomes/metastasis_wgs.vcf.gz
+    fileAttributes:
       genomeAssembly:
         key: genomeAssembly
         value: GRCh38
@@ -134,8 +137,6 @@ biosamples:
       sample5:
         key: sample5
         value: BS730275
-    uri: file://data/genomes/metastasis_wgs.vcf.gz
-  id: pelvic lymph node biosample ID
   individualId: patient1
   procedure:
     code:
@@ -151,7 +152,10 @@ biosamples:
     id: NCIT:C3261
     label: Metastatic Neoplasm
 diseases:
-- clinicalTnmFinding:
+- term:
+    id: NCIT:C39853
+    label: Infiltrating Urothelial Carcinoma
+  clinicalTnmFinding:
   - id: NCIT:C48766
     label: pT2b Stage Finding
   - id: NCIT:C48750
@@ -162,11 +166,9 @@ diseases:
   - id: NCIT:C27971
     label: Stage IV
   excluded: false
-  term:
-    id: NCIT:C39853
-    label: Infiltrating Urothelial Carcinoma
 files:
-- fileAttributes:
+- uri: file://data/genomes/germline_wgs.vcf.gz
+  fileAttributes:
     genomeAssembly:
       key: genomeAssembly
       value: GRCh38
@@ -180,22 +182,20 @@ files:
     example case:
       key: example case
       value: NA12345
-  uri: file://data/genomes/germline_wgs.vcf.gz
-id: arbitrary.id
 phenotypicFeatures:
-- excluded: false
+- type:
+    id: HP:0100518
+    label: Dysuria
+  excluded: false
   severity:
     id: HP:0012828
     label: Severe
-  type:
-    id: HP:0100518
-    label: Dysuria
-- excluded: false
-  type:
+- type:
     id: HP:0000790
     label: Hematuria
+  excluded: false
 subject:
-  dateOfBirth: '1964-03-15T00:00:00Z'
   id: patient1
+  dateOfBirth: '1964-03-15T00:00:00Z'
   karyotypicSex: UNKNOWN_KARYOTYPE
   sex: MALE

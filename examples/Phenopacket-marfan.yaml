@@ -1,3 +1,4 @@
+id: id-C
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -34,11 +35,10 @@ metaData:
     url: https://ucum.org
     version: '2.1'
 diseases:
-- excluded: false
-  term:
+- term:
     id: OMIM:154700
     label: Marfan syndrome
-id: id-C
+  excluded: false
 medicalActions:
 - treatment:
     agent:
@@ -61,10 +61,10 @@ medicalActions:
       id: NCIT:C38288
       label: Oral Route of Administration
 phenotypicFeatures:
-- excluded: false
-  type:
+- type:
     id: HP:0002616
     label: Aortic root aneurysm
+  excluded: false
 subject:
   id: proband C
   karyotypicSex: UNKNOWN_KARYOTYPE

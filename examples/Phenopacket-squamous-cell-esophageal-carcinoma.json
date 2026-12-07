@@ -1,4 +1,5 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -63,6 +64,7 @@
       }
     },
     {
+      "id": "biosample 2",
       "diagnosticMarkers": [
         {
           "id": "NCIT:C131711",
@@ -73,7 +75,6 @@
         "id": "NCIT:C4024",
         "label": "Esophageal Squamous Cell Carcinoma"
       },
-      "id": "biosample 2",
       "individualId": "proband A",
       "procedure": {
         "code": {
@@ -121,6 +122,10 @@
   ],
   "diseases": [
     {
+      "term": {
+        "id": "NCIT:C4024",
+        "label": "Esophageal Squamous Cell Carcinoma"
+      },
       "clinicalTnmFinding": [
         {
           "id": "NCIT:C48724",
@@ -135,14 +140,9 @@
           "label": "M0 Stage Finding"
         }
       ],
-      "excluded": false,
-      "term": {
-        "id": "NCIT:C4024",
-        "label": "Esophageal Squamous Cell Carcinoma"
-      }
+      "excluded": false
     }
   ],
-  "id": "arbitrary.id",
   "subject": {
     "id": "proband A",
     "karyotypicSex": "UNKNOWN_KARYOTYPE",
