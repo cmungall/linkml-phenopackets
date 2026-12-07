@@ -36,6 +36,7 @@ classes:
         exact_mappings: 
           - ARGO:donor.submitter_donor_id
         range: string
+        required: true
       karyotypicSex: 
         annotations: 
           rank: 7
@@ -53,16 +54,7 @@ classes:
       taxonomy: 
         annotations: 
           rank: 9
-        description: NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level
-        examples: 
-          - 
-            object: 
-              id: NCBITaxon:9606
-            value: NCBITaxon:9606
-          - 
-            object: 
-              id: NCBITaxon:1337
-            value: NCBITaxon:1337
+        description: NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level
         inlined: true
         range: OntologyClass
       timeAtLastEncounter: 
@@ -71,6 +63,7 @@ classes:
         description: An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.
         inlined: true
         range: TimeElement
+        recommended: true
         see_also: 
           - http://build.fhir.org/datatypes
       vitalStatus: 
@@ -80,6 +73,7 @@ classes:
         exact_mappings: 
           - ARGO:donor.vital_status
         range: VitalStatus
+        recommended: true
     description: An individual (or subject) typically corresponds to an individual human or another organism.
     exact_mappings: 
       - FHIR:Patient
@@ -90,7 +84,7 @@ classes:
       causeOfDeath: 
         annotations: 
           rank: 3
-        description: ''
+        description: Should be left blank if patient not known to be deceased
         exact_mappings: 
           - ARGO:donor.cause_of_death
         inlined: true
@@ -98,22 +92,22 @@ classes:
       status: 
         annotations: 
           rank: 1
-        description: ''
+        description: one of UNKNOWN_STATUS, ALIVE, DECEASED.
         range: Status
       survivalTimeInDays: 
         annotations: 
           rank: 4
-        description: ''
+        description: Number of days the patient was alive after their primary diagnosis
         exact_mappings: 
           - ARGO:donor.survival_time
         range: integer
       timeOfDeath: 
         annotations: 
           rank: 2
-        description: ''
+        description: Should be left blank if patient not known to be deceased
         inlined: true
         range: TimeElement
-    description: ''
+    description: This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).
 default_prefix: individual
 description: Automatic translation of phenopackets protobuf to LinkML.
 enums: 
@@ -123,47 +117,47 @@ enums:
       UNKNOWN_KARYOTYPE: 
         annotations: 
           rank: 0
-        description: ''
+        description: Untyped or inconclusive karyotyping
       XX: 
         annotations: 
           rank: 1
-        description: ''
+        description: Female
       XY: 
         annotations: 
           rank: 2
-        description: ''
+        description: Male
       XO: 
         annotations: 
           rank: 3
-        description: ''
+        description: Single X chromosome only
       XXY: 
         annotations: 
           rank: 4
-        description: ''
+        description: Two X and one Y chromosome
       XXX: 
         annotations: 
           rank: 5
-        description: ''
+        description: Three X chromosomes
       XXYY: 
         annotations: 
           rank: 6
-        description: ''
+        description: Two X chromosomes and two Y chromosomes
       XXXY: 
         annotations: 
           rank: 7
-        description: ''
+        description: Three X chromosomes and one Y chromosome
       XXXX: 
         annotations: 
           rank: 8
-        description: ''
+        description: Four X chromosomes
       XYY: 
         annotations: 
           rank: 9
-        description: ''
+        description: One X and two Y chromosomes
       OTHER_KARYOTYPE: 
         annotations: 
           rank: 10
-        description: ''
+        description: None of the above types
   Sex: 
     description: Sex of an individual
     exact_mappings: 
@@ -193,15 +187,19 @@ enums:
       UNKNOWN_STATUS: 
         annotations: 
           rank: 0
-        description: ''
+        description: Not assessed or not available.
       ALIVE: 
         annotations: 
           rank: 1
-        description: ''
+        description: Alive. Maps to NCIT:C37987
+        see_also: 
+          - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C37987
       DECEASED: 
         annotations: 
           rank: 2
-        description: ''
+        description: Dead. Maps to NCIT:C28554
+        see_also: 
+          - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28554
 id: https://w3id.org/linkml/phenopackets/individual
 imports: 
   - linkml:types

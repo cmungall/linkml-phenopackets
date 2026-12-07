@@ -32,6 +32,7 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: OntologyClass
+        recommended: true
       files: 
         annotations: 
           rank: 18
@@ -47,6 +48,7 @@ classes:
           - ARGO:specimen.tumour_histological_type
         inlined: true
         range: OntologyClass
+        recommended: true
       id: 
         annotations: 
           percent_encoded: true
@@ -55,6 +57,7 @@ classes:
         exact_mappings: 
           - ARGO:specimen.submitter_specimen_id
         range: string
+        required: true
       individualId: 
         annotations: 
           rank: 2
@@ -62,6 +65,7 @@ classes:
         exact_mappings: 
           - ARGO:specimen.submitter_donor_id
         range: string
+        recommended: true
       materialSample: 
         annotations: 
           rank: 19
@@ -70,26 +74,28 @@ classes:
           - ARGO:sample_registration.tumour_normal_designation
         inlined: true
         range: OntologyClass
+        recommended: true
       measurements: 
         annotations: 
           rank: 8
-        description: ''
+        description: List of measurements of the sample
         inlined_as_list: true
         multivalued: true
         range: Measurement
       pathologicalStage: 
         annotations: 
           rank: 14
-        description: ''
+        description: Pathological stage, if applicable.
         inlined: true
         narrow_mappings: 
           - ARGO:specimen.pathological_tumour_staging_system
           - ARGO:specimen.pathological_stage_group
         range: OntologyClass
+        recommended: true
       pathologicalTnmFinding: 
         annotations: 
           rank: 15
-        description: ''
+        description: Pathological TNM findings, if applicable.
         inlined_as_list: true
         multivalued: true
         narrow_mappings: 
@@ -97,6 +103,7 @@ classes:
           - ARGO:specimen.pathological_n_category
           - ARGO:specimen.pathological_m_category
         range: OntologyClass
+        recommended: true
       phenotypicFeatures: 
         annotations: 
           rank: 7
@@ -104,6 +111,7 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: PhenotypicFeature
+        recommended: true
       procedure: 
         annotations: 
           rank: 17
@@ -112,6 +120,7 @@ classes:
           - ARGO mapping specimen::specimen_acquisition_interval - Procedure::time_performed
         description: Clinical procedure performed on the subject in order to extract the biosample.
         range: Procedure
+        recommended: true
         related_mappings: 
           - ARGO:specimen.specimen_anatomic_location
           - ARGO:specimen.specimen_acquisition_interval
@@ -153,12 +162,7 @@ classes:
       taxonomy: 
         annotations: 
           rank: 9
-        description: NCBI taxonomic identifier (NCBITaxon) of the sample
-        examples: 
-          - 
-            object: 
-              id: NCBITaxon:9606
-            value: NCBITaxon:9606
+        description: NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606
         inlined: true
         range: OntologyClass
       timeOfCollection: 
@@ -167,6 +171,7 @@ classes:
         description: An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.
         inlined: true
         range: TimeElement
+        recommended: true
         see_also: 
           - http://build.fhir.org/datatypes
       tumorGrade: 
@@ -183,6 +188,7 @@ classes:
         description: Is the specimen tissue from the primary tumor, a metastasis or a recurrence? Most likely a child term of NCIT:C7062 (Neoplasm by Special Category) NCIT:C3677 (Benign Neoplasm) NCIT:C84509 (Primary Malignant Neoplasm) NCIT:C95606 (Second Primary Malignant Neoplasm) NCIT:C3261 (Metastatic Neoplasm) NCIT:C4813 (Recurrent Malignant Neoplasm)
         inlined: true
         range: OntologyClass
+        recommended: true
     comments: 
       - biosamples SAMN08666232 Human Cell Atlas
     description: A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample.

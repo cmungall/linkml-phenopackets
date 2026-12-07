@@ -1,11 +1,12 @@
+id: arbitrary proband id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
+  phenopacketSchemaVersion: 2.0.0
   externalReferences:
   - description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
       a case report'
     id: PMID:30808312
-  phenopacketSchemaVersion: 2.0.0
   resources:
   - id: hp
     iriPrefix: http://purl.obolibrary.org/obo/HP_
@@ -31,19 +32,18 @@ metaData:
     namespacePrefix: OMIM
     url: https://www.omim.org
     version: '2022-11-23'
-id: arbitrary proband id
 interpretations:
-- diagnosis:
+- id: arbitrary interpretation id
+  diagnosis:
     disease:
       id: OMIM:158810
       label: Bethlem myopathy 1
     genomicInterpretations:
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: arbitrary interpretation id
+    - subjectOrBiosampleId: arbitrary interpretation id
+      interpretationStatus: CAUSATIVE
       variantInterpretation:
-        acmgPathogenicityClassification: PATHOGENIC
-        therapeuticActionability: UNKNOWN_ACTIONABILITY
         variationDescriptor:
+          id: variant id
           allelicState:
             id: GENO:0000135
             label: heterozygous
@@ -53,7 +53,6 @@ interpretations:
           geneContext:
             symbol: COL6A1
             valueId: HGNC:2211
-          id: variant id
           moleculeContext: unspecified_molecule_context
           vcfRecord:
             alt: A
@@ -61,38 +60,14 @@ interpretations:
             genomeAssembly: GRCh38
             pos: 45989626
             ref: G
-  id: arbitrary interpretation id
+        acmgPathogenicityClassification: PATHOGENIC
+        therapeuticActionability: UNKNOWN_ACTIONABILITY
   progressStatus: COMPLETED
 phenotypicFeatures:
-- evidence:
-  - evidenceCode:
-      id: ECO:0000033
-      label: author statement supported by traceable reference
-    reference:
-      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
-        a case report'
-      id: PMID:30808312
-  excluded: false
-  onset:
-    ontologyClass:
-      id: HP:0003577
-      label: Congenital onset
-  type:
+- type:
     id: HP:0001629
     label: Ventricular septal defect
-- evidence:
-  - evidenceCode:
-      id: ECO:0000033
-      label: author statement supported by traceable reference
-    reference:
-      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
-        a case report'
-      id: PMID:30808312
-  excluded: false
-  type:
-    id: HP:0000280
-    label: Coarse facial features
-- evidence:
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -105,10 +80,38 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
+    id: HP:0000280
+    label: Coarse facial features
+  evidence:
+  - evidenceCode:
+      id: ECO:0000033
+      label: author statement supported by traceable reference
+    reference:
+      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
+        a case report'
+      id: PMID:30808312
+  excluded: false
+- type:
     id: HP:0008689
     label: Bilateral cryptorchidism
-- evidence:
+  evidence:
+  - evidenceCode:
+      id: ECO:0000033
+      label: author statement supported by traceable reference
+    reference:
+      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
+        a case report'
+      id: PMID:30808312
+  excluded: false
+  onset:
+    ontologyClass:
+      id: HP:0003577
+      label: Congenital onset
+- type:
+    id: HP:0001561
+    label: Polyhydramnios
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -121,26 +124,10 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0011461
       label: Fetal onset
-  type:
-    id: HP:0001561
-    label: Polyhydramnios
-- evidence:
-  - evidenceCode:
-      id: ECO:0000033
-      label: author statement supported by traceable reference
-    reference:
-      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
-        a case report'
-      id: PMID:30808312
-  excluded: false
-  onset:
-    ontologyClass:
-      id: HP:0003577
-      label: Congenital onset
-  type:
+- type:
     id: HP:0000054
     label: Micropenis
-- evidence:
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -153,10 +140,10 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
     id: HP:0001798
     label: Anonychia
-- evidence:
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -165,10 +152,26 @@ phenotypicFeatures:
         a case report'
       id: PMID:30808312
   excluded: false
-  type:
+  onset:
+    ontologyClass:
+      id: HP:0003577
+      label: Congenital onset
+- type:
     id: HP:0001320
     label: Cerebellar vermis hypoplasia
-- evidence:
+  evidence:
+  - evidenceCode:
+      id: ECO:0000033
+      label: author statement supported by traceable reference
+    reference:
+      description: 'COL6A1 mutation leading to Bethlem myopathy with recurrent hematuria:
+        a case report'
+      id: PMID:30808312
+  excluded: false
+- type:
+    id: HP:0000518
+    label: Cataract
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -181,10 +184,10 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003593
       label: Infantile onset
-  type:
-    id: HP:0000518
-    label: Cataract
-- evidence:
+- type:
+    id: HP:0002198
+    label: Dilated fourth ventricle
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -193,10 +196,10 @@ phenotypicFeatures:
         a case report'
       id: PMID:30808312
   excluded: false
-  type:
-    id: HP:0002198
-    label: Dilated fourth ventricle
-- evidence:
+- type:
+    id: HP:0100333
+    label: Unilateral cleft lip
+  evidence:
   - evidenceCode:
       id: ECO:0000033
       label: author statement supported by traceable reference
@@ -209,9 +212,6 @@ phenotypicFeatures:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
-    id: HP:0100333
-    label: Unilateral cleft lip
 subject:
   id: proband A
   karyotypicSex: UNKNOWN_KARYOTYPE

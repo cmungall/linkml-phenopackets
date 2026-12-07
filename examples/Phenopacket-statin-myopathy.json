@@ -1,14 +1,15 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2022-04-21T10:35:00Z",
     "createdBy": "anonymous biocurator",
+    "phenopacketSchemaVersion": "2.0.0",
     "externalReferences": [
       {
         "description": "Severe statin-induced autoimmune myopathy successfully treated with intravenous immunoglobulin",
         "id": "PMID:32444443"
       }
     ],
-    "phenopacketSchemaVersion": "2.0.0",
     "resources": [
       {
         "id": "ncit",
@@ -62,31 +63,30 @@
   },
   "diseases": [
     {
-      "excluded": false,
-      "onset": {
-        "age": {
-          "iso8601duration": "P55Y"
-        }
-      },
       "term": {
         "id": "MONDO:0005148",
         "label": "type 2 diabetes mellitus"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P55Y"
         }
-      },
+      }
+    },
+    {
       "term": {
         "id": "MONDO:0001134",
         "label": "essential hypertension"
+      },
+      "excluded": false,
+      "onset": {
+        "age": {
+          "iso8601duration": "P55Y"
+        }
       }
     }
   ],
-  "id": "arbitrary.id",
   "measurements": [
     {
       "assay": {
@@ -95,6 +95,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:U.L-1",
+            "label": "enzyme unit per liter"
+          },
+          "value": 4292.0,
           "referenceRange": {
             "high": 200.0,
             "low": 20.0,
@@ -102,12 +107,7 @@
               "id": "UCUM:U.L-1",
               "label": "enzyme unit per liter"
             }
-          },
-          "unit": {
-            "id": "UCUM:U.L-1",
-            "label": "enzyme unit per liter"
-          },
-          "value": 4292.0
+          }
         }
       }
     },
@@ -118,6 +118,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:U.L-1",
+            "label": "enzyme unit per liter"
+          },
+          "value": 234.0,
           "referenceRange": {
             "high": 36.0,
             "low": 4.0,
@@ -125,12 +130,7 @@
               "id": "UCUM:U.L-1",
               "label": "enzyme unit per liter"
             }
-          },
-          "unit": {
-            "id": "UCUM:U.L-1",
-            "label": "enzyme unit per liter"
-          },
-          "value": 234.0
+          }
         }
       }
     }
@@ -313,87 +313,87 @@
   ],
   "phenotypicFeatures": [
     {
-      "excluded": false,
-      "onset": {
-        "age": {
-          "iso8601duration": "P65Y"
-        }
-      },
       "type": {
         "id": "HP:0008994",
         "label": "Proximal muscle weakness in lower limbs"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P65Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0007289",
         "label": "Limb fasciculations"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P65Y"
         }
-      },
-      "type": {
-        "id": "HP:0008956",
-        "label": "Proximal lower limb amyotrophy"
       }
     },
     {
+      "type": {
+        "id": "HP:0008956",
+        "label": "Proximal lower limb amyotrophy"
+      },
+      "excluded": false,
+      "onset": {
+        "age": {
+          "iso8601duration": "P65Y"
+        }
+      }
+    },
+    {
+      "type": {
+        "id": "HP:0003808",
+        "label": "Abnormal muscle tone"
+      },
       "excluded": true,
       "onset": {
         "age": {
           "iso8601duration": "P65Y"
         }
-      },
-      "type": {
-        "id": "HP:0003808",
-        "label": "Abnormal muscle tone"
       }
     },
     {
-      "excluded": false,
-      "onset": {
-        "age": {
-          "iso8601duration": "P65Y"
-        }
-      },
       "type": {
         "id": "HP:0003391",
         "label": "Gowers sign"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P65Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0003551",
         "label": "Difficulty climbing stairs"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P65Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0006886",
         "label": "Impaired distal vibration sensation"
+      },
+      "excluded": false,
+      "onset": {
+        "age": {
+          "iso8601duration": "P65Y"
+        }
       }
     }
   ],

@@ -1,4 +1,5 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -30,9 +31,9 @@
       }
     ]
   },
-  "id": "arbitrary.id",
   "interpretations": [
     {
+      "id": "interpretation.id",
       "diagnosis": {
         "disease": {
           "id": "MONDO:0010679",
@@ -40,12 +41,11 @@
         },
         "genomicInterpretations": [
           {
-            "interpretationStatus": "CAUSATIVE",
             "subjectOrBiosampleId": "10-year old boy",
+            "interpretationStatus": "CAUSATIVE",
             "variantInterpretation": {
-              "acmgPathogenicityClassification": "PATHOGENIC",
-              "therapeuticActionability": "UNKNOWN_ACTIONABILITY",
               "variationDescriptor": {
+                "id": "variant-id",
                 "allelicState": {
                   "id": "GENO:0000134",
                   "label": "hemizygous"
@@ -64,7 +64,6 @@
                   "symbol": "DMD",
                   "valueId": "HGNC:2928"
                 },
-                "id": "variant-id",
                 "moleculeContext": "genomic",
                 "variation": {
                   "copyNumber": {
@@ -87,76 +86,77 @@
                     }
                   }
                 }
-              }
+              },
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "UNKNOWN_ACTIONABILITY"
             }
           }
         ]
       },
-      "id": "interpretation.id",
       "progressStatus": "SOLVED"
     }
   ],
   "phenotypicFeatures": [
     {
+      "type": {
+        "id": "HP:0031936",
+        "label": "Delayed ability to walk"
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P1Y6M"
         }
-      },
-      "type": {
-        "id": "HP:0031936",
-        "label": "Delayed ability to walk"
       }
     },
     {
-      "excluded": false,
-      "onset": {
-        "ontologyClass": {
-          "id": "HP:0011463",
-          "label": "Childhood onset"
-        }
-      },
       "type": {
         "id": "HP:0003707",
         "label": "Calf muscle pseudohypertrophy"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "ontologyClass": {
           "id": "HP:0011463",
           "label": "Childhood onset"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0009046",
         "label": "Difficulty running"
+      },
+      "excluded": false,
+      "onset": {
+        "ontologyClass": {
+          "id": "HP:0011463",
+          "label": "Childhood onset"
+        }
       }
     },
     {
-      "excluded": false,
-      "onset": {
-        "age": {
-          "iso8601duration": "P10Y"
-        }
-      },
       "type": {
         "id": "HP:0003458",
         "label": "EMG: myopathic abnormalities"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P10Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0003236",
         "label": "Elevated circulating creatine kinase concentration"
+      },
+      "excluded": false,
+      "onset": {
+        "age": {
+          "iso8601duration": "P10Y"
+        }
       }
     }
   ],

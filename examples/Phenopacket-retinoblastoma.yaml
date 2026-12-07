@@ -1,3 +1,4 @@
+id: arbitrary.id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -58,8 +59,10 @@ metaData:
     url: https://drugcentral.org/
     version: '2022-08-22'
 biosamples:
-- files:
-  - fileAttributes:
+- id: biosample.1
+  files:
+  - uri: file://data/fileSomaticWgs.vcf.gz
+    fileAttributes:
       genomeAssembly:
         key: genomeAssembly
         value: GRCh38
@@ -70,8 +73,6 @@ biosamples:
       biosample.1:
         key: biosample.1
         value: specimen.1
-    uri: file://data/fileSomaticWgs.vcf.gz
-  id: biosample.1
   measurements:
   - assay:
       id: LOINC:33728-7
@@ -91,21 +92,21 @@ biosamples:
   - id: NCIT:C140711
     label: Retinoblastoma pN0 TNM Finding v8
   phenotypicFeatures:
-  - excluded: false
-    type:
+  - type:
       id: NCIT:C35941
       label: Flexner-Wintersteiner Rosette Formation
-  - excluded: false
-    type:
+    excluded: false
+  - type:
       id: NCIT:C132485
       label: Apoptosis and Necrosis
+    excluded: false
   procedure:
-    bodySite:
-      id: UBERON:0004548
-      label: left eye
     code:
       id: NCIT:C48601
       label: Enucleation
+    bodySite:
+      id: UBERON:0004548
+      label: left eye
     performed:
       age:
         iso8601duration: P8M2W
@@ -116,7 +117,10 @@ biosamples:
     id: NCIT:C8509
     label: Primary Neoplasm
 diseases:
-- clinicalTnmFinding:
+- term:
+    id: NCIT:C7541
+    label: Retinoblastoma
+  clinicalTnmFinding:
   - id: NCIT:C140678
     label: Retinoblastoma cM0 TNM Finding v8
   diseaseStage:
@@ -129,11 +133,9 @@ diseases:
   primarySite:
     id: UBERON:0004548
     label: left eye
-  term:
-    id: NCIT:C7541
-    label: Retinoblastoma
 files:
-- fileAttributes:
+- uri: file://data/germlineWgs.vcf.gz
+  fileAttributes:
     genomeAssembly:
       key: genomeAssembly
       value: GRCh38
@@ -144,25 +146,22 @@ files:
     proband A:
       key: proband A
       value: sample1
-  uri: file://data/germlineWgs.vcf.gz
-id: arbitrary.id
 interpretations:
-- diagnosis:
+- id: interpretation.id
+  diagnosis:
     disease:
       id: NCIT:C7541
       label: Retinoblastoma
     genomicInterpretations:
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: proband A
+    - subjectOrBiosampleId: proband A
+      interpretationStatus: CAUSATIVE
       variantInterpretation:
-        acmgPathogenicityClassification: PATHOGENIC
-        therapeuticActionability: ACTIONABLE
         variationDescriptor:
+          id: variant-id
           extensions:
           - name: mosaicism
             value:
             - 40.0%
-          id: variant-id
           moleculeContext: unspecified_molecule_context
           variation:
             copyNumber:
@@ -177,12 +176,13 @@ interpretations:
                 reverseComplement: false
               number:
                 value: 1
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: biosample.1
-      variantInterpretation:
         acmgPathogenicityClassification: PATHOGENIC
         therapeuticActionability: ACTIONABLE
+    - subjectOrBiosampleId: biosample.1
+      interpretationStatus: CAUSATIVE
+      variantInterpretation:
         variationDescriptor:
+          id: rs121913300
           allelicState:
             id: GENO:0000135
             label: heterozygous
@@ -198,7 +198,6 @@ interpretations:
           geneContext:
             symbol: RB1
             valueId: HGNC:9884
-          id: rs121913300
           label: RB1 c.958C>T (p.Arg320Ter)
           moleculeContext: genomic
           variation:
@@ -218,7 +217,8 @@ interpretations:
             genomeAssembly: GRCh38
             pos: 48367512
             ref: C
-  id: interpretation.id
+        acmgPathogenicityClassification: PATHOGENIC
+        therapeuticActionability: ACTIONABLE
   progressStatus: SOLVED
 measurements:
 - assay:
@@ -229,16 +229,16 @@ measurements:
       iso8601duration: P6M
   value:
     quantity:
+      unit:
+        id: UCUM:mm[Hg]
+        label: millimetres of mercury
+      value: 25.0
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm[Hg]
-        label: millimetres of mercury
-      value: 25.0
 - assay:
     id: LOINC:79892-6
     label: Right eye Intraocular pressure
@@ -247,16 +247,16 @@ measurements:
       iso8601duration: P6M
   value:
     quantity:
+      unit:
+        id: UCUM:mm[Hg]
+        label: millimetres of mercury
+      value: 15.0
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm[Hg]
-        label: millimetres of mercury
-      value: 15.0
 medicalActions:
 - adverseEvents:
   - id: HP:0025637
@@ -308,12 +308,12 @@ medicalActions:
     id: NCIT:C7541
     label: Retinoblastoma
 - procedure:
-    bodySite:
-      id: UBERON:0004548
-      label: left eye
     code:
       id: NCIT:C48601
       label: Enucleation
+    bodySite:
+      id: UBERON:0004548
+      label: left eye
     performed:
       age:
         iso8601duration: P8M2W
@@ -324,46 +324,46 @@ medicalActions:
     id: NCIT:C7541
     label: Retinoblastoma
 phenotypicFeatures:
-- excluded: false
+- type:
+    id: HP:0030084
+    label: Clinodactyly
+  excluded: false
   modifiers:
   - id: HP:0012834
     label: Right
   onset:
     age:
       iso8601duration: P3M
-  type:
-    id: HP:0030084
-    label: Clinodactyly
-- excluded: false
+- type:
+    id: HP:0000555
+    label: Leukocoria
+  excluded: false
   modifiers:
   - id: HP:0012835
     label: Left
   onset:
     age:
       iso8601duration: P4M
-  type:
-    id: HP:0000555
-    label: Leukocoria
-- excluded: false
+- type:
+    id: HP:0000486
+    label: Strabismus
+  excluded: false
   modifiers:
   - id: HP:0012835
     label: Left
   onset:
     age:
       iso8601duration: P5M15D
-  type:
-    id: HP:0000486
-    label: Strabismus
-- excluded: false
+- type:
+    id: HP:0000541
+    label: Retinal detachment
+  excluded: false
   modifiers:
   - id: HP:0012835
     label: Left
   onset:
     age:
       iso8601duration: P6M
-  type:
-    id: HP:0000541
-    label: Retinal detachment
 subject:
   id: proband A
   karyotypicSex: XX

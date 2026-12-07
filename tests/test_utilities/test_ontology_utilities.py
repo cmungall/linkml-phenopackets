@@ -49,7 +49,7 @@ class TestOntologyUtilities(unittest.TestCase):
         self.assertEqual(oc.label, "Neoplasm of the nose")
 
     def test_normalize_curies(self):
-        oc = OntologyClass(id="sctid:0012720")
+        oc = OntologyClass(id="sctid:0012720", label="a term")
         pf = PhenotypicFeature(type=oc)
         replacements = list(normalize_curies(pf, configuration=self.configuration))
         self.assertEqual(len(replacements), 1)

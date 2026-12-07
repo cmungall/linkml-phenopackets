@@ -1,4 +1,5 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -80,8 +81,10 @@
   },
   "biosamples": [
     {
+      "id": "biosample.1",
       "files": [
         {
+          "uri": "file://data/fileSomaticWgs.vcf.gz",
           "fileAttributes": {
             "genomeAssembly": {
               "key": "genomeAssembly",
@@ -97,11 +100,9 @@
               "key": "biosample.1",
               "value": "specimen.1"
             }
-          },
-          "uri": "file://data/fileSomaticWgs.vcf.gz"
+          }
         }
       ],
-      "id": "biosample.1",
       "measurements": [
         {
           "assay": {
@@ -136,28 +137,28 @@
       ],
       "phenotypicFeatures": [
         {
-          "excluded": false,
           "type": {
             "id": "NCIT:C35941",
             "label": "Flexner-Wintersteiner Rosette Formation"
-          }
+          },
+          "excluded": false
         },
         {
-          "excluded": false,
           "type": {
             "id": "NCIT:C132485",
             "label": "Apoptosis and Necrosis"
-          }
+          },
+          "excluded": false
         }
       ],
       "procedure": {
-        "bodySite": {
-          "id": "UBERON:0004548",
-          "label": "left eye"
-        },
         "code": {
           "id": "NCIT:C48601",
           "label": "Enucleation"
+        },
+        "bodySite": {
+          "id": "UBERON:0004548",
+          "label": "left eye"
         },
         "performed": {
           "age": {
@@ -177,6 +178,10 @@
   ],
   "diseases": [
     {
+      "term": {
+        "id": "NCIT:C7541",
+        "label": "Retinoblastoma"
+      },
       "clinicalTnmFinding": [
         {
           "id": "NCIT:C140678",
@@ -198,15 +203,12 @@
       "primarySite": {
         "id": "UBERON:0004548",
         "label": "left eye"
-      },
-      "term": {
-        "id": "NCIT:C7541",
-        "label": "Retinoblastoma"
       }
     }
   ],
   "files": [
     {
+      "uri": "file://data/germlineWgs.vcf.gz",
       "fileAttributes": {
         "genomeAssembly": {
           "key": "genomeAssembly",
@@ -222,13 +224,12 @@
           "key": "proband A",
           "value": "sample1"
         }
-      },
-      "uri": "file://data/germlineWgs.vcf.gz"
+      }
     }
   ],
-  "id": "arbitrary.id",
   "interpretations": [
     {
+      "id": "interpretation.id",
       "diagnosis": {
         "disease": {
           "id": "NCIT:C7541",
@@ -236,12 +237,11 @@
         },
         "genomicInterpretations": [
           {
-            "interpretationStatus": "CAUSATIVE",
             "subjectOrBiosampleId": "proband A",
+            "interpretationStatus": "CAUSATIVE",
             "variantInterpretation": {
-              "acmgPathogenicityClassification": "PATHOGENIC",
-              "therapeuticActionability": "ACTIONABLE",
               "variationDescriptor": {
+                "id": "variant-id",
                 "extensions": [
                   {
                     "name": "mosaicism",
@@ -250,7 +250,6 @@
                     ]
                   }
                 ],
-                "id": "variant-id",
                 "moleculeContext": "unspecified_molecule_context",
                 "variation": {
                   "copyNumber": {
@@ -273,16 +272,17 @@
                     }
                   }
                 }
-              }
+              },
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "ACTIONABLE"
             }
           },
           {
-            "interpretationStatus": "CAUSATIVE",
             "subjectOrBiosampleId": "biosample.1",
+            "interpretationStatus": "CAUSATIVE",
             "variantInterpretation": {
-              "acmgPathogenicityClassification": "PATHOGENIC",
-              "therapeuticActionability": "ACTIONABLE",
               "variationDescriptor": {
+                "id": "rs121913300",
                 "allelicState": {
                   "id": "GENO:0000135",
                   "label": "heterozygous"
@@ -309,7 +309,6 @@
                   "symbol": "RB1",
                   "valueId": "HGNC:9884"
                 },
-                "id": "rs121913300",
                 "label": "RB1 c.958C>T (p.Arg320Ter)",
                 "moleculeContext": "genomic",
                 "variation": {
@@ -337,12 +336,13 @@
                   "pos": 48367512,
                   "ref": "C"
                 }
-              }
+              },
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "ACTIONABLE"
             }
           }
         ]
       },
-      "id": "interpretation.id",
       "progressStatus": "SOLVED"
     }
   ],
@@ -359,6 +359,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm[Hg]",
+            "label": "millimetres of mercury"
+          },
+          "value": 25.0,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -366,12 +371,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm[Hg]",
-            "label": "millimetres of mercury"
-          },
-          "value": 25.0
+          }
         }
       }
     },
@@ -387,6 +387,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mm[Hg]",
+            "label": "millimetres of mercury"
+          },
+          "value": 15.0,
           "referenceRange": {
             "high": 21.0,
             "low": 10.0,
@@ -394,12 +399,7 @@
               "id": "LOINC:56844-4",
               "label": "Intraocular pressure of Eye"
             }
-          },
-          "unit": {
-            "id": "UCUM:mm[Hg]",
-            "label": "millimetres of mercury"
-          },
-          "value": 15.0
+          }
         }
       }
     }
@@ -484,13 +484,13 @@
     },
     {
       "procedure": {
-        "bodySite": {
-          "id": "UBERON:0004548",
-          "label": "left eye"
-        },
         "code": {
           "id": "NCIT:C48601",
           "label": "Enucleation"
+        },
+        "bodySite": {
+          "id": "UBERON:0004548",
+          "label": "left eye"
         },
         "performed": {
           "age": {
@@ -510,6 +510,10 @@
   ],
   "phenotypicFeatures": [
     {
+      "type": {
+        "id": "HP:0030084",
+        "label": "Clinodactyly"
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -521,13 +525,13 @@
         "age": {
           "iso8601duration": "P3M"
         }
-      },
-      "type": {
-        "id": "HP:0030084",
-        "label": "Clinodactyly"
       }
     },
     {
+      "type": {
+        "id": "HP:0000555",
+        "label": "Leukocoria"
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -539,13 +543,13 @@
         "age": {
           "iso8601duration": "P4M"
         }
-      },
-      "type": {
-        "id": "HP:0000555",
-        "label": "Leukocoria"
       }
     },
     {
+      "type": {
+        "id": "HP:0000486",
+        "label": "Strabismus"
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -557,13 +561,13 @@
         "age": {
           "iso8601duration": "P5M15D"
         }
-      },
-      "type": {
-        "id": "HP:0000486",
-        "label": "Strabismus"
       }
     },
     {
+      "type": {
+        "id": "HP:0000541",
+        "label": "Retinal detachment"
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -575,10 +579,6 @@
         "age": {
           "iso8601duration": "P6M"
         }
-      },
-      "type": {
-        "id": "HP:0000541",
-        "label": "Retinal detachment"
       }
     }
   ],

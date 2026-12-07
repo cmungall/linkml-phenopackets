@@ -1,3 +1,4 @@
+id: arbitrary.id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -46,7 +47,10 @@ metaData:
     url: https://drugcentral.org/
     version: '2022-08-22'
 diseases:
-- excluded: false
+- term:
+    id: MONDO:0008327
+    label: exfoliation syndrome
+  excluded: false
   onset:
     ontologyClass:
       id: HP:0003581
@@ -54,10 +58,6 @@ diseases:
   primarySite:
     id: UBERON:0004549
     label: right eye
-  term:
-    id: MONDO:0008327
-    label: exfoliation syndrome
-id: arbitrary.id
 measurements:
 - assay:
     id: LOINC:79892-6
@@ -67,16 +67,16 @@ measurements:
       iso8601duration: P71Y1M1D
   value:
     quantity:
+      unit:
+        id: UCUM:mm[Hg]
+        label: millimetres of mercury
+      value: 14.0
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm[Hg]
-        label: millimetres of mercury
-      value: 14.0
 - assay:
     id: NCIT:C156778
     label: Vision Assessment
@@ -98,16 +98,16 @@ measurements:
       iso8601duration: P71Y1M1D
   value:
     quantity:
+      unit:
+        id: UCUM:mm
+        label: millimeter
+      value: 3.93
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm
-        label: millimeter
-      value: 3.93
 - assay:
     id: SCTID:397312009
     label: Intraocular lens anterior chamber depth
@@ -116,16 +116,16 @@ measurements:
       iso8601duration: P71Y1M1D
   value:
     quantity:
+      unit:
+        id: UCUM:mm
+        label: millimeter
+      value: 5.21
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm
-        label: millimeter
-      value: 5.21
 - assay:
     id: NCIT:C156778
     label: Vision Assessment
@@ -150,46 +150,46 @@ measurements:
       iso8601duration: P70Y1W
   value:
     quantity:
+      unit:
+        id: UCUM:[diop]
+        label: diopter
+      value: -0.25
       referenceRange:
         high: 30.0
         low: -30.0
         unit:
           id: LOINC:79895-9
           label: Subjective refraction method
-      unit:
-        id: UCUM:[diop]
-        label: diopter
-      value: -0.25
 - assay:
     id: SNOMEDCT:252886007
     label: Refraction assessment (procedure)
   complexValue:
     typedQuantities:
     - quantity:
-        referenceRange:
-          high: 30.0
-          low: -30.0
-          unit:
-            id: LOINC:79895-9
-            label: Subjective refraction method
         unit:
           id: UCUM:[diop]
           label: diopter
         value: -0.5
-      type:
-        id: LOINC:79846-2
-        label: Right eye cylindrical refraction
-    - quantity:
         referenceRange:
           high: 30.0
           low: -30.0
           unit:
             id: LOINC:79895-9
             label: Subjective refraction method
+      type:
+        id: LOINC:79846-2
+        label: Right eye cylindrical refraction
+    - quantity:
         unit:
           id: UCUM:degree
           label: degree (plane angle)
         value: 110.0
+        referenceRange:
+          high: 30.0
+          low: -30.0
+          unit:
+            id: LOINC:79895-9
+            label: Subjective refraction method
       type:
         id: LOINC:9829-8
         label: Recht eye cylindrical degree
@@ -204,16 +204,16 @@ measurements:
       iso8601duration: P70Y1W
   value:
     quantity:
+      unit:
+        id: UCUM:[diop]
+        label: diopter
+      value: -0.25
       referenceRange:
         high: 30.0
         low: -30.0
         unit:
           id: LOINC:79895-9
           label: Subjective refraction method
-      unit:
-        id: UCUM:[diop]
-        label: diopter
-      value: -0.25
 - assay:
     id: LOINC:79892-6
     label: Right eye Intraocular pressure
@@ -222,24 +222,24 @@ measurements:
       iso8601duration: P71Y1M
   value:
     quantity:
+      unit:
+        id: UCUM:mm[Hg]
+        label: millimetres of mercury
+      value: 29.0
       referenceRange:
         high: 21.0
         low: 10.0
         unit:
           id: LOINC:56844-4
           label: Intraocular pressure of Eye
-      unit:
-        id: UCUM:mm[Hg]
-        label: millimetres of mercury
-      value: 29.0
 medicalActions:
 - procedure:
-    bodySite:
-      id: UBERON:0004549
-      label: right eye
     code:
       id: NCIT:C157809
       label: Cataract Surgery
+    bodySite:
+      id: UBERON:0004549
+      label: right eye
     performed:
       age:
         iso8601duration: P70Y
@@ -250,12 +250,12 @@ medicalActions:
     id: HP:0000518
     label: cataract
 - procedure:
-    bodySite:
-      id: UBERON:0004548
-      label: left eye
     code:
       id: NCIT:C157809
       label: Cataract Surgery
+    bodySite:
+      id: UBERON:0004548
+      label: left eye
     performed:
       age:
         iso8601duration: P70Y6W
@@ -295,12 +295,12 @@ medicalActions:
     id: NCIT:C41331
     label: Adverse Event
 - procedure:
-    bodySite:
-      id: UBERON:0004549
-      label: right eye
     code:
       id: LOINC:29031-2
       label: Right eye YAG mode
+    bodySite:
+      id: UBERON:0004549
+      label: right eye
     performed:
       age:
         iso8601duration: P71Y1M
@@ -311,48 +311,48 @@ medicalActions:
     id: HP:0000518
     label: cataract
 phenotypicFeatures:
-- excluded: true
+- type:
+    id: HP:0000539
+    label: Abnormality of refraction
+  excluded: true
   modifiers:
   - id: HP:0012834
     label: Right
   onset:
     age:
       iso8601duration: P70Y
-  type:
-    id: HP:0000539
-    label: Abnormality of refraction
-- excluded: false
-  modifiers:
-  - id: HP:0012834
-    label: Right
-  onset:
-    age:
-      iso8601duration: P71Y1M
-  type:
+- type:
     id: HP:0000545
     label: Myopia
-- excluded: false
+  excluded: false
   modifiers:
   - id: HP:0012834
     label: Right
   onset:
     age:
       iso8601duration: P71Y1M
-  type:
+- type:
     id: NCIT:C50618
     label: Intraocular Pressure Increased
-- excluded: true
-  type:
+  excluded: false
+  modifiers:
+  - id: HP:0012834
+    label: Right
+  onset:
+    age:
+      iso8601duration: P71Y1M
+- type:
     id: HP:0007686
     label: Abnormal pupillary function
-- excluded: true
-  type:
+  excluded: true
+- type:
     id: HP:0012629
     label: Phakodonesis
-- excluded: true
-  type:
+  excluded: true
+- type:
     id: SCTID:414775001
     label: monovision
+  excluded: true
 subject:
   id: proband A
   karyotypicSex: XY

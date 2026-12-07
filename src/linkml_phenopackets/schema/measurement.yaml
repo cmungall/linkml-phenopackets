@@ -9,7 +9,8 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: TypedQuantity
-    description: ''
+        required: true
+    description: This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement.
   Measurement: 
     attributes: 
       assay: 
@@ -33,6 +34,7 @@ classes:
             value: LOINC:26515-7
         inlined: true
         range: OntologyClass
+        required: true
       complexValue: 
         annotations: 
           rank: 4
@@ -56,12 +58,13 @@ classes:
         description: The time at which the measurement was made
         inlined: true
         range: TimeElement
+        recommended: true
       value: 
         annotations: 
           rank: 3
         description: ''
         range: Value
-    description: ''
+    description: The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.
     exact_mappings: 
       - FHIR:Observation
     rules: 
@@ -97,6 +100,7 @@ classes:
         description: For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo
         inlined: true
         range: OntologyClass
+        required: true
         see_also: 
           - https://www.ebi.ac.uk/ols/ontologies/uo
       value: 
@@ -104,26 +108,36 @@ classes:
           rank: 2
         description: the  value of the quantity in the units  e.g. 2.0 mg
         range: double
-    description: ''
+        required: true
+    description: This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number.
+    see_also: 
+      - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&viewMode=All&siblings=false
+      - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&viewMode=All&siblings=false
+      - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&viewMode=All&siblings=false
   ReferenceRange: 
     attributes: 
       high: 
         annotations: 
           rank: 3
-        description: ''
+        description: upper range of normal.
         range: double
+        required: true
       low: 
         annotations: 
           rank: 2
-        description: ''
+        description: lower range of normal.
         range: double
+        required: true
       unit: 
         annotations: 
           rank: 1
-        description: ''
+        description: Ontology term describing the unit.
         inlined: true
         range: OntologyClass
-    description: ''
+        required: true
+    description: This elements is provided to support the Measurement element, which can be used to report a numerical value such as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000 platelets per microliter.
+    see_also: 
+      - https://loinc.org/26515-7/
   TypedQuantity: 
     attributes: 
       quantity: 
@@ -131,12 +145,14 @@ classes:
           rank: 2
         description: e.g. mm Hg
         range: Quantity
+        required: true
       type: 
         annotations: 
           rank: 1
         description: e.g. diastolic, systolic
         inlined: true
         range: OntologyClass
+        required: true
     description: For complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement
   Value: 
     attributes: 
@@ -151,7 +167,7 @@ classes:
           rank: 1
         description: ''
         range: Quantity
-    description: ''
+    description: The value element is meant to be used as part of the Measurement element, and it represents the outcome of a measurment.
     rules: 
       - 
         annotations: 

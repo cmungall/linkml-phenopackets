@@ -8,6 +8,7 @@ classes:
         description: The disease/condition assigned to the diagnosis.Details about this disease may be contained in the `diseases` field in the Phenopacket.
         inlined: true
         range: OntologyClass
+        required: true
       genomicInterpretations: 
         annotations: 
           rank: 2
@@ -15,7 +16,7 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: GenomicInterpretation
-    description: ''
+    description: The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the **resolution_status** is **UNSOLVED** then there is no diagnosis.
   GenomicInterpretation: 
     attributes: 
       gene: 
@@ -27,13 +28,14 @@ classes:
       interpretationStatus: 
         annotations: 
           rank: 2
-        description: ''
+        description: status of the interpretation.
         range: InterpretationStatus
       subjectOrBiosampleId: 
         annotations: 
           rank: 1
         description: identifier for the subject of the interpretation. This MUST be the individual id or a biosample id of the enclosing phenopacket.
         range: string
+        required: true
       variantInterpretation: 
         annotations: 
           rank: 4
@@ -70,34 +72,36 @@ classes:
           rank: 1
         description: id of the interpretation
         range: string
+        required: true
       progressStatus: 
         annotations: 
           rank: 2
-        description: ''
+        description: The current resolution status.
         range: ProgressStatus
       summary: 
         annotations: 
           rank: 4
-        description: ''
+        description: Additional data about this interpretation
         range: string
-    description: ''
+    description: This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic laboratory.
   VariantInterpretation: 
     attributes: 
       acmgPathogenicityClassification: 
         annotations: 
           rank: 1
-        description: ''
+        description: one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED
         range: AcmgPathogenicityClassification
       therapeuticActionability: 
         annotations: 
           rank: 2
-        description: ''
+        description: The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY
         range: TherapeuticActionability
       variationDescriptor: 
         annotations: 
           rank: 3
-        description: ''
+        description: a genetic/genomic variant
         range: VariationDescriptor
+        required: true
     description: ''
 default_prefix: interpretation
 description: Automatic translation of phenopackets protobuf to LinkML.
@@ -108,88 +112,88 @@ enums:
       NOT_PROVIDED: 
         annotations: 
           rank: 0
-        description: ''
+        description: The variant has not been subject to classification
       BENIGN: 
         annotations: 
           rank: 1
-        description: ''
+        description: This variant does not cause disease
       LIKELY_BENIGN: 
         annotations: 
           rank: 2
-        description: ''
+        description: This variant is not expected to have a major effect on disease. However, the scientific evidence is currently insufficient to prove this conclusively
       UNCERTAIN_SIGNIFICANCE: 
         annotations: 
           rank: 3
-        description: ''
+        description: There is not enough information at this time to support a more definitive classification of this variant
       LIKELY_PATHOGENIC: 
         annotations: 
           rank: 4
-        description: ''
+        description: There is a high likelihood (greater than 90% certainty) that this variant is disease-causing
       PATHOGENIC: 
         annotations: 
           rank: 5
-        description: ''
+        description: This variant directly contributes to the development of disease
   InterpretationStatus: 
     description: ''
     permissible_values: 
       UNKNOWN_STATUS: 
         annotations: 
           rank: 0
-        description: ''
+        description: No information is available about the status
       REJECTED: 
         annotations: 
           rank: 1
-        description: ''
+        description: The variant or gene reported here is interpreted *not* to be related to the diagnosis
       CANDIDATE: 
         annotations: 
           rank: 2
-        description: ''
+        description: The variant or gene reported here is interpreted to *possibly* be related to the diagnosis
       CONTRIBUTORY: 
         annotations: 
           rank: 3
-        description: ''
+        description: The variant or gene reported here is interpreted to be related to the diagnosis
       CAUSATIVE: 
         annotations: 
           rank: 4
-        description: ''
+        description: The variant or gene reported here is interpreted to be causative of the diagnosis
   ProgressStatus: 
     description: ''
     permissible_values: 
       UNKNOWN_PROGRESS: 
         annotations: 
           rank: 0
-        description: ''
+        description: No information is available about the diagnosis
       IN_PROGRESS: 
         annotations: 
           rank: 1
-        description: ''
+        description: No diagnosis has been found to date but additional differential diagnostic work is in progress.
       COMPLETED: 
         annotations: 
           rank: 2
-        description: ''
+        description: The work on the interpretation is complete.
       SOLVED: 
         annotations: 
           rank: 3
-        description: ''
+        description: The interpretation is complete and also considered to be a definitive diagnosis
       UNSOLVED: 
         annotations: 
           rank: 4
-        description: ''
+        description: The interpretation is complete but no definitive diagnosis was found
   TherapeuticActionability: 
     description: ''
     permissible_values: 
       UNKNOWN_ACTIONABILITY: 
         annotations: 
           rank: 0
-        description: ''
+        description: There is not enough information at this time to support any therapeutic actionability for this variant
       NOT_ACTIONABLE: 
         annotations: 
           rank: 1
-        description: ''
+        description: This variant has no therapeutic actionability.
       ACTIONABLE: 
         annotations: 
           rank: 2
-        description: ''
+        description: This variant is known to be therapeutically actionable.
 id: https://w3id.org/linkml/phenopackets/interpretation
 imports: 
   - linkml:types

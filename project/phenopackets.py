@@ -114,13 +114,22 @@ class Cohort(YAMLRoot):
     class_name: ClassVar[str] = "Cohort"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Cohort
 
+    id: str = None
+    members: Union[Union[dict, "Phenopacket"], list[Union[dict, "Phenopacket"]]] = None
     metaData: Union[dict, "MetaData"] = None
     description: Optional[str] = None
     files: Optional[Union[Union[dict, "File"], list[Union[dict, "File"]]]] = empty_list()
-    id: Optional[str] = None
-    members: Optional[Union[Union[dict, "Phenopacket"], list[Union[dict, "Phenopacket"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
+        if self._is_empty(self.members):
+            self.MissingRequiredField("members")
+        self._normalize_inlined_as_list(slot_name="members", slot_type=Phenopacket, key_name="id", keyed=False)
+
         if self._is_empty(self.metaData):
             self.MissingRequiredField("metaData")
         if not isinstance(self.metaData, MetaData):
@@ -129,16 +138,7 @@ class Cohort(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if not isinstance(self.files, list):
-            self.files = [self.files] if self.files is not None else []
-        self.files = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.files]
-
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
-
-        if not isinstance(self.members, list):
-            self.members = [self.members] if self.members is not None else []
-        self.members = [v if isinstance(v, Phenopacket) else Phenopacket(**as_dict(v)) for v in self.members]
+        self._normalize_inlined_as_list(slot_name="files", slot_type=File, key_name="uri", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -156,39 +156,41 @@ class Family(YAMLRoot):
     class_name: ClassVar[str] = "Family"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Family
 
+    id: str = None
     metaData: Union[dict, "MetaData"] = None
+    pedigree: Union[dict, "Pedigree"] = None
+    proband: Union[dict, "Phenopacket"] = None
     consanguinousParents: Optional[Union[bool, Bool]] = None
     files: Optional[Union[Union[dict, "File"], list[Union[dict, "File"]]]] = empty_list()
-    id: Optional[str] = None
-    pedigree: Optional[Union[dict, "Pedigree"]] = None
-    proband: Optional[Union[dict, "Phenopacket"]] = None
     relatives: Optional[Union[Union[dict, "Phenopacket"], list[Union[dict, "Phenopacket"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if self._is_empty(self.metaData):
             self.MissingRequiredField("metaData")
         if not isinstance(self.metaData, MetaData):
             self.metaData = MetaData(**as_dict(self.metaData))
 
+        if self._is_empty(self.pedigree):
+            self.MissingRequiredField("pedigree")
+        if not isinstance(self.pedigree, Pedigree):
+            self.pedigree = Pedigree(**as_dict(self.pedigree))
+
+        if self._is_empty(self.proband):
+            self.MissingRequiredField("proband")
+        if not isinstance(self.proband, Phenopacket):
+            self.proband = Phenopacket(**as_dict(self.proband))
+
         if self.consanguinousParents is not None and not isinstance(self.consanguinousParents, Bool):
             self.consanguinousParents = Bool(self.consanguinousParents)
 
-        if not isinstance(self.files, list):
-            self.files = [self.files] if self.files is not None else []
-        self.files = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.files]
+        self._normalize_inlined_as_list(slot_name="files", slot_type=File, key_name="uri", keyed=False)
 
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
-
-        if self.pedigree is not None and not isinstance(self.pedigree, Pedigree):
-            self.pedigree = Pedigree(**as_dict(self.pedigree))
-
-        if self.proband is not None and not isinstance(self.proband, Phenopacket):
-            self.proband = Phenopacket(**as_dict(self.proband))
-
-        if not isinstance(self.relatives, list):
-            self.relatives = [self.relatives] if self.relatives is not None else []
-        self.relatives = [v if isinstance(v, Phenopacket) else Phenopacket(**as_dict(v)) for v in self.relatives]
+        self._normalize_inlined_as_list(slot_name="relatives", slot_type=Phenopacket, key_name="id", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -208,11 +210,11 @@ class Phenopacket(YAMLRoot):
     class_name: ClassVar[str] = "Phenopacket"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Phenopacket
 
+    id: str = None
     metaData: Union[dict, "MetaData"] = None
     biosamples: Optional[Union[Union[dict, "Biosample"], list[Union[dict, "Biosample"]]]] = empty_list()
     diseases: Optional[Union[Union[dict, "Disease"], list[Union[dict, "Disease"]]]] = empty_list()
     files: Optional[Union[Union[dict, "File"], list[Union[dict, "File"]]]] = empty_list()
-    id: Optional[str] = None
     interpretations: Optional[Union[Union[dict, "Interpretation"], list[Union[dict, "Interpretation"]]]] = empty_list()
     measurements: Optional[Union[Union[dict, "Measurement"], list[Union[dict, "Measurement"]]]] = empty_list()
     medicalActions: Optional[Union[Union[dict, "MedicalAction"], list[Union[dict, "MedicalAction"]]]] = empty_list()
@@ -220,29 +222,25 @@ class Phenopacket(YAMLRoot):
     subject: Optional[Union[dict, "Individual"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if self._is_empty(self.metaData):
             self.MissingRequiredField("metaData")
         if not isinstance(self.metaData, MetaData):
             self.metaData = MetaData(**as_dict(self.metaData))
 
-        if not isinstance(self.biosamples, list):
-            self.biosamples = [self.biosamples] if self.biosamples is not None else []
-        self.biosamples = [v if isinstance(v, Biosample) else Biosample(**as_dict(v)) for v in self.biosamples]
+        self._normalize_inlined_as_list(slot_name="biosamples", slot_type=Biosample, key_name="id", keyed=False)
 
         if not isinstance(self.diseases, list):
             self.diseases = [self.diseases] if self.diseases is not None else []
         self.diseases = [v if isinstance(v, Disease) else Disease(**as_dict(v)) for v in self.diseases]
 
-        if not isinstance(self.files, list):
-            self.files = [self.files] if self.files is not None else []
-        self.files = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.files]
+        self._normalize_inlined_as_list(slot_name="files", slot_type=File, key_name="uri", keyed=False)
 
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
-
-        if not isinstance(self.interpretations, list):
-            self.interpretations = [self.interpretations] if self.interpretations is not None else []
-        self.interpretations = [v if isinstance(v, Interpretation) else Interpretation(**as_dict(v)) for v in self.interpretations]
+        self._normalize_inlined_as_list(slot_name="interpretations", slot_type=Interpretation, key_name="id", keyed=False)
 
         if not isinstance(self.measurements, list):
             self.measurements = [self.measurements] if self.measurements is not None else []
@@ -274,10 +272,12 @@ class Age(YAMLRoot):
     class_name: ClassVar[str] = "Age"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Age
 
-    iso8601duration: Optional[str] = None
+    iso8601duration: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.iso8601duration is not None and not isinstance(self.iso8601duration, str):
+        if self._is_empty(self.iso8601duration):
+            self.MissingRequiredField("iso8601duration")
+        if not isinstance(self.iso8601duration, str):
             self.iso8601duration = str(self.iso8601duration)
 
         super().__post_init__(**kwargs)
@@ -285,6 +285,11 @@ class Age(YAMLRoot):
 
 @dataclass(repr=False)
 class AgeRange(YAMLRoot):
+    """
+    The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years.
+    Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is
+    then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["AgeRange"]
@@ -292,14 +297,18 @@ class AgeRange(YAMLRoot):
     class_name: ClassVar[str] = "AgeRange"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.AgeRange
 
-    end: Optional[Union[dict, Age]] = None
-    start: Optional[Union[dict, Age]] = None
+    end: Union[dict, Age] = None
+    start: Union[dict, Age] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.end is not None and not isinstance(self.end, Age):
+        if self._is_empty(self.end):
+            self.MissingRequiredField("end")
+        if not isinstance(self.end, Age):
             self.end = Age(**as_dict(self.end))
 
-        if self.start is not None and not isinstance(self.start, Age):
+        if self._is_empty(self.start):
+            self.MissingRequiredField("start")
+        if not isinstance(self.start, Age):
             self.start = Age(**as_dict(self.start))
 
         super().__post_init__(**kwargs)
@@ -335,6 +344,10 @@ class DictionaryEntry(YAMLRoot):
 
 @dataclass(repr=False)
 class Evidence(YAMLRoot):
+    """
+    This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We
+    recommend the use of terms from the Evidence & Conclusion Ontology (ECO)
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["Evidence"]
@@ -342,11 +355,13 @@ class Evidence(YAMLRoot):
     class_name: ClassVar[str] = "Evidence"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Evidence
 
-    evidenceCode: Optional[Union[dict, "OntologyClass"]] = None
+    evidenceCode: Union[dict, "OntologyClass"] = None
     reference: Optional[Union[dict, "ExternalReference"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.evidenceCode is not None and not isinstance(self.evidenceCode, OntologyClass):
+        if self._is_empty(self.evidenceCode):
+            self.MissingRequiredField("evidenceCode")
+        if not isinstance(self.evidenceCode, OntologyClass):
             self.evidenceCode = OntologyClass(**as_dict(self.evidenceCode))
 
         if self.reference is not None and not isinstance(self.reference, ExternalReference):
@@ -357,6 +372,10 @@ class Evidence(YAMLRoot):
 
 @dataclass(repr=False)
 class ExternalReference(YAMLRoot):
+    """
+    This element encodes information about an external reference. One typical use case for this elements is to provide
+    a reference to a published article by showing its PubMed identifier as a part of an Evidence element.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["ExternalReference"]
@@ -383,6 +402,9 @@ class ExternalReference(YAMLRoot):
 
 @dataclass(repr=False)
 class File(YAMLRoot):
+    """
+    This message is used for information about a file.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["File"]
@@ -390,23 +412,32 @@ class File(YAMLRoot):
     class_name: ClassVar[str] = "File"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.File
 
+    uri: str = None
     fileAttributes: Optional[Union[dict[Union[str, DictionaryEntryKey], Union[dict, DictionaryEntry]], list[Union[dict, DictionaryEntry]]]] = empty_dict()
     individualToFileIdentifiers: Optional[Union[dict[Union[str, DictionaryEntryKey], Union[dict, DictionaryEntry]], list[Union[dict, DictionaryEntry]]]] = empty_dict()
-    uri: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.uri):
+            self.MissingRequiredField("uri")
+        if not isinstance(self.uri, str):
+            self.uri = str(self.uri)
+
         self._normalize_inlined_as_dict(slot_name="fileAttributes", slot_type=DictionaryEntry, key_name="key", keyed=True)
 
         self._normalize_inlined_as_dict(slot_name="individualToFileIdentifiers", slot_type=DictionaryEntry, key_name="key", keyed=True)
-
-        if self.uri is not None and not isinstance(self.uri, str):
-            self.uri = str(self.uri)
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class GestationalAge(YAMLRoot):
+    """
+    Gestational age (or menstrual age) is the time elapsed between the first day of the last normal menstrual period
+    and the day of delivery. The first day of the last menstrual period occurs approximately 2 weeks before ovulation
+    and approximately 3 weeks before implantation of the blastocyst. Because most women know when their last period
+    began but not when ovulation occurred, this definition traditionally has been used when estimating the expected
+    date of delivery. In contrast, chronological age (or postnatal age) is the time elapsed after birth.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["GestationalAge"]
@@ -414,15 +445,17 @@ class GestationalAge(YAMLRoot):
     class_name: ClassVar[str] = "GestationalAge"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.GestationalAge
 
+    weeks: int = None
     days: Optional[int] = None
-    weeks: Optional[int] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.weeks):
+            self.MissingRequiredField("weeks")
+        if not isinstance(self.weeks, int):
+            self.weeks = int(self.weeks)
+
         if self.days is not None and not isinstance(self.days, int):
             self.days = int(self.days)
-
-        if self.weeks is not None and not isinstance(self.weeks, int):
-            self.weeks = int(self.weeks)
 
         super().__post_init__(**kwargs)
 
@@ -440,7 +473,7 @@ class OntologyClass(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.OntologyClass
 
     id: Union[str, OntologyClassId] = None
-    label: Optional[str] = None
+    label: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -448,7 +481,9 @@ class OntologyClass(YAMLRoot):
         if not isinstance(self.id, OntologyClassId):
             self.id = OntologyClassId(self.id)
 
-        if self.label is not None and not isinstance(self.label, str):
+        if self._is_empty(self.label):
+            self.MissingRequiredField("label")
+        if not isinstance(self.label, str):
             self.label = str(self.label)
 
         super().__post_init__(**kwargs)
@@ -469,16 +504,18 @@ class Procedure(YAMLRoot):
     class_name: ClassVar[str] = "Procedure"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Procedure
 
+    code: Union[dict, OntologyClass] = None
     bodySite: Optional[Union[dict, OntologyClass]] = None
-    code: Optional[Union[dict, OntologyClass]] = None
     performed: Optional[Union[dict, "TimeElement"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.code):
+            self.MissingRequiredField("code")
+        if not isinstance(self.code, OntologyClass):
+            self.code = OntologyClass(**as_dict(self.code))
+
         if self.bodySite is not None and not isinstance(self.bodySite, OntologyClass):
             self.bodySite = OntologyClass(**as_dict(self.bodySite))
-
-        if self.code is not None and not isinstance(self.code, OntologyClass):
-            self.code = OntologyClass(**as_dict(self.code))
 
         if self.performed is not None and not isinstance(self.performed, TimeElement):
             self.performed = TimeElement(**as_dict(self.performed))
@@ -488,6 +525,15 @@ class Procedure(YAMLRoot):
 
 @dataclass(repr=False)
 class TimeElement(YAMLRoot):
+    """
+    This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting
+    with version 2, other elements will be required to use a TimeElement rather than any of the more specific
+    elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the
+    phenotypic feature. Version 2 will replace this with a `TimeElement`. This will mean that all references to time
+    and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to
+    model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the
+    hospital.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["TimeElement"]
@@ -526,6 +572,9 @@ class TimeElement(YAMLRoot):
 
 @dataclass(repr=False)
 class TimeInterval(YAMLRoot):
+    """
+    An time interval is meant to denote an interval of time whose begin and end is defined by Timestamp.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = BASE["TimeInterval"]
@@ -533,14 +582,18 @@ class TimeInterval(YAMLRoot):
     class_name: ClassVar[str] = "TimeInterval"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.TimeInterval
 
-    end: Optional[str] = None
-    start: Optional[str] = None
+    end: str = None
+    start: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.end is not None and not isinstance(self.end, str):
+        if self._is_empty(self.end):
+            self.MissingRequiredField("end")
+        if not isinstance(self.end, str):
             self.end = str(self.end)
 
-        if self.start is not None and not isinstance(self.start, str):
+        if self._is_empty(self.start):
+            self.MissingRequiredField("start")
+        if not isinstance(self.start, str):
             self.start = str(self.start)
 
         super().__post_init__(**kwargs)
@@ -562,12 +615,12 @@ class Biosample(YAMLRoot):
     class_name: ClassVar[str] = "Biosample"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Biosample
 
+    id: str = None
     derivedFromId: Optional[str] = None
     description: Optional[str] = None
     diagnosticMarkers: Optional[Union[dict[Union[str, OntologyClassId], Union[dict, OntologyClass]], list[Union[dict, OntologyClass]]]] = empty_dict()
     files: Optional[Union[Union[dict, File], list[Union[dict, File]]]] = empty_list()
     histologicalDiagnosis: Optional[Union[dict, OntologyClass]] = None
-    id: Optional[str] = None
     individualId: Optional[str] = None
     materialSample: Optional[Union[dict, OntologyClass]] = None
     measurements: Optional[Union[Union[dict, "Measurement"], list[Union[dict, "Measurement"]]]] = empty_list()
@@ -585,6 +638,11 @@ class Biosample(YAMLRoot):
     tumorProgression: Optional[Union[dict, OntologyClass]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if self.derivedFromId is not None and not isinstance(self.derivedFromId, str):
             self.derivedFromId = str(self.derivedFromId)
 
@@ -593,15 +651,10 @@ class Biosample(YAMLRoot):
 
         self._normalize_inlined_as_list(slot_name="diagnosticMarkers", slot_type=OntologyClass, key_name="id", keyed=True)
 
-        if not isinstance(self.files, list):
-            self.files = [self.files] if self.files is not None else []
-        self.files = [v if isinstance(v, File) else File(**as_dict(v)) for v in self.files]
+        self._normalize_inlined_as_list(slot_name="files", slot_type=File, key_name="uri", keyed=False)
 
         if self.histologicalDiagnosis is not None and not isinstance(self.histologicalDiagnosis, OntologyClass):
             self.histologicalDiagnosis = OntologyClass(**as_dict(self.histologicalDiagnosis))
-
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
 
         if self.individualId is not None and not isinstance(self.individualId, str):
             self.individualId = str(self.individualId)
@@ -664,6 +717,7 @@ class Disease(YAMLRoot):
     class_name: ClassVar[str] = "Disease"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Disease
 
+    term: Union[dict, OntologyClass] = None
     clinicalTnmFinding: Optional[Union[dict[Union[str, OntologyClassId], Union[dict, OntologyClass]], list[Union[dict, OntologyClass]]]] = empty_dict()
     diseaseStage: Optional[Union[dict[Union[str, OntologyClassId], Union[dict, OntologyClass]], list[Union[dict, OntologyClass]]]] = empty_dict()
     excluded: Optional[Union[bool, Bool]] = None
@@ -671,9 +725,13 @@ class Disease(YAMLRoot):
     onset: Optional[Union[dict, TimeElement]] = None
     primarySite: Optional[Union[dict, OntologyClass]] = None
     resolution: Optional[Union[dict, TimeElement]] = None
-    term: Optional[Union[dict, OntologyClass]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.term):
+            self.MissingRequiredField("term")
+        if not isinstance(self.term, OntologyClass):
+            self.term = OntologyClass(**as_dict(self.term))
+
         self._normalize_inlined_as_list(slot_name="clinicalTnmFinding", slot_type=OntologyClass, key_name="id", keyed=True)
 
         self._normalize_inlined_as_list(slot_name="diseaseStage", slot_type=OntologyClass, key_name="id", keyed=True)
@@ -693,14 +751,16 @@ class Disease(YAMLRoot):
         if self.resolution is not None and not isinstance(self.resolution, TimeElement):
             self.resolution = TimeElement(**as_dict(self.resolution))
 
-        if self.term is not None and not isinstance(self.term, OntologyClass):
-            self.term = OntologyClass(**as_dict(self.term))
-
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class Diagnosis(YAMLRoot):
+    """
+    The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family
+    being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or
+    both. The element is optional because if the **resolution_status** is **UNSOLVED** then there is no diagnosis.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = INTERPRETATION["Diagnosis"]
@@ -708,16 +768,16 @@ class Diagnosis(YAMLRoot):
     class_name: ClassVar[str] = "Diagnosis"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Diagnosis
 
-    disease: Optional[Union[dict, OntologyClass]] = None
+    disease: Union[dict, OntologyClass] = None
     genomicInterpretations: Optional[Union[Union[dict, "GenomicInterpretation"], list[Union[dict, "GenomicInterpretation"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.disease is not None and not isinstance(self.disease, OntologyClass):
+        if self._is_empty(self.disease):
+            self.MissingRequiredField("disease")
+        if not isinstance(self.disease, OntologyClass):
             self.disease = OntologyClass(**as_dict(self.disease))
 
-        if not isinstance(self.genomicInterpretations, list):
-            self.genomicInterpretations = [self.genomicInterpretations] if self.genomicInterpretations is not None else []
-        self.genomicInterpretations = [v if isinstance(v, GenomicInterpretation) else GenomicInterpretation(**as_dict(v)) for v in self.genomicInterpretations]
+        self._normalize_inlined_as_list(slot_name="genomicInterpretations", slot_type=GenomicInterpretation, key_name="subjectOrBiosampleId", keyed=False)
 
         super().__post_init__(**kwargs)
 
@@ -734,20 +794,22 @@ class GenomicInterpretation(YAMLRoot):
     class_name: ClassVar[str] = "GenomicInterpretation"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.GenomicInterpretation
 
+    subjectOrBiosampleId: str = None
     gene: Optional[Union[dict, "GeneDescriptor"]] = None
     interpretationStatus: Optional[Union[str, "InterpretationStatus"]] = None
-    subjectOrBiosampleId: Optional[str] = None
     variantInterpretation: Optional[Union[dict, "VariantInterpretation"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.subjectOrBiosampleId):
+            self.MissingRequiredField("subjectOrBiosampleId")
+        if not isinstance(self.subjectOrBiosampleId, str):
+            self.subjectOrBiosampleId = str(self.subjectOrBiosampleId)
+
         if self.gene is not None and not isinstance(self.gene, GeneDescriptor):
             self.gene = GeneDescriptor(**as_dict(self.gene))
 
         if self.interpretationStatus is not None and not isinstance(self.interpretationStatus, InterpretationStatus):
             self.interpretationStatus = InterpretationStatus(self.interpretationStatus)
-
-        if self.subjectOrBiosampleId is not None and not isinstance(self.subjectOrBiosampleId, str):
-            self.subjectOrBiosampleId = str(self.subjectOrBiosampleId)
 
         if self.variantInterpretation is not None and not isinstance(self.variantInterpretation, VariantInterpretation):
             self.variantInterpretation = VariantInterpretation(**as_dict(self.variantInterpretation))
@@ -757,6 +819,10 @@ class GenomicInterpretation(YAMLRoot):
 
 @dataclass(repr=False)
 class Interpretation(YAMLRoot):
+    """
+    This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic
+    laboratory.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = INTERPRETATION["Interpretation"]
@@ -764,17 +830,19 @@ class Interpretation(YAMLRoot):
     class_name: ClassVar[str] = "Interpretation"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Interpretation
 
+    id: str = None
     diagnosis: Optional[Union[dict, Diagnosis]] = None
-    id: Optional[str] = None
     progressStatus: Optional[Union[str, "ProgressStatus"]] = None
     summary: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if self.diagnosis is not None and not isinstance(self.diagnosis, Diagnosis):
             self.diagnosis = Diagnosis(**as_dict(self.diagnosis))
-
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
 
         if self.progressStatus is not None and not isinstance(self.progressStatus, ProgressStatus):
             self.progressStatus = ProgressStatus(self.progressStatus)
@@ -794,19 +862,21 @@ class VariantInterpretation(YAMLRoot):
     class_name: ClassVar[str] = "VariantInterpretation"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.VariantInterpretation
 
+    variationDescriptor: Union[dict, "VariationDescriptor"] = None
     acmgPathogenicityClassification: Optional[Union[str, "AcmgPathogenicityClassification"]] = None
     therapeuticActionability: Optional[Union[str, "TherapeuticActionability"]] = None
-    variationDescriptor: Optional[Union[dict, "VariationDescriptor"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.variationDescriptor):
+            self.MissingRequiredField("variationDescriptor")
+        if not isinstance(self.variationDescriptor, VariationDescriptor):
+            self.variationDescriptor = VariationDescriptor(**as_dict(self.variationDescriptor))
+
         if self.acmgPathogenicityClassification is not None and not isinstance(self.acmgPathogenicityClassification, AcmgPathogenicityClassification):
             self.acmgPathogenicityClassification = AcmgPathogenicityClassification(self.acmgPathogenicityClassification)
 
         if self.therapeuticActionability is not None and not isinstance(self.therapeuticActionability, TherapeuticActionability):
             self.therapeuticActionability = TherapeuticActionability(self.therapeuticActionability)
-
-        if self.variationDescriptor is not None and not isinstance(self.variationDescriptor, VariationDescriptor):
-            self.variationDescriptor = VariationDescriptor(**as_dict(self.variationDescriptor))
 
         super().__post_init__(**kwargs)
 
@@ -823,10 +893,10 @@ class Individual(YAMLRoot):
     class_name: ClassVar[str] = "Individual"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Individual
 
+    id: str = None
     alternateIds: Optional[Union[str, list[str]]] = empty_list()
     dateOfBirth: Optional[str] = None
     gender: Optional[Union[dict, OntologyClass]] = None
-    id: Optional[str] = None
     karyotypicSex: Optional[Union[str, "KaryotypicSex"]] = None
     sex: Optional[Union[str, "Sex"]] = None
     taxonomy: Optional[Union[dict, OntologyClass]] = None
@@ -834,6 +904,11 @@ class Individual(YAMLRoot):
     vitalStatus: Optional[Union[dict, "VitalStatus"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if not isinstance(self.alternateIds, list):
             self.alternateIds = [self.alternateIds] if self.alternateIds is not None else []
         self.alternateIds = [v if isinstance(v, str) else str(v) for v in self.alternateIds]
@@ -843,9 +918,6 @@ class Individual(YAMLRoot):
 
         if self.gender is not None and not isinstance(self.gender, OntologyClass):
             self.gender = OntologyClass(**as_dict(self.gender))
-
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
 
         if self.karyotypicSex is not None and not isinstance(self.karyotypicSex, KaryotypicSex):
             self.karyotypicSex = KaryotypicSex(self.karyotypicSex)
@@ -867,6 +939,10 @@ class Individual(YAMLRoot):
 
 @dataclass(repr=False)
 class VitalStatus(YAMLRoot):
+    """
+    This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket
+    was created (or if the status is unknown).
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = INDIVIDUAL["VitalStatus"]
@@ -897,6 +973,10 @@ class VitalStatus(YAMLRoot):
 
 @dataclass(repr=False)
 class ComplexValue(YAMLRoot):
+    """
+    This element is intended for complex measurements, such as blood pressure where more than one component quantity
+    is required to describe the measurement.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["ComplexValue"]
@@ -904,9 +984,11 @@ class ComplexValue(YAMLRoot):
     class_name: ClassVar[str] = "ComplexValue"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.ComplexValue
 
-    typedQuantities: Optional[Union[Union[dict, "TypedQuantity"], list[Union[dict, "TypedQuantity"]]]] = empty_list()
+    typedQuantities: Union[Union[dict, "TypedQuantity"], list[Union[dict, "TypedQuantity"]]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.typedQuantities):
+            self.MissingRequiredField("typedQuantities")
         if not isinstance(self.typedQuantities, list):
             self.typedQuantities = [self.typedQuantities] if self.typedQuantities is not None else []
         self.typedQuantities = [v if isinstance(v, TypedQuantity) else TypedQuantity(**as_dict(v)) for v in self.typedQuantities]
@@ -916,6 +998,10 @@ class ComplexValue(YAMLRoot):
 
 @dataclass(repr=False)
 class Measurement(YAMLRoot):
+    """
+    The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g.,
+    absent/present), or categorical measurements.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["Measurement"]
@@ -923,7 +1009,7 @@ class Measurement(YAMLRoot):
     class_name: ClassVar[str] = "Measurement"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Measurement
 
-    assay: Optional[Union[dict, OntologyClass]] = None
+    assay: Union[dict, OntologyClass] = None
     complexValue: Optional[Union[dict, ComplexValue]] = None
     description: Optional[str] = None
     procedure: Optional[Union[dict, Procedure]] = None
@@ -931,7 +1017,9 @@ class Measurement(YAMLRoot):
     value: Optional[Union[dict, "Value"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.assay is not None and not isinstance(self.assay, OntologyClass):
+        if self._is_empty(self.assay):
+            self.MissingRequiredField("assay")
+        if not isinstance(self.assay, OntologyClass):
             self.assay = OntologyClass(**as_dict(self.assay))
 
         if self.complexValue is not None and not isinstance(self.complexValue, ComplexValue):
@@ -954,6 +1042,10 @@ class Measurement(YAMLRoot):
 
 @dataclass(repr=False)
 class Quantity(YAMLRoot):
+    """
+    This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with
+    NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["Quantity"]
@@ -961,25 +1053,34 @@ class Quantity(YAMLRoot):
     class_name: ClassVar[str] = "Quantity"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Quantity
 
+    unit: Union[dict, OntologyClass] = None
+    value: float = None
     referenceRange: Optional[Union[dict, "ReferenceRange"]] = None
-    unit: Optional[Union[dict, OntologyClass]] = None
-    value: Optional[float] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.referenceRange is not None and not isinstance(self.referenceRange, ReferenceRange):
-            self.referenceRange = ReferenceRange(**as_dict(self.referenceRange))
-
-        if self.unit is not None and not isinstance(self.unit, OntologyClass):
+        if self._is_empty(self.unit):
+            self.MissingRequiredField("unit")
+        if not isinstance(self.unit, OntologyClass):
             self.unit = OntologyClass(**as_dict(self.unit))
 
-        if self.value is not None and not isinstance(self.value, float):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, float):
             self.value = float(self.value)
+
+        if self.referenceRange is not None and not isinstance(self.referenceRange, ReferenceRange):
+            self.referenceRange = ReferenceRange(**as_dict(self.referenceRange))
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class ReferenceRange(YAMLRoot):
+    """
+    This elements is provided to support the Measurement element, which can be used to report a numerical value such
+    as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000
+    platelets per microliter.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["ReferenceRange"]
@@ -987,18 +1088,24 @@ class ReferenceRange(YAMLRoot):
     class_name: ClassVar[str] = "ReferenceRange"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.ReferenceRange
 
-    high: Optional[float] = None
-    low: Optional[float] = None
-    unit: Optional[Union[dict, OntologyClass]] = None
+    high: float = None
+    low: float = None
+    unit: Union[dict, OntologyClass] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.high is not None and not isinstance(self.high, float):
+        if self._is_empty(self.high):
+            self.MissingRequiredField("high")
+        if not isinstance(self.high, float):
             self.high = float(self.high)
 
-        if self.low is not None and not isinstance(self.low, float):
+        if self._is_empty(self.low):
+            self.MissingRequiredField("low")
+        if not isinstance(self.low, float):
             self.low = float(self.low)
 
-        if self.unit is not None and not isinstance(self.unit, OntologyClass):
+        if self._is_empty(self.unit):
+            self.MissingRequiredField("unit")
+        if not isinstance(self.unit, OntologyClass):
             self.unit = OntologyClass(**as_dict(self.unit))
 
         super().__post_init__(**kwargs)
@@ -1017,14 +1124,18 @@ class TypedQuantity(YAMLRoot):
     class_name: ClassVar[str] = "TypedQuantity"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.TypedQuantity
 
-    quantity: Optional[Union[dict, Quantity]] = None
-    type: Optional[Union[dict, OntologyClass]] = None
+    quantity: Union[dict, Quantity] = None
+    type: Union[dict, OntologyClass] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.quantity is not None and not isinstance(self.quantity, Quantity):
+        if self._is_empty(self.quantity):
+            self.MissingRequiredField("quantity")
+        if not isinstance(self.quantity, Quantity):
             self.quantity = Quantity(**as_dict(self.quantity))
 
-        if self.type is not None and not isinstance(self.type, OntologyClass):
+        if self._is_empty(self.type):
+            self.MissingRequiredField("type")
+        if not isinstance(self.type, OntologyClass):
             self.type = OntologyClass(**as_dict(self.type))
 
         super().__post_init__(**kwargs)
@@ -1032,6 +1143,10 @@ class TypedQuantity(YAMLRoot):
 
 @dataclass(repr=False)
 class Value(YAMLRoot):
+    """
+    The value element is meant to be used as part of the Measurement element, and it represents the outcome of a
+    measurment.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = MEASUREMENT["Value"]
@@ -1064,18 +1179,24 @@ class DoseInterval(YAMLRoot):
     class_name: ClassVar[str] = "DoseInterval"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.DoseInterval
 
-    interval: Optional[Union[dict, TimeInterval]] = None
-    quantity: Optional[Union[dict, Quantity]] = None
-    scheduleFrequency: Optional[Union[dict, OntologyClass]] = None
+    interval: Union[dict, TimeInterval] = None
+    quantity: Union[dict, Quantity] = None
+    scheduleFrequency: Union[dict, OntologyClass] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.interval is not None and not isinstance(self.interval, TimeInterval):
+        if self._is_empty(self.interval):
+            self.MissingRequiredField("interval")
+        if not isinstance(self.interval, TimeInterval):
             self.interval = TimeInterval(**as_dict(self.interval))
 
-        if self.quantity is not None and not isinstance(self.quantity, Quantity):
+        if self._is_empty(self.quantity):
+            self.MissingRequiredField("quantity")
+        if not isinstance(self.quantity, Quantity):
             self.quantity = Quantity(**as_dict(self.quantity))
 
-        if self.scheduleFrequency is not None and not isinstance(self.scheduleFrequency, OntologyClass):
+        if self._is_empty(self.scheduleFrequency):
+            self.MissingRequiredField("scheduleFrequency")
+        if not isinstance(self.scheduleFrequency, OntologyClass):
             self.scheduleFrequency = OntologyClass(**as_dict(self.scheduleFrequency))
 
         super().__post_init__(**kwargs)
@@ -1220,14 +1341,16 @@ class Treatment(YAMLRoot):
     class_name: ClassVar[str] = "Treatment"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Treatment
 
-    agent: Optional[Union[dict, OntologyClass]] = None
+    agent: Union[dict, OntologyClass] = None
     cumulativeDose: Optional[Union[dict, Quantity]] = None
     doseIntervals: Optional[Union[Union[dict, DoseInterval], list[Union[dict, DoseInterval]]]] = empty_list()
     drugType: Optional[Union[str, "DrugType"]] = None
     routeOfAdministration: Optional[Union[dict, OntologyClass]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.agent is not None and not isinstance(self.agent, OntologyClass):
+        if self._is_empty(self.agent):
+            self.MissingRequiredField("agent")
+        if not isinstance(self.agent, OntologyClass):
             self.agent = OntologyClass(**as_dict(self.agent))
 
         if self.cumulativeDose is not None and not isinstance(self.cumulativeDose, Quantity):
@@ -1248,6 +1371,10 @@ class Treatment(YAMLRoot):
 
 @dataclass(repr=False)
 class MetaData(YAMLRoot):
+    """
+    This element contains structured definitions of the resources and ontologies used within the phenopacket. It is
+    considered to be a required element of a valid Phenopacket and application Q/C software should check this.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = META_DATA["MetaData"]
@@ -1255,31 +1382,35 @@ class MetaData(YAMLRoot):
     class_name: ClassVar[str] = "MetaData"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.MetaData
 
-    created: Optional[str] = None
-    createdBy: Optional[str] = None
+    created: str = None
+    createdBy: str = None
+    phenopacketSchemaVersion: str = None
     externalReferences: Optional[Union[Union[dict, ExternalReference], list[Union[dict, ExternalReference]]]] = empty_list()
-    phenopacketSchemaVersion: Optional[str] = None
     resources: Optional[Union[Union[dict, "Resource"], list[Union[dict, "Resource"]]]] = empty_list()
     submittedBy: Optional[str] = None
     updates: Optional[Union[Union[dict, "Update"], list[Union[dict, "Update"]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.created is not None and not isinstance(self.created, str):
+        if self._is_empty(self.created):
+            self.MissingRequiredField("created")
+        if not isinstance(self.created, str):
             self.created = str(self.created)
 
-        if self.createdBy is not None and not isinstance(self.createdBy, str):
+        if self._is_empty(self.createdBy):
+            self.MissingRequiredField("createdBy")
+        if not isinstance(self.createdBy, str):
             self.createdBy = str(self.createdBy)
+
+        if self._is_empty(self.phenopacketSchemaVersion):
+            self.MissingRequiredField("phenopacketSchemaVersion")
+        if not isinstance(self.phenopacketSchemaVersion, str):
+            self.phenopacketSchemaVersion = str(self.phenopacketSchemaVersion)
 
         if not isinstance(self.externalReferences, list):
             self.externalReferences = [self.externalReferences] if self.externalReferences is not None else []
         self.externalReferences = [v if isinstance(v, ExternalReference) else ExternalReference(**as_dict(v)) for v in self.externalReferences]
 
-        if self.phenopacketSchemaVersion is not None and not isinstance(self.phenopacketSchemaVersion, str):
-            self.phenopacketSchemaVersion = str(self.phenopacketSchemaVersion)
-
-        if not isinstance(self.resources, list):
-            self.resources = [self.resources] if self.resources is not None else []
-        self.resources = [v if isinstance(v, Resource) else Resource(**as_dict(v)) for v in self.resources]
+        self._normalize_inlined_as_list(slot_name="resources", slot_type=Resource, key_name="id", keyed=False)
 
         if self.submittedBy is not None and not isinstance(self.submittedBy, str):
             self.submittedBy = str(self.submittedBy)
@@ -1302,30 +1433,42 @@ class Resource(YAMLRoot):
     class_name: ClassVar[str] = "Resource"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Resource
 
-    id: Optional[str] = None
-    iriPrefix: Optional[str] = None
-    name: Optional[str] = None
-    namespacePrefix: Optional[str] = None
-    url: Optional[str] = None
-    version: Optional[str] = None
+    id: str = None
+    iriPrefix: str = None
+    name: str = None
+    namespacePrefix: str = None
+    url: str = None
+    version: str = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.id is not None and not isinstance(self.id, str):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
             self.id = str(self.id)
 
-        if self.iriPrefix is not None and not isinstance(self.iriPrefix, str):
+        if self._is_empty(self.iriPrefix):
+            self.MissingRequiredField("iriPrefix")
+        if not isinstance(self.iriPrefix, str):
             self.iriPrefix = str(self.iriPrefix)
 
-        if self.name is not None and not isinstance(self.name, str):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
             self.name = str(self.name)
 
-        if self.namespacePrefix is not None and not isinstance(self.namespacePrefix, str):
+        if self._is_empty(self.namespacePrefix):
+            self.MissingRequiredField("namespacePrefix")
+        if not isinstance(self.namespacePrefix, str):
             self.namespacePrefix = str(self.namespacePrefix)
 
-        if self.url is not None and not isinstance(self.url, str):
+        if self._is_empty(self.url):
+            self.MissingRequiredField("url")
+        if not isinstance(self.url, str):
             self.url = str(self.url)
 
-        if self.version is not None and not isinstance(self.version, str):
+        if self._is_empty(self.version):
+            self.MissingRequiredField("version")
+        if not isinstance(self.version, str):
             self.version = str(self.version)
 
         super().__post_init__(**kwargs)
@@ -1365,6 +1508,12 @@ class Update(YAMLRoot):
 
 @dataclass(repr=False)
 class Pedigree(YAMLRoot):
+    """
+    This element is used to represent a pedigree to describe the family relationships of each sample along with their
+    gender and phenotype (affected status). The information in this element is for use by programs for analysis of a
+    multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a
+    Mendelian disease.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = PEDIGREE["Pedigree"]
@@ -1372,18 +1521,22 @@ class Pedigree(YAMLRoot):
     class_name: ClassVar[str] = "Pedigree"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Pedigree
 
-    persons: Optional[Union[Union[dict, "Person"], list[Union[dict, "Person"]]]] = empty_list()
+    persons: Union[Union[dict, "Person"], list[Union[dict, "Person"]]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if not isinstance(self.persons, list):
-            self.persons = [self.persons] if self.persons is not None else []
-        self.persons = [v if isinstance(v, Person) else Person(**as_dict(v)) for v in self.persons]
+        if self._is_empty(self.persons):
+            self.MissingRequiredField("persons")
+        self._normalize_inlined_as_list(slot_name="persons", slot_type=Person, key_name="familyId", keyed=False)
 
         super().__post_init__(**kwargs)
 
 
 @dataclass(repr=False)
 class Person(YAMLRoot):
+    """
+    The `Person` class represents a row from the PED file indicating the biological parents of the individual, their
+    sex and their AffectedStatus.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = PEDIGREE["Person"]
@@ -1391,28 +1544,36 @@ class Person(YAMLRoot):
     class_name: ClassVar[str] = "Person"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Person
 
+    familyId: str = None
+    individualId: str = None
+    maternalId: str = None
+    paternalId: str = None
     affectedStatus: Optional[Union[str, "AffectedStatus"]] = None
-    familyId: Optional[str] = None
-    individualId: Optional[str] = None
-    maternalId: Optional[str] = None
-    paternalId: Optional[str] = None
     sex: Optional[Union[str, "Sex"]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.affectedStatus is not None and not isinstance(self.affectedStatus, AffectedStatus):
-            self.affectedStatus = AffectedStatus(self.affectedStatus)
-
-        if self.familyId is not None and not isinstance(self.familyId, str):
+        if self._is_empty(self.familyId):
+            self.MissingRequiredField("familyId")
+        if not isinstance(self.familyId, str):
             self.familyId = str(self.familyId)
 
-        if self.individualId is not None and not isinstance(self.individualId, str):
+        if self._is_empty(self.individualId):
+            self.MissingRequiredField("individualId")
+        if not isinstance(self.individualId, str):
             self.individualId = str(self.individualId)
 
-        if self.maternalId is not None and not isinstance(self.maternalId, str):
+        if self._is_empty(self.maternalId):
+            self.MissingRequiredField("maternalId")
+        if not isinstance(self.maternalId, str):
             self.maternalId = str(self.maternalId)
 
-        if self.paternalId is not None and not isinstance(self.paternalId, str):
+        if self._is_empty(self.paternalId):
+            self.MissingRequiredField("paternalId")
+        if not isinstance(self.paternalId, str):
             self.paternalId = str(self.paternalId)
+
+        if self.affectedStatus is not None and not isinstance(self.affectedStatus, AffectedStatus):
+            self.affectedStatus = AffectedStatus(self.affectedStatus)
 
         if self.sex is not None and not isinstance(self.sex, Sex):
             self.sex = Sex(self.sex)
@@ -1433,6 +1594,7 @@ class PhenotypicFeature(YAMLRoot):
     class_name: ClassVar[str] = "PhenotypicFeature"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.PhenotypicFeature
 
+    type: Union[dict, OntologyClass] = None
     description: Optional[str] = None
     evidence: Optional[Union[Union[dict, Evidence], list[Union[dict, Evidence]]]] = empty_list()
     excluded: Optional[Union[bool, Bool]] = None
@@ -1440,9 +1602,13 @@ class PhenotypicFeature(YAMLRoot):
     onset: Optional[Union[dict, TimeElement]] = None
     resolution: Optional[Union[dict, TimeElement]] = None
     severity: Optional[Union[dict, OntologyClass]] = None
-    type: Optional[Union[dict, OntologyClass]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.type):
+            self.MissingRequiredField("type")
+        if not isinstance(self.type, OntologyClass):
+            self.type = OntologyClass(**as_dict(self.type))
+
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
@@ -1463,9 +1629,6 @@ class PhenotypicFeature(YAMLRoot):
 
         if self.severity is not None and not isinstance(self.severity, OntologyClass):
             self.severity = OntologyClass(**as_dict(self.severity))
-
-        if self.type is not None and not isinstance(self.type, OntologyClass):
-            self.type = OntologyClass(**as_dict(self.type))
 
         super().__post_init__(**kwargs)
 
@@ -1530,6 +1693,11 @@ class Timestamp(YAMLRoot):
 
 @dataclass(repr=False)
 class Expression(YAMLRoot):
+    """
+    The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for
+    representing an object. Common examples of expressions for the description of molecular variation include the HGVS
+    and ISCN nomenclatures.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["Expression"]
@@ -1537,15 +1705,19 @@ class Expression(YAMLRoot):
     class_name: ClassVar[str] = "Expression"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Expression
 
-    syntax: Optional[str] = None
-    value: Optional[str] = None
+    syntax: str = None
+    value: str = None
     version: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.syntax is not None and not isinstance(self.syntax, str):
+        if self._is_empty(self.syntax):
+            self.MissingRequiredField("syntax")
+        if not isinstance(self.syntax, str):
             self.syntax = str(self.syntax)
 
-        if self.value is not None and not isinstance(self.value, str):
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
+        if not isinstance(self.value, str):
             self.value = str(self.value)
 
         if self.version is not None and not isinstance(self.version, str):
@@ -1556,6 +1728,11 @@ class Expression(YAMLRoot):
 
 @dataclass(repr=False)
 class Extension(YAMLRoot):
+    """
+    The Extension class provides a means to extend descriptions with other attributes unique to a content provider.
+    These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated
+    exchange of message attributes when needed.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["Extension"]
@@ -1563,13 +1740,17 @@ class Extension(YAMLRoot):
     class_name: ClassVar[str] = "Extension"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.Extension
 
-    name: Optional[str] = None
-    value: Optional[Union[str, list[str]]] = empty_list()
+    name: str = None
+    value: Union[str, list[str]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.name is not None and not isinstance(self.name, str):
+        if self._is_empty(self.name):
+            self.MissingRequiredField("name")
+        if not isinstance(self.name, str):
             self.name = str(self.name)
 
+        if self._is_empty(self.value):
+            self.MissingRequiredField("value")
         if not isinstance(self.value, list):
             self.value = [self.value] if self.value is not None else []
         self.value = [v if isinstance(v, str) else str(v) for v in self.value]
@@ -1579,6 +1760,12 @@ class Extension(YAMLRoot):
 
 @dataclass(repr=False)
 class GeneDescriptor(YAMLRoot):
+    """
+    This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene
+    Descriptors can be used to transmit the information that the gene is thought to play a causative role in the
+    disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy
+    reasons or because it is unknown.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["GeneDescriptor"]
@@ -1586,14 +1773,24 @@ class GeneDescriptor(YAMLRoot):
     class_name: ClassVar[str] = "GeneDescriptor"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.GeneDescriptor
 
+    symbol: str = None
+    valueId: str = None
     alternateIds: Optional[Union[str, list[str]]] = empty_list()
     alternateSymbols: Optional[Union[str, list[str]]] = empty_list()
     description: Optional[str] = None
-    symbol: Optional[str] = None
-    valueId: Optional[str] = None
     xrefs: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.symbol):
+            self.MissingRequiredField("symbol")
+        if not isinstance(self.symbol, str):
+            self.symbol = str(self.symbol)
+
+        if self._is_empty(self.valueId):
+            self.MissingRequiredField("valueId")
+        if not isinstance(self.valueId, str):
+            self.valueId = str(self.valueId)
+
         if not isinstance(self.alternateIds, list):
             self.alternateIds = [self.alternateIds] if self.alternateIds is not None else []
         self.alternateIds = [v if isinstance(v, str) else str(v) for v in self.alternateIds]
@@ -1605,12 +1802,6 @@ class GeneDescriptor(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if self.symbol is not None and not isinstance(self.symbol, str):
-            self.symbol = str(self.symbol)
-
-        if self.valueId is not None and not isinstance(self.valueId, str):
-            self.valueId = str(self.valueId)
-
         if not isinstance(self.xrefs, list):
             self.xrefs = [self.xrefs] if self.xrefs is not None else []
         self.xrefs = [v if isinstance(v, str) else str(v) for v in self.xrefs]
@@ -1620,6 +1811,12 @@ class GeneDescriptor(YAMLRoot):
 
 @dataclass(repr=False)
 class VariationDescriptor(YAMLRoot):
+    """
+    Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation
+    Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels,
+    descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation
+    of variation concepts provided by VRS.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["VariationDescriptor"]
@@ -1627,13 +1824,13 @@ class VariationDescriptor(YAMLRoot):
     class_name: ClassVar[str] = "VariationDescriptor"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.VariationDescriptor
 
+    id: str = None
     allelicState: Optional[Union[dict, OntologyClass]] = None
     alternateLabels: Optional[Union[str, list[str]]] = empty_list()
     description: Optional[str] = None
     expressions: Optional[Union[Union[dict, Expression], list[Union[dict, Expression]]]] = empty_list()
     extensions: Optional[Union[Union[dict, Extension], list[Union[dict, Extension]]]] = empty_list()
     geneContext: Optional[Union[dict, GeneDescriptor]] = None
-    id: Optional[str] = None
     label: Optional[str] = None
     moleculeContext: Optional[Union[str, "MoleculeContext"]] = None
     structuralType: Optional[Union[dict, OntologyClass]] = None
@@ -1643,6 +1840,11 @@ class VariationDescriptor(YAMLRoot):
     xrefs: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, str):
+            self.id = str(self.id)
+
         if self.allelicState is not None and not isinstance(self.allelicState, OntologyClass):
             self.allelicState = OntologyClass(**as_dict(self.allelicState))
 
@@ -1653,19 +1855,12 @@ class VariationDescriptor(YAMLRoot):
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
 
-        if not isinstance(self.expressions, list):
-            self.expressions = [self.expressions] if self.expressions is not None else []
-        self.expressions = [v if isinstance(v, Expression) else Expression(**as_dict(v)) for v in self.expressions]
+        self._normalize_inlined_as_list(slot_name="expressions", slot_type=Expression, key_name="syntax", keyed=False)
 
-        if not isinstance(self.extensions, list):
-            self.extensions = [self.extensions] if self.extensions is not None else []
-        self.extensions = [v if isinstance(v, Extension) else Extension(**as_dict(v)) for v in self.extensions]
+        self._normalize_inlined_as_list(slot_name="extensions", slot_type=Extension, key_name="name", keyed=False)
 
         if self.geneContext is not None and not isinstance(self.geneContext, GeneDescriptor):
             self.geneContext = GeneDescriptor(**as_dict(self.geneContext))
-
-        if self.id is not None and not isinstance(self.id, str):
-            self.id = str(self.id)
 
         if self.label is not None and not isinstance(self.label, str):
             self.label = str(self.label)
@@ -1694,6 +1889,11 @@ class VariationDescriptor(YAMLRoot):
 
 @dataclass(repr=False)
 class VcfRecord(YAMLRoot):
+    """
+    This element is used to describe variants using the Variant Call Format, which is in near universal use for exome,
+    genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for
+    variants reported according to their chromosomal location as derived from a VCF file.
+    """
     _inherited_slots: ClassVar[list[str]] = []
 
     class_class_uri: ClassVar[URIRef] = VRSATILE["VcfRecord"]
@@ -1701,28 +1901,44 @@ class VcfRecord(YAMLRoot):
     class_name: ClassVar[str] = "VcfRecord"
     class_model_uri: ClassVar[URIRef] = PHENOPACKETS.VcfRecord
 
-    alt: Optional[str] = None
-    chrom: Optional[str] = None
+    alt: str = None
+    chrom: str = None
+    genomeAssembly: str = None
+    pos: int = None
+    ref: str = None
     filter: Optional[str] = None
-    genomeAssembly: Optional[str] = None
     id: Optional[str] = None
     info: Optional[str] = None
-    pos: Optional[int] = None
     qual: Optional[str] = None
-    ref: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.alt is not None and not isinstance(self.alt, str):
+        if self._is_empty(self.alt):
+            self.MissingRequiredField("alt")
+        if not isinstance(self.alt, str):
             self.alt = str(self.alt)
 
-        if self.chrom is not None and not isinstance(self.chrom, str):
+        if self._is_empty(self.chrom):
+            self.MissingRequiredField("chrom")
+        if not isinstance(self.chrom, str):
             self.chrom = str(self.chrom)
+
+        if self._is_empty(self.genomeAssembly):
+            self.MissingRequiredField("genomeAssembly")
+        if not isinstance(self.genomeAssembly, str):
+            self.genomeAssembly = str(self.genomeAssembly)
+
+        if self._is_empty(self.pos):
+            self.MissingRequiredField("pos")
+        if not isinstance(self.pos, int):
+            self.pos = int(self.pos)
+
+        if self._is_empty(self.ref):
+            self.MissingRequiredField("ref")
+        if not isinstance(self.ref, str):
+            self.ref = str(self.ref)
 
         if self.filter is not None and not isinstance(self.filter, str):
             self.filter = str(self.filter)
-
-        if self.genomeAssembly is not None and not isinstance(self.genomeAssembly, str):
-            self.genomeAssembly = str(self.genomeAssembly)
 
         if self.id is not None and not isinstance(self.id, str):
             self.id = str(self.id)
@@ -1730,14 +1946,8 @@ class VcfRecord(YAMLRoot):
         if self.info is not None and not isinstance(self.info, str):
             self.info = str(self.info)
 
-        if self.pos is not None and not isinstance(self.pos, int):
-            self.pos = int(self.pos)
-
         if self.qual is not None and not isinstance(self.qual, str):
             self.qual = str(self.qual)
-
-        if self.ref is not None and not isinstance(self.ref, str):
-            self.ref = str(self.ref)
 
         super().__post_init__(**kwargs)
 
@@ -2598,12 +2808,24 @@ class LOINCMeasurementTerms(EnumDefinitionImpl):
 
 class AcmgPathogenicityClassification(EnumDefinitionImpl):
 
-    NOT_PROVIDED = PermissibleValue(text="NOT_PROVIDED")
-    BENIGN = PermissibleValue(text="BENIGN")
-    LIKELY_BENIGN = PermissibleValue(text="LIKELY_BENIGN")
-    UNCERTAIN_SIGNIFICANCE = PermissibleValue(text="UNCERTAIN_SIGNIFICANCE")
-    LIKELY_PATHOGENIC = PermissibleValue(text="LIKELY_PATHOGENIC")
-    PATHOGENIC = PermissibleValue(text="PATHOGENIC")
+    NOT_PROVIDED = PermissibleValue(
+        text="NOT_PROVIDED",
+        description="The variant has not been subject to classification")
+    BENIGN = PermissibleValue(
+        text="BENIGN",
+        description="This variant does not cause disease")
+    LIKELY_BENIGN = PermissibleValue(
+        text="LIKELY_BENIGN",
+        description="""This variant is not expected to have a major effect on disease. However, the scientific evidence is currently insufficient to prove this conclusively""")
+    UNCERTAIN_SIGNIFICANCE = PermissibleValue(
+        text="UNCERTAIN_SIGNIFICANCE",
+        description="""There is not enough information at this time to support a more definitive classification of this variant""")
+    LIKELY_PATHOGENIC = PermissibleValue(
+        text="LIKELY_PATHOGENIC",
+        description="There is a high likelihood (greater than 90% certainty) that this variant is disease-causing")
+    PATHOGENIC = PermissibleValue(
+        text="PATHOGENIC",
+        description="This variant directly contributes to the development of disease")
 
     _defn = EnumDefinition(
         name="AcmgPathogenicityClassification",
@@ -2611,11 +2833,21 @@ class AcmgPathogenicityClassification(EnumDefinitionImpl):
 
 class InterpretationStatus(EnumDefinitionImpl):
 
-    UNKNOWN_STATUS = PermissibleValue(text="UNKNOWN_STATUS")
-    REJECTED = PermissibleValue(text="REJECTED")
-    CANDIDATE = PermissibleValue(text="CANDIDATE")
-    CONTRIBUTORY = PermissibleValue(text="CONTRIBUTORY")
-    CAUSATIVE = PermissibleValue(text="CAUSATIVE")
+    UNKNOWN_STATUS = PermissibleValue(
+        text="UNKNOWN_STATUS",
+        description="No information is available about the status")
+    REJECTED = PermissibleValue(
+        text="REJECTED",
+        description="The variant or gene reported here is interpreted *not* to be related to the diagnosis")
+    CANDIDATE = PermissibleValue(
+        text="CANDIDATE",
+        description="The variant or gene reported here is interpreted to *possibly* be related to the diagnosis")
+    CONTRIBUTORY = PermissibleValue(
+        text="CONTRIBUTORY",
+        description="The variant or gene reported here is interpreted to be related to the diagnosis")
+    CAUSATIVE = PermissibleValue(
+        text="CAUSATIVE",
+        description="The variant or gene reported here is interpreted to be causative of the diagnosis")
 
     _defn = EnumDefinition(
         name="InterpretationStatus",
@@ -2623,11 +2855,21 @@ class InterpretationStatus(EnumDefinitionImpl):
 
 class ProgressStatus(EnumDefinitionImpl):
 
-    UNKNOWN_PROGRESS = PermissibleValue(text="UNKNOWN_PROGRESS")
-    IN_PROGRESS = PermissibleValue(text="IN_PROGRESS")
-    COMPLETED = PermissibleValue(text="COMPLETED")
-    SOLVED = PermissibleValue(text="SOLVED")
-    UNSOLVED = PermissibleValue(text="UNSOLVED")
+    UNKNOWN_PROGRESS = PermissibleValue(
+        text="UNKNOWN_PROGRESS",
+        description="No information is available about the diagnosis")
+    IN_PROGRESS = PermissibleValue(
+        text="IN_PROGRESS",
+        description="""No diagnosis has been found to date but additional differential diagnostic work is in progress.""")
+    COMPLETED = PermissibleValue(
+        text="COMPLETED",
+        description="The work on the interpretation is complete.")
+    SOLVED = PermissibleValue(
+        text="SOLVED",
+        description="The interpretation is complete and also considered to be a definitive diagnosis")
+    UNSOLVED = PermissibleValue(
+        text="UNSOLVED",
+        description="The interpretation is complete but no definitive diagnosis was found")
 
     _defn = EnumDefinition(
         name="ProgressStatus",
@@ -2635,9 +2877,15 @@ class ProgressStatus(EnumDefinitionImpl):
 
 class TherapeuticActionability(EnumDefinitionImpl):
 
-    UNKNOWN_ACTIONABILITY = PermissibleValue(text="UNKNOWN_ACTIONABILITY")
-    NOT_ACTIONABLE = PermissibleValue(text="NOT_ACTIONABLE")
-    ACTIONABLE = PermissibleValue(text="ACTIONABLE")
+    UNKNOWN_ACTIONABILITY = PermissibleValue(
+        text="UNKNOWN_ACTIONABILITY",
+        description="""There is not enough information at this time to support any therapeutic actionability for this variant""")
+    NOT_ACTIONABLE = PermissibleValue(
+        text="NOT_ACTIONABLE",
+        description="This variant has no therapeutic actionability.")
+    ACTIONABLE = PermissibleValue(
+        text="ACTIONABLE",
+        description="This variant is known to be therapeutically actionable.")
 
     _defn = EnumDefinition(
         name="TherapeuticActionability",
@@ -2647,17 +2895,39 @@ class KaryotypicSex(EnumDefinitionImpl):
     """
     Karyotypic sex of the individual
     """
-    UNKNOWN_KARYOTYPE = PermissibleValue(text="UNKNOWN_KARYOTYPE")
-    XX = PermissibleValue(text="XX")
-    XY = PermissibleValue(text="XY")
-    XO = PermissibleValue(text="XO")
-    XXY = PermissibleValue(text="XXY")
-    XXX = PermissibleValue(text="XXX")
-    XXYY = PermissibleValue(text="XXYY")
-    XXXY = PermissibleValue(text="XXXY")
-    XXXX = PermissibleValue(text="XXXX")
-    XYY = PermissibleValue(text="XYY")
-    OTHER_KARYOTYPE = PermissibleValue(text="OTHER_KARYOTYPE")
+    UNKNOWN_KARYOTYPE = PermissibleValue(
+        text="UNKNOWN_KARYOTYPE",
+        description="Untyped or inconclusive karyotyping")
+    XX = PermissibleValue(
+        text="XX",
+        description="Female")
+    XY = PermissibleValue(
+        text="XY",
+        description="Male")
+    XO = PermissibleValue(
+        text="XO",
+        description="Single X chromosome only")
+    XXY = PermissibleValue(
+        text="XXY",
+        description="Two X and one Y chromosome")
+    XXX = PermissibleValue(
+        text="XXX",
+        description="Three X chromosomes")
+    XXYY = PermissibleValue(
+        text="XXYY",
+        description="Two X chromosomes and two Y chromosomes")
+    XXXY = PermissibleValue(
+        text="XXXY",
+        description="Three X chromosomes and one Y chromosome")
+    XXXX = PermissibleValue(
+        text="XXXX",
+        description="Four X chromosomes")
+    XYY = PermissibleValue(
+        text="XYY",
+        description="One X and two Y chromosomes")
+    OTHER_KARYOTYPE = PermissibleValue(
+        text="OTHER_KARYOTYPE",
+        description="None of the above types")
 
     _defn = EnumDefinition(
         name="KaryotypicSex",
@@ -2690,9 +2960,15 @@ class Status(EnumDefinitionImpl):
     """
     Default = false i.e. the individual is alive. MUST be true if
     """
-    UNKNOWN_STATUS = PermissibleValue(text="UNKNOWN_STATUS")
-    ALIVE = PermissibleValue(text="ALIVE")
-    DECEASED = PermissibleValue(text="DECEASED")
+    UNKNOWN_STATUS = PermissibleValue(
+        text="UNKNOWN_STATUS",
+        description="Not assessed or not available.")
+    ALIVE = PermissibleValue(
+        text="ALIVE",
+        description="Alive. Maps to NCIT:C37987")
+    DECEASED = PermissibleValue(
+        text="DECEASED",
+        description="Dead. Maps to NCIT:C28554")
 
     _defn = EnumDefinition(
         name="Status",
@@ -2715,10 +2991,18 @@ class DrugType(EnumDefinitionImpl):
 
 class RegimenStatus(EnumDefinitionImpl):
 
-    UNKNOWN_STATUS = PermissibleValue(text="UNKNOWN_STATUS")
-    STARTED = PermissibleValue(text="STARTED")
-    COMPLETED = PermissibleValue(text="COMPLETED")
-    DISCONTINUED = PermissibleValue(text="DISCONTINUED")
+    UNKNOWN_STATUS = PermissibleValue(
+        text="UNKNOWN_STATUS",
+        description="The status of the regimen is unknown")
+    STARTED = PermissibleValue(
+        text="STARTED",
+        description="The regimen was started")
+    COMPLETED = PermissibleValue(
+        text="COMPLETED",
+        description="The regimen was completed")
+    DISCONTINUED = PermissibleValue(
+        text="DISCONTINUED",
+        description="The regimen was discontinued but not completed")
 
     _defn = EnumDefinition(
         name="RegimenStatus",
@@ -2726,9 +3010,15 @@ class RegimenStatus(EnumDefinitionImpl):
 
 class AffectedStatus(EnumDefinitionImpl):
 
-    MISSING = PermissibleValue(text="MISSING")
-    UNAFFECTED = PermissibleValue(text="UNAFFECTED")
-    AFFECTED = PermissibleValue(text="AFFECTED")
+    MISSING = PermissibleValue(
+        text="MISSING",
+        description="It is unknown if the individual has the affected phenotype")
+    UNAFFECTED = PermissibleValue(
+        text="UNAFFECTED",
+        description="The individual does not show the affected phenotype of the proband")
+    AFFECTED = PermissibleValue(
+        text="AFFECTED",
+        description="The individual has the affected phenotype of the proband")
 
     _defn = EnumDefinition(
         name="AffectedStatus",
@@ -3289,10 +3579,10 @@ slots.cohort__files = Slot(uri=PHENOPACKETS.files, name="cohort__files", curie=P
                    model_uri=PHENOPACKETS.cohort__files, domain=None, range=Optional[Union[Union[dict, File], list[Union[dict, File]]]])
 
 slots.cohort__id = Slot(uri=PHENOPACKETS.id, name="cohort__id", curie=PHENOPACKETS.curie('id'),
-                   model_uri=PHENOPACKETS.cohort__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.cohort__id, domain=None, range=str)
 
 slots.cohort__members = Slot(uri=PHENOPACKETS.members, name="cohort__members", curie=PHENOPACKETS.curie('members'),
-                   model_uri=PHENOPACKETS.cohort__members, domain=None, range=Optional[Union[Union[dict, Phenopacket], list[Union[dict, Phenopacket]]]])
+                   model_uri=PHENOPACKETS.cohort__members, domain=None, range=Union[Union[dict, Phenopacket], list[Union[dict, Phenopacket]]])
 
 slots.cohort__metaData = Slot(uri=PHENOPACKETS.metaData, name="cohort__metaData", curie=PHENOPACKETS.curie('metaData'),
                    model_uri=PHENOPACKETS.cohort__metaData, domain=None, range=Union[dict, MetaData])
@@ -3304,16 +3594,16 @@ slots.family__files = Slot(uri=PHENOPACKETS.files, name="family__files", curie=P
                    model_uri=PHENOPACKETS.family__files, domain=None, range=Optional[Union[Union[dict, File], list[Union[dict, File]]]])
 
 slots.family__id = Slot(uri=PHENOPACKETS.id, name="family__id", curie=PHENOPACKETS.curie('id'),
-                   model_uri=PHENOPACKETS.family__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.family__id, domain=None, range=str)
 
 slots.family__metaData = Slot(uri=PHENOPACKETS.metaData, name="family__metaData", curie=PHENOPACKETS.curie('metaData'),
                    model_uri=PHENOPACKETS.family__metaData, domain=None, range=Union[dict, MetaData])
 
 slots.family__pedigree = Slot(uri=PHENOPACKETS.pedigree, name="family__pedigree", curie=PHENOPACKETS.curie('pedigree'),
-                   model_uri=PHENOPACKETS.family__pedigree, domain=None, range=Optional[Union[dict, Pedigree]])
+                   model_uri=PHENOPACKETS.family__pedigree, domain=None, range=Union[dict, Pedigree])
 
 slots.family__proband = Slot(uri=PHENOPACKETS.proband, name="family__proband", curie=PHENOPACKETS.curie('proband'),
-                   model_uri=PHENOPACKETS.family__proband, domain=None, range=Optional[Union[dict, Phenopacket]])
+                   model_uri=PHENOPACKETS.family__proband, domain=None, range=Union[dict, Phenopacket])
 
 slots.family__relatives = Slot(uri=PHENOPACKETS.relatives, name="family__relatives", curie=PHENOPACKETS.curie('relatives'),
                    model_uri=PHENOPACKETS.family__relatives, domain=None, range=Optional[Union[Union[dict, Phenopacket], list[Union[dict, Phenopacket]]]])
@@ -3328,7 +3618,7 @@ slots.phenopacket__files = Slot(uri=PHENOPACKETS.files, name="phenopacket__files
                    model_uri=PHENOPACKETS.phenopacket__files, domain=None, range=Optional[Union[Union[dict, File], list[Union[dict, File]]]])
 
 slots.phenopacket__id = Slot(uri=PHENOPACKETS.id, name="phenopacket__id", curie=PHENOPACKETS.curie('id'),
-                   model_uri=PHENOPACKETS.phenopacket__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.phenopacket__id, domain=None, range=str)
 
 slots.phenopacket__interpretations = Slot(uri=PHENOPACKETS.interpretations, name="phenopacket__interpretations", curie=PHENOPACKETS.curie('interpretations'),
                    model_uri=PHENOPACKETS.phenopacket__interpretations, domain=None, range=Optional[Union[Union[dict, Interpretation], list[Union[dict, Interpretation]]]])
@@ -3349,13 +3639,13 @@ slots.phenopacket__subject = Slot(uri=PHENOPACKETS.subject, name="phenopacket__s
                    model_uri=PHENOPACKETS.phenopacket__subject, domain=None, range=Optional[Union[dict, Individual]])
 
 slots.age__iso8601duration = Slot(uri=BASE.iso8601duration, name="age__iso8601duration", curie=BASE.curie('iso8601duration'),
-                   model_uri=PHENOPACKETS.age__iso8601duration, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.age__iso8601duration, domain=None, range=str)
 
 slots.ageRange__end = Slot(uri=BASE.end, name="ageRange__end", curie=BASE.curie('end'),
-                   model_uri=PHENOPACKETS.ageRange__end, domain=None, range=Optional[Union[dict, Age]])
+                   model_uri=PHENOPACKETS.ageRange__end, domain=None, range=Union[dict, Age])
 
 slots.ageRange__start = Slot(uri=BASE.start, name="ageRange__start", curie=BASE.curie('start'),
-                   model_uri=PHENOPACKETS.ageRange__start, domain=None, range=Optional[Union[dict, Age]])
+                   model_uri=PHENOPACKETS.ageRange__start, domain=None, range=Union[dict, Age])
 
 slots.dictionaryEntry__key = Slot(uri=BASE.key, name="dictionaryEntry__key", curie=BASE.curie('key'),
                    model_uri=PHENOPACKETS.dictionaryEntry__key, domain=None, range=URIRef)
@@ -3364,7 +3654,7 @@ slots.dictionaryEntry__value = Slot(uri=BASE.value, name="dictionaryEntry__value
                    model_uri=PHENOPACKETS.dictionaryEntry__value, domain=None, range=Optional[str])
 
 slots.evidence__evidenceCode = Slot(uri=BASE.evidenceCode, name="evidence__evidenceCode", curie=BASE.curie('evidenceCode'),
-                   model_uri=PHENOPACKETS.evidence__evidenceCode, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.evidence__evidenceCode, domain=None, range=Union[dict, OntologyClass])
 
 slots.evidence__reference = Slot(uri=BASE.reference, name="evidence__reference", curie=BASE.curie('reference'),
                    model_uri=PHENOPACKETS.evidence__reference, domain=None, range=Optional[Union[dict, ExternalReference]])
@@ -3385,25 +3675,25 @@ slots.file__individualToFileIdentifiers = Slot(uri=BASE.individualToFileIdentifi
                    model_uri=PHENOPACKETS.file__individualToFileIdentifiers, domain=None, range=Optional[Union[dict[Union[str, DictionaryEntryKey], Union[dict, DictionaryEntry]], list[Union[dict, DictionaryEntry]]]])
 
 slots.file__uri = Slot(uri=BASE.uri, name="file__uri", curie=BASE.curie('uri'),
-                   model_uri=PHENOPACKETS.file__uri, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.file__uri, domain=None, range=str)
 
 slots.gestationalAge__days = Slot(uri=BASE.days, name="gestationalAge__days", curie=BASE.curie('days'),
                    model_uri=PHENOPACKETS.gestationalAge__days, domain=None, range=Optional[int])
 
 slots.gestationalAge__weeks = Slot(uri=BASE.weeks, name="gestationalAge__weeks", curie=BASE.curie('weeks'),
-                   model_uri=PHENOPACKETS.gestationalAge__weeks, domain=None, range=Optional[int])
+                   model_uri=PHENOPACKETS.gestationalAge__weeks, domain=None, range=int)
 
 slots.ontologyClass__id = Slot(uri=BASE.id, name="ontologyClass__id", curie=BASE.curie('id'),
                    model_uri=PHENOPACKETS.ontologyClass__id, domain=None, range=URIRef)
 
 slots.ontologyClass__label = Slot(uri=BASE.label, name="ontologyClass__label", curie=BASE.curie('label'),
-                   model_uri=PHENOPACKETS.ontologyClass__label, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.ontologyClass__label, domain=None, range=str)
 
 slots.procedure__bodySite = Slot(uri=BASE.bodySite, name="procedure__bodySite", curie=BASE.curie('bodySite'),
                    model_uri=PHENOPACKETS.procedure__bodySite, domain=None, range=Optional[Union[dict, OntologyClass]])
 
 slots.procedure__code = Slot(uri=BASE.code, name="procedure__code", curie=BASE.curie('code'),
-                   model_uri=PHENOPACKETS.procedure__code, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.procedure__code, domain=None, range=Union[dict, OntologyClass])
 
 slots.procedure__performed = Slot(uri=BASE.performed, name="procedure__performed", curie=BASE.curie('performed'),
                    model_uri=PHENOPACKETS.procedure__performed, domain=None, range=Optional[Union[dict, TimeElement]])
@@ -3427,10 +3717,10 @@ slots.timeElement__timestamp = Slot(uri=BASE.timestamp, name="timeElement__times
                    model_uri=PHENOPACKETS.timeElement__timestamp, domain=None, range=Optional[str])
 
 slots.timeInterval__end = Slot(uri=BASE.end, name="timeInterval__end", curie=BASE.curie('end'),
-                   model_uri=PHENOPACKETS.timeInterval__end, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.timeInterval__end, domain=None, range=str)
 
 slots.timeInterval__start = Slot(uri=BASE.start, name="timeInterval__start", curie=BASE.curie('start'),
-                   model_uri=PHENOPACKETS.timeInterval__start, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.timeInterval__start, domain=None, range=str)
 
 slots.biosample__derivedFromId = Slot(uri=BIOSAMPLE.derivedFromId, name="biosample__derivedFromId", curie=BIOSAMPLE.curie('derivedFromId'),
                    model_uri=PHENOPACKETS.biosample__derivedFromId, domain=None, range=Optional[str])
@@ -3448,7 +3738,7 @@ slots.biosample__histologicalDiagnosis = Slot(uri=BIOSAMPLE.histologicalDiagnosi
                    model_uri=PHENOPACKETS.biosample__histologicalDiagnosis, domain=None, range=Optional[Union[dict, OntologyClass]])
 
 slots.biosample__id = Slot(uri=BIOSAMPLE.id, name="biosample__id", curie=BIOSAMPLE.curie('id'),
-                   model_uri=PHENOPACKETS.biosample__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.biosample__id, domain=None, range=str)
 
 slots.biosample__individualId = Slot(uri=BIOSAMPLE.individualId, name="biosample__individualId", curie=BIOSAMPLE.curie('individualId'),
                    model_uri=PHENOPACKETS.biosample__individualId, domain=None, range=Optional[str])
@@ -3517,10 +3807,10 @@ slots.disease__resolution = Slot(uri=DISEASE.resolution, name="disease__resoluti
                    model_uri=PHENOPACKETS.disease__resolution, domain=None, range=Optional[Union[dict, TimeElement]])
 
 slots.disease__term = Slot(uri=DISEASE.term, name="disease__term", curie=DISEASE.curie('term'),
-                   model_uri=PHENOPACKETS.disease__term, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.disease__term, domain=None, range=Union[dict, OntologyClass])
 
 slots.diagnosis__disease = Slot(uri=INTERPRETATION.disease, name="diagnosis__disease", curie=INTERPRETATION.curie('disease'),
-                   model_uri=PHENOPACKETS.diagnosis__disease, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.diagnosis__disease, domain=None, range=Union[dict, OntologyClass])
 
 slots.diagnosis__genomicInterpretations = Slot(uri=INTERPRETATION.genomicInterpretations, name="diagnosis__genomicInterpretations", curie=INTERPRETATION.curie('genomicInterpretations'),
                    model_uri=PHENOPACKETS.diagnosis__genomicInterpretations, domain=None, range=Optional[Union[Union[dict, GenomicInterpretation], list[Union[dict, GenomicInterpretation]]]])
@@ -3532,7 +3822,7 @@ slots.genomicInterpretation__interpretationStatus = Slot(uri=INTERPRETATION.inte
                    model_uri=PHENOPACKETS.genomicInterpretation__interpretationStatus, domain=None, range=Optional[Union[str, "InterpretationStatus"]])
 
 slots.genomicInterpretation__subjectOrBiosampleId = Slot(uri=INTERPRETATION.subjectOrBiosampleId, name="genomicInterpretation__subjectOrBiosampleId", curie=INTERPRETATION.curie('subjectOrBiosampleId'),
-                   model_uri=PHENOPACKETS.genomicInterpretation__subjectOrBiosampleId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.genomicInterpretation__subjectOrBiosampleId, domain=None, range=str)
 
 slots.genomicInterpretation__variantInterpretation = Slot(uri=INTERPRETATION.variantInterpretation, name="genomicInterpretation__variantInterpretation", curie=INTERPRETATION.curie('variantInterpretation'),
                    model_uri=PHENOPACKETS.genomicInterpretation__variantInterpretation, domain=None, range=Optional[Union[dict, VariantInterpretation]])
@@ -3541,7 +3831,7 @@ slots.interpretation__diagnosis = Slot(uri=INTERPRETATION.diagnosis, name="inter
                    model_uri=PHENOPACKETS.interpretation__diagnosis, domain=None, range=Optional[Union[dict, Diagnosis]])
 
 slots.interpretation__id = Slot(uri=INTERPRETATION.id, name="interpretation__id", curie=INTERPRETATION.curie('id'),
-                   model_uri=PHENOPACKETS.interpretation__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.interpretation__id, domain=None, range=str)
 
 slots.interpretation__progressStatus = Slot(uri=INTERPRETATION.progressStatus, name="interpretation__progressStatus", curie=INTERPRETATION.curie('progressStatus'),
                    model_uri=PHENOPACKETS.interpretation__progressStatus, domain=None, range=Optional[Union[str, "ProgressStatus"]])
@@ -3556,7 +3846,7 @@ slots.variantInterpretation__therapeuticActionability = Slot(uri=INTERPRETATION.
                    model_uri=PHENOPACKETS.variantInterpretation__therapeuticActionability, domain=None, range=Optional[Union[str, "TherapeuticActionability"]])
 
 slots.variantInterpretation__variationDescriptor = Slot(uri=INTERPRETATION.variationDescriptor, name="variantInterpretation__variationDescriptor", curie=INTERPRETATION.curie('variationDescriptor'),
-                   model_uri=PHENOPACKETS.variantInterpretation__variationDescriptor, domain=None, range=Optional[Union[dict, VariationDescriptor]])
+                   model_uri=PHENOPACKETS.variantInterpretation__variationDescriptor, domain=None, range=Union[dict, VariationDescriptor])
 
 slots.individual__alternateIds = Slot(uri=INDIVIDUAL.alternateIds, name="individual__alternateIds", curie=INDIVIDUAL.curie('alternateIds'),
                    model_uri=PHENOPACKETS.individual__alternateIds, domain=None, range=Optional[Union[str, list[str]]])
@@ -3568,7 +3858,7 @@ slots.individual__gender = Slot(uri=INDIVIDUAL.gender, name="individual__gender"
                    model_uri=PHENOPACKETS.individual__gender, domain=None, range=Optional[Union[dict, OntologyClass]])
 
 slots.individual__id = Slot(uri=INDIVIDUAL.id, name="individual__id", curie=INDIVIDUAL.curie('id'),
-                   model_uri=PHENOPACKETS.individual__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.individual__id, domain=None, range=str)
 
 slots.individual__karyotypicSex = Slot(uri=INDIVIDUAL.karyotypicSex, name="individual__karyotypicSex", curie=INDIVIDUAL.curie('karyotypicSex'),
                    model_uri=PHENOPACKETS.individual__karyotypicSex, domain=None, range=Optional[Union[str, "KaryotypicSex"]])
@@ -3598,10 +3888,10 @@ slots.vitalStatus__timeOfDeath = Slot(uri=INDIVIDUAL.timeOfDeath, name="vitalSta
                    model_uri=PHENOPACKETS.vitalStatus__timeOfDeath, domain=None, range=Optional[Union[dict, TimeElement]])
 
 slots.complexValue__typedQuantities = Slot(uri=MEASUREMENT.typedQuantities, name="complexValue__typedQuantities", curie=MEASUREMENT.curie('typedQuantities'),
-                   model_uri=PHENOPACKETS.complexValue__typedQuantities, domain=None, range=Optional[Union[Union[dict, TypedQuantity], list[Union[dict, TypedQuantity]]]])
+                   model_uri=PHENOPACKETS.complexValue__typedQuantities, domain=None, range=Union[Union[dict, TypedQuantity], list[Union[dict, TypedQuantity]]])
 
 slots.measurement__assay = Slot(uri=MEASUREMENT.assay, name="measurement__assay", curie=MEASUREMENT.curie('assay'),
-                   model_uri=PHENOPACKETS.measurement__assay, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.measurement__assay, domain=None, range=Union[dict, OntologyClass])
 
 slots.measurement__complexValue = Slot(uri=MEASUREMENT.complexValue, name="measurement__complexValue", curie=MEASUREMENT.curie('complexValue'),
                    model_uri=PHENOPACKETS.measurement__complexValue, domain=None, range=Optional[Union[dict, ComplexValue]])
@@ -3622,25 +3912,25 @@ slots.quantity__referenceRange = Slot(uri=MEASUREMENT.referenceRange, name="quan
                    model_uri=PHENOPACKETS.quantity__referenceRange, domain=None, range=Optional[Union[dict, ReferenceRange]])
 
 slots.quantity__unit = Slot(uri=MEASUREMENT.unit, name="quantity__unit", curie=MEASUREMENT.curie('unit'),
-                   model_uri=PHENOPACKETS.quantity__unit, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.quantity__unit, domain=None, range=Union[dict, OntologyClass])
 
 slots.quantity__value = Slot(uri=MEASUREMENT.value, name="quantity__value", curie=MEASUREMENT.curie('value'),
-                   model_uri=PHENOPACKETS.quantity__value, domain=None, range=Optional[float])
+                   model_uri=PHENOPACKETS.quantity__value, domain=None, range=float)
 
 slots.referenceRange__high = Slot(uri=MEASUREMENT.high, name="referenceRange__high", curie=MEASUREMENT.curie('high'),
-                   model_uri=PHENOPACKETS.referenceRange__high, domain=None, range=Optional[float])
+                   model_uri=PHENOPACKETS.referenceRange__high, domain=None, range=float)
 
 slots.referenceRange__low = Slot(uri=MEASUREMENT.low, name="referenceRange__low", curie=MEASUREMENT.curie('low'),
-                   model_uri=PHENOPACKETS.referenceRange__low, domain=None, range=Optional[float])
+                   model_uri=PHENOPACKETS.referenceRange__low, domain=None, range=float)
 
 slots.referenceRange__unit = Slot(uri=MEASUREMENT.unit, name="referenceRange__unit", curie=MEASUREMENT.curie('unit'),
-                   model_uri=PHENOPACKETS.referenceRange__unit, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.referenceRange__unit, domain=None, range=Union[dict, OntologyClass])
 
 slots.typedQuantity__quantity = Slot(uri=MEASUREMENT.quantity, name="typedQuantity__quantity", curie=MEASUREMENT.curie('quantity'),
-                   model_uri=PHENOPACKETS.typedQuantity__quantity, domain=None, range=Optional[Union[dict, Quantity]])
+                   model_uri=PHENOPACKETS.typedQuantity__quantity, domain=None, range=Union[dict, Quantity])
 
 slots.typedQuantity__type = Slot(uri=MEASUREMENT.type, name="typedQuantity__type", curie=MEASUREMENT.curie('type'),
-                   model_uri=PHENOPACKETS.typedQuantity__type, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.typedQuantity__type, domain=None, range=Union[dict, OntologyClass])
 
 slots.value__ontologyClass = Slot(uri=MEASUREMENT.ontologyClass, name="value__ontologyClass", curie=MEASUREMENT.curie('ontologyClass'),
                    model_uri=PHENOPACKETS.value__ontologyClass, domain=None, range=Optional[Union[dict, OntologyClass]])
@@ -3649,13 +3939,13 @@ slots.value__quantity = Slot(uri=MEASUREMENT.quantity, name="value__quantity", c
                    model_uri=PHENOPACKETS.value__quantity, domain=None, range=Optional[Union[dict, Quantity]])
 
 slots.doseInterval__interval = Slot(uri=MEDICAL_ACTION.interval, name="doseInterval__interval", curie=MEDICAL_ACTION.curie('interval'),
-                   model_uri=PHENOPACKETS.doseInterval__interval, domain=None, range=Optional[Union[dict, TimeInterval]])
+                   model_uri=PHENOPACKETS.doseInterval__interval, domain=None, range=Union[dict, TimeInterval])
 
 slots.doseInterval__quantity = Slot(uri=MEDICAL_ACTION.quantity, name="doseInterval__quantity", curie=MEDICAL_ACTION.curie('quantity'),
-                   model_uri=PHENOPACKETS.doseInterval__quantity, domain=None, range=Optional[Union[dict, Quantity]])
+                   model_uri=PHENOPACKETS.doseInterval__quantity, domain=None, range=Union[dict, Quantity])
 
 slots.doseInterval__scheduleFrequency = Slot(uri=MEDICAL_ACTION.scheduleFrequency, name="doseInterval__scheduleFrequency", curie=MEDICAL_ACTION.curie('scheduleFrequency'),
-                   model_uri=PHENOPACKETS.doseInterval__scheduleFrequency, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.doseInterval__scheduleFrequency, domain=None, range=Union[dict, OntologyClass])
 
 slots.medicalAction__adverseEvents = Slot(uri=MEDICAL_ACTION.adverseEvents, name="medicalAction__adverseEvents", curie=MEDICAL_ACTION.curie('adverseEvents'),
                    model_uri=PHENOPACKETS.medicalAction__adverseEvents, domain=None, range=Optional[Union[dict[Union[str, OntologyClassId], Union[dict, OntologyClass]], list[Union[dict, OntologyClass]]]])
@@ -3712,7 +4002,7 @@ slots.therapeuticRegimen__startTime = Slot(uri=MEDICAL_ACTION.startTime, name="t
                    model_uri=PHENOPACKETS.therapeuticRegimen__startTime, domain=None, range=Optional[Union[dict, TimeElement]])
 
 slots.treatment__agent = Slot(uri=MEDICAL_ACTION.agent, name="treatment__agent", curie=MEDICAL_ACTION.curie('agent'),
-                   model_uri=PHENOPACKETS.treatment__agent, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.treatment__agent, domain=None, range=Union[dict, OntologyClass])
 
 slots.treatment__cumulativeDose = Slot(uri=MEDICAL_ACTION.cumulativeDose, name="treatment__cumulativeDose", curie=MEDICAL_ACTION.curie('cumulativeDose'),
                    model_uri=PHENOPACKETS.treatment__cumulativeDose, domain=None, range=Optional[Union[dict, Quantity]])
@@ -3727,16 +4017,16 @@ slots.treatment__routeOfAdministration = Slot(uri=MEDICAL_ACTION.routeOfAdminist
                    model_uri=PHENOPACKETS.treatment__routeOfAdministration, domain=None, range=Optional[Union[dict, OntologyClass]])
 
 slots.metaData__created = Slot(uri=META_DATA.created, name="metaData__created", curie=META_DATA.curie('created'),
-                   model_uri=PHENOPACKETS.metaData__created, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.metaData__created, domain=None, range=str)
 
 slots.metaData__createdBy = Slot(uri=META_DATA.createdBy, name="metaData__createdBy", curie=META_DATA.curie('createdBy'),
-                   model_uri=PHENOPACKETS.metaData__createdBy, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.metaData__createdBy, domain=None, range=str)
 
 slots.metaData__externalReferences = Slot(uri=META_DATA.externalReferences, name="metaData__externalReferences", curie=META_DATA.curie('externalReferences'),
                    model_uri=PHENOPACKETS.metaData__externalReferences, domain=None, range=Optional[Union[Union[dict, ExternalReference], list[Union[dict, ExternalReference]]]])
 
 slots.metaData__phenopacketSchemaVersion = Slot(uri=META_DATA.phenopacketSchemaVersion, name="metaData__phenopacketSchemaVersion", curie=META_DATA.curie('phenopacketSchemaVersion'),
-                   model_uri=PHENOPACKETS.metaData__phenopacketSchemaVersion, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.metaData__phenopacketSchemaVersion, domain=None, range=str)
 
 slots.metaData__resources = Slot(uri=META_DATA.resources, name="metaData__resources", curie=META_DATA.curie('resources'),
                    model_uri=PHENOPACKETS.metaData__resources, domain=None, range=Optional[Union[Union[dict, Resource], list[Union[dict, Resource]]]])
@@ -3748,22 +4038,22 @@ slots.metaData__updates = Slot(uri=META_DATA.updates, name="metaData__updates", 
                    model_uri=PHENOPACKETS.metaData__updates, domain=None, range=Optional[Union[Union[dict, Update], list[Union[dict, Update]]]])
 
 slots.resource__id = Slot(uri=META_DATA.id, name="resource__id", curie=META_DATA.curie('id'),
-                   model_uri=PHENOPACKETS.resource__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__id, domain=None, range=str)
 
 slots.resource__iriPrefix = Slot(uri=META_DATA.iriPrefix, name="resource__iriPrefix", curie=META_DATA.curie('iriPrefix'),
-                   model_uri=PHENOPACKETS.resource__iriPrefix, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__iriPrefix, domain=None, range=str)
 
 slots.resource__name = Slot(uri=META_DATA.name, name="resource__name", curie=META_DATA.curie('name'),
-                   model_uri=PHENOPACKETS.resource__name, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__name, domain=None, range=str)
 
 slots.resource__namespacePrefix = Slot(uri=META_DATA.namespacePrefix, name="resource__namespacePrefix", curie=META_DATA.curie('namespacePrefix'),
-                   model_uri=PHENOPACKETS.resource__namespacePrefix, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__namespacePrefix, domain=None, range=str)
 
 slots.resource__url = Slot(uri=META_DATA.url, name="resource__url", curie=META_DATA.curie('url'),
-                   model_uri=PHENOPACKETS.resource__url, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__url, domain=None, range=str)
 
 slots.resource__version = Slot(uri=META_DATA.version, name="resource__version", curie=META_DATA.curie('version'),
-                   model_uri=PHENOPACKETS.resource__version, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.resource__version, domain=None, range=str)
 
 slots.update__comment = Slot(uri=META_DATA.comment, name="update__comment", curie=META_DATA.curie('comment'),
                    model_uri=PHENOPACKETS.update__comment, domain=None, range=Optional[str])
@@ -3775,22 +4065,22 @@ slots.update__updatedBy = Slot(uri=META_DATA.updatedBy, name="update__updatedBy"
                    model_uri=PHENOPACKETS.update__updatedBy, domain=None, range=Optional[str])
 
 slots.pedigree__persons = Slot(uri=PEDIGREE.persons, name="pedigree__persons", curie=PEDIGREE.curie('persons'),
-                   model_uri=PHENOPACKETS.pedigree__persons, domain=None, range=Optional[Union[Union[dict, Person], list[Union[dict, Person]]]])
+                   model_uri=PHENOPACKETS.pedigree__persons, domain=None, range=Union[Union[dict, Person], list[Union[dict, Person]]])
 
 slots.person__affectedStatus = Slot(uri=PEDIGREE.affectedStatus, name="person__affectedStatus", curie=PEDIGREE.curie('affectedStatus'),
                    model_uri=PHENOPACKETS.person__affectedStatus, domain=None, range=Optional[Union[str, "AffectedStatus"]])
 
 slots.person__familyId = Slot(uri=PEDIGREE.familyId, name="person__familyId", curie=PEDIGREE.curie('familyId'),
-                   model_uri=PHENOPACKETS.person__familyId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.person__familyId, domain=None, range=str)
 
 slots.person__individualId = Slot(uri=PEDIGREE.individualId, name="person__individualId", curie=PEDIGREE.curie('individualId'),
-                   model_uri=PHENOPACKETS.person__individualId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.person__individualId, domain=None, range=str)
 
 slots.person__maternalId = Slot(uri=PEDIGREE.maternalId, name="person__maternalId", curie=PEDIGREE.curie('maternalId'),
-                   model_uri=PHENOPACKETS.person__maternalId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.person__maternalId, domain=None, range=str)
 
 slots.person__paternalId = Slot(uri=PEDIGREE.paternalId, name="person__paternalId", curie=PEDIGREE.curie('paternalId'),
-                   model_uri=PHENOPACKETS.person__paternalId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.person__paternalId, domain=None, range=str)
 
 slots.person__sex = Slot(uri=PEDIGREE.sex, name="person__sex", curie=PEDIGREE.curie('sex'),
                    model_uri=PHENOPACKETS.person__sex, domain=None, range=Optional[Union[str, "Sex"]])
@@ -3817,7 +4107,7 @@ slots.phenotypicFeature__severity = Slot(uri=PHENOTYPIC_FEATURE.severity, name="
                    model_uri=PHENOPACKETS.phenotypicFeature__severity, domain=None, range=Optional[Union[dict, OntologyClass]])
 
 slots.phenotypicFeature__type = Slot(uri=PHENOTYPIC_FEATURE.type, name="phenotypicFeature__type", curie=PHENOTYPIC_FEATURE.curie('type'),
-                   model_uri=PHENOPACKETS.phenotypicFeature__type, domain=None, range=Optional[Union[dict, OntologyClass]])
+                   model_uri=PHENOPACKETS.phenotypicFeature__type, domain=None, range=Union[dict, OntologyClass])
 
 slots.timestamp__nanos = Slot(uri=TIMESTAMP.nanos, name="timestamp__nanos", curie=TIMESTAMP.curie('nanos'),
                    model_uri=PHENOPACKETS.timestamp__nanos, domain=None, range=Optional[int])
@@ -3826,19 +4116,19 @@ slots.timestamp__seconds = Slot(uri=TIMESTAMP.seconds, name="timestamp__seconds"
                    model_uri=PHENOPACKETS.timestamp__seconds, domain=None, range=Optional[int])
 
 slots.expression__syntax = Slot(uri=VRSATILE.syntax, name="expression__syntax", curie=VRSATILE.curie('syntax'),
-                   model_uri=PHENOPACKETS.expression__syntax, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.expression__syntax, domain=None, range=str)
 
 slots.expression__value = Slot(uri=VRSATILE.value, name="expression__value", curie=VRSATILE.curie('value'),
-                   model_uri=PHENOPACKETS.expression__value, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.expression__value, domain=None, range=str)
 
 slots.expression__version = Slot(uri=VRSATILE.version, name="expression__version", curie=VRSATILE.curie('version'),
                    model_uri=PHENOPACKETS.expression__version, domain=None, range=Optional[str])
 
 slots.extension__name = Slot(uri=VRSATILE.name, name="extension__name", curie=VRSATILE.curie('name'),
-                   model_uri=PHENOPACKETS.extension__name, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.extension__name, domain=None, range=str)
 
 slots.extension__value = Slot(uri=VRSATILE.value, name="extension__value", curie=VRSATILE.curie('value'),
-                   model_uri=PHENOPACKETS.extension__value, domain=None, range=Optional[Union[str, list[str]]])
+                   model_uri=PHENOPACKETS.extension__value, domain=None, range=Union[str, list[str]])
 
 slots.geneDescriptor__alternateIds = Slot(uri=VRSATILE.alternateIds, name="geneDescriptor__alternateIds", curie=VRSATILE.curie('alternateIds'),
                    model_uri=PHENOPACKETS.geneDescriptor__alternateIds, domain=None, range=Optional[Union[str, list[str]]])
@@ -3850,10 +4140,10 @@ slots.geneDescriptor__description = Slot(uri=VRSATILE.description, name="geneDes
                    model_uri=PHENOPACKETS.geneDescriptor__description, domain=None, range=Optional[str])
 
 slots.geneDescriptor__symbol = Slot(uri=VRSATILE.symbol, name="geneDescriptor__symbol", curie=VRSATILE.curie('symbol'),
-                   model_uri=PHENOPACKETS.geneDescriptor__symbol, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.geneDescriptor__symbol, domain=None, range=str)
 
 slots.geneDescriptor__valueId = Slot(uri=VRSATILE.valueId, name="geneDescriptor__valueId", curie=VRSATILE.curie('valueId'),
-                   model_uri=PHENOPACKETS.geneDescriptor__valueId, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.geneDescriptor__valueId, domain=None, range=str)
 
 slots.geneDescriptor__xrefs = Slot(uri=VRSATILE.xrefs, name="geneDescriptor__xrefs", curie=VRSATILE.curie('xrefs'),
                    model_uri=PHENOPACKETS.geneDescriptor__xrefs, domain=None, range=Optional[Union[str, list[str]]])
@@ -3877,7 +4167,7 @@ slots.variationDescriptor__geneContext = Slot(uri=VRSATILE.geneContext, name="va
                    model_uri=PHENOPACKETS.variationDescriptor__geneContext, domain=None, range=Optional[Union[dict, GeneDescriptor]])
 
 slots.variationDescriptor__id = Slot(uri=VRSATILE.id, name="variationDescriptor__id", curie=VRSATILE.curie('id'),
-                   model_uri=PHENOPACKETS.variationDescriptor__id, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.variationDescriptor__id, domain=None, range=str)
 
 slots.variationDescriptor__label = Slot(uri=VRSATILE.label, name="variationDescriptor__label", curie=VRSATILE.curie('label'),
                    model_uri=PHENOPACKETS.variationDescriptor__label, domain=None, range=Optional[str])
@@ -3901,16 +4191,16 @@ slots.variationDescriptor__xrefs = Slot(uri=VRSATILE.xrefs, name="variationDescr
                    model_uri=PHENOPACKETS.variationDescriptor__xrefs, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.vcfRecord__alt = Slot(uri=VRSATILE.alt, name="vcfRecord__alt", curie=VRSATILE.curie('alt'),
-                   model_uri=PHENOPACKETS.vcfRecord__alt, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.vcfRecord__alt, domain=None, range=str)
 
 slots.vcfRecord__chrom = Slot(uri=VRSATILE.chrom, name="vcfRecord__chrom", curie=VRSATILE.curie('chrom'),
-                   model_uri=PHENOPACKETS.vcfRecord__chrom, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.vcfRecord__chrom, domain=None, range=str)
 
 slots.vcfRecord__filter = Slot(uri=VRSATILE.filter, name="vcfRecord__filter", curie=VRSATILE.curie('filter'),
                    model_uri=PHENOPACKETS.vcfRecord__filter, domain=None, range=Optional[str])
 
 slots.vcfRecord__genomeAssembly = Slot(uri=VRSATILE.genomeAssembly, name="vcfRecord__genomeAssembly", curie=VRSATILE.curie('genomeAssembly'),
-                   model_uri=PHENOPACKETS.vcfRecord__genomeAssembly, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.vcfRecord__genomeAssembly, domain=None, range=str)
 
 slots.vcfRecord__id = Slot(uri=VRSATILE.id, name="vcfRecord__id", curie=VRSATILE.curie('id'),
                    model_uri=PHENOPACKETS.vcfRecord__id, domain=None, range=Optional[str])
@@ -3919,13 +4209,13 @@ slots.vcfRecord__info = Slot(uri=VRSATILE.info, name="vcfRecord__info", curie=VR
                    model_uri=PHENOPACKETS.vcfRecord__info, domain=None, range=Optional[str])
 
 slots.vcfRecord__pos = Slot(uri=VRSATILE.pos, name="vcfRecord__pos", curie=VRSATILE.curie('pos'),
-                   model_uri=PHENOPACKETS.vcfRecord__pos, domain=None, range=Optional[int])
+                   model_uri=PHENOPACKETS.vcfRecord__pos, domain=None, range=int)
 
 slots.vcfRecord__qual = Slot(uri=VRSATILE.qual, name="vcfRecord__qual", curie=VRSATILE.curie('qual'),
                    model_uri=PHENOPACKETS.vcfRecord__qual, domain=None, range=Optional[str])
 
 slots.vcfRecord__ref = Slot(uri=VRSATILE.ref, name="vcfRecord__ref", curie=VRSATILE.curie('ref'),
-                   model_uri=PHENOPACKETS.vcfRecord__ref, domain=None, range=Optional[str])
+                   model_uri=PHENOPACKETS.vcfRecord__ref, domain=None, range=str)
 
 slots.any__typeUrl = Slot(uri=ANY_NS.typeUrl, name="any__typeUrl", curie=ANY_NS.curie('typeUrl'),
                    model_uri=PHENOPACKETS.any__typeUrl, domain=None, range=Optional[str])

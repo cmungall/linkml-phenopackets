@@ -148,6 +148,16 @@ $(VRS):
 $(PXF_PROTOS): $(PXF)/%.proto:
 	$(FETCH) $@ $(GITHUB_RAW)/$(PXF_GITHUB)/$(PXF_VERSION)/src/main/proto/$*.proto
 
+# The pages of the documentation of the release, which is its docs directory. Their
+# tables give the requirement levels of the fields, and descriptions that the
+# protobuf files do not have.
+PXF_DOCS = $(PXF_BUILD)/docs
+PXF_DOCS_INDEX = $(PXF_DOCS)/index.rst
+$(PXF_DOCS_INDEX):
+	mkdir -p $(PXF_BUILD)
+	curl --fail --silent --show-error --location https://github.com/$(PXF_GITHUB)/archive/refs/tags/$(PXF_VERSION).tar.gz \
+		| tar -xz -C $(PXF_BUILD) --strip-components=1 phenopacket-schema-$(PXF_VERSION)/docs
+
 auto: $(patsubst %, $(PXF_LINKML)/%.yaml, $(CORE_MODS))
 
 deploy: auto
@@ -155,19 +165,24 @@ deploy: auto
 
 HACK = ./util/proto2linkml.pl
 
-$(patsubst %, $(PXF_LINKML)/%.yaml, $(PXF_CORE_MODS)): $(PXF_LINKML)/%.yaml: $(PXF_CORE)/%.proto $(HACK)
+# A module of phenopacket-schema is made from its protobuf file and the pages of the
+# documentation. The converter also reads the files that the protobuf file imports,
+# to see which of its types are enums.
+PXF_IMPORTS = $(PXF_PROTOS) $(VRS) $(GOOGLE_PROTOS)
+
+$(patsubst %, $(PXF_LINKML)/%.yaml, $(PXF_CORE_MODS)): $(PXF_LINKML)/%.yaml: $(PXF_CORE)/%.proto $(HACK) $(PXF_IMPORTS) $(PXF_DOCS_INDEX)
 	mkdir -p $(@D)
-	$(HACK) $< > $@
+	$(HACK) --docs $(PXF_DOCS) $< > $@
 
 # The root module is the only one that states where the schema comes from: its
 # `source` is the file of the release that it was generated from
-$(PXF_LINKML)/phenopackets.yaml: $(PXF)/phenopackets/schema/v2/phenopackets.proto $(HACK)
+$(PXF_LINKML)/phenopackets.yaml: $(PXF)/phenopackets/schema/v2/phenopackets.proto $(HACK) $(PXF_IMPORTS) $(PXF_DOCS_INDEX)
 	mkdir -p $(@D)
-	$(HACK) --source https://github.com/$(PXF_GITHUB)/blob/$(PXF_VERSION)/src/main/proto/phenopackets/schema/v2/phenopackets.proto $< > $@
+	$(HACK) --docs $(PXF_DOCS) --source https://github.com/$(PXF_GITHUB)/blob/$(PXF_VERSION)/src/main/proto/phenopackets/schema/v2/phenopackets.proto $< > $@
 
-$(PXF_LINKML)/vrsatile.yaml: $(PXF_VRSA)/vrsatile.proto $(HACK)
+$(PXF_LINKML)/vrsatile.yaml: $(PXF_VRSA)/vrsatile.proto $(HACK) $(PXF_IMPORTS) $(PXF_DOCS_INDEX)
 	mkdir -p $(@D)
-	$(HACK) $< > $@
+	$(HACK) --docs $(PXF_DOCS) $< > $@
 
 $(PXF_LINKML)/vrs.yaml: $(VRS) $(HACK)
 	mkdir -p $(@D)
@@ -183,7 +198,15 @@ $(patsubst %, $(PXF_LINKML)/%.yaml, $(GOOGLE_MODS)): $(PXF_LINKML)/%.yaml: $(PXF
 # a dependency of this project.
 PROTOC_PYTHON = uv run --no-project --with grpcio-tools python
 PXF_DESCRIPTORS = tests/input/phenopacket-schema-$(PXF_VERSION)/descriptors.json
-descriptors: $(PXF_DESCRIPTORS)
+PXF_DOCUMENTATION = tests/input/phenopacket-schema-$(PXF_VERSION)/documentation.json
+descriptors: $(PXF_DESCRIPTORS) $(PXF_DOCUMENTATION)
 $(PXF_DESCRIPTORS): $(PXF_PROTOS) $(GOOGLE_PROTOS) $(VRS) util/proto_inventory.py
 	mkdir -p $(@D)
 	$(PROTOC_PYTHON) util/proto_inventory.py $(PXF) $@ phenopackets/schema/v2/phenopackets.proto phenopackets/schema/v2/core/genome.proto
+
+# The tables of the documentation pages of the release as read by docutils, which
+# is installed with LinkML. The test suite compares the schema with this file as
+# well. Like the descriptors, it only has to be built again when a pin changes.
+$(PXF_DOCUMENTATION): $(PXF_DOCS_INDEX) util/doc_inventory.py
+	mkdir -p $(@D)
+	$(RUN) python util/doc_inventory.py $(PXF_DOCS) $@

@@ -1,0 +1,3848 @@
+{
+ "tables": [
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://en.wikipedia.org/wiki/ISO_8601#Durations"
+     ],
+     "text": "The Age element allows the age of the subject to be encoded in several different ways that support different use cases. Age is encoded as ISO8601 duration."
+    }
+   ],
+   "page": "age.rst",
+   "rows": [
+    {
+     "cells": [
+      "iso8601duration",
+      "string",
+      "1..1",
+      "An ISO8601 string represent age"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Age"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on."
+    }
+   ],
+   "page": "age.rst",
+   "rows": [
+    {
+     "cells": [
+      "start",
+      "Age",
+      "1..1",
+      "An Age message"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "end",
+      "Age",
+      "1..1",
+      "An Age message"
+     ],
+     "links": []
+    }
+   ],
+   "section": "AgeRange"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "A Biosample refers to a unit of biological material from which the substrate molecules (e.g. genomic DNA, RNA, proteins) for molecular analyses (e.g. sequencing, array hybridisation, mass-spectrometry) are extracted. Examples would be a tissue biopsy, a single cell from a culture for single cell genome sequencing or a protein fraction from a gradient centrifugation. Several instances (e.g. technical replicates) or types of experiments (e.g. genomic array as well as RNA-seq experiments) may refer to the same Biosample."
+    }
+   ],
+   "page": "biosample.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "Arbitrary identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "individual_id",
+      "string",
+      "0..1",
+      "Arbitrary identifier. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "derived_from_id",
+      "string",
+      "0..1",
+      "id of the biosample from which the current biosample was derived (if applicable)"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "arbitrary text"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sampled_tissue",
+      "OntologyClass",
+      "0..1",
+      "Tissue from which the sample was taken"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sample_type",
+      "OntologyClass",
+      "0..1",
+      "type of material, e.g., RNA, DNA, Cultured cells"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "phenotypic_features",
+      "PhenotypicFeature (List)",
+      "0..*",
+      "List of phenotypic abnormalities of the sample. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "measurements",
+      "Measurement (List)",
+      "0..*",
+      "List of measurements of the sample"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "taxonomy",
+      "OntologyClass",
+      "0..1",
+      "Species of the sampled individual"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "time_of_collection",
+      "TimeElement",
+      "0..1",
+      "Age of the proband at the time the sample was taken. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "histological_diagnosis",
+      "OntologyClass",
+      "0..1",
+      "Disease diagnosis that was inferred from the histological examination. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "tumor_progression",
+      "OntologyClass",
+      "0..1",
+      "Indicates primary, metastatic, recurrent. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "tumor_grade",
+      "OntologyClass",
+      "0..1",
+      "Term representing the tumor grade"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "pathological_stage",
+      "OntologyClass",
+      "0..1",
+      "Pathological stage, if applicable. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "pathological_tnm_finding",
+      "OntologyClass (List)",
+      "0..*",
+      "Pathological TNM findings, if applicable. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "diagnostic_markers",
+      "OntologyClass (List)",
+      "0..*",
+      "Clinically relevant biomarkers. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "procedure",
+      "Procedure",
+      "0..1",
+      "The procedure used to extract the biosample. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "files",
+      "File (List)",
+      "0..*",
+      "list of files related to the biosample, e.g. VCF or other high-throughput sequencing files"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "material_sample",
+      "OntologyClass",
+      "0..1",
+      "Status of specimen (tumor tissue, normal control, etc.). RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sample_processing",
+      "OntologyClass",
+      "0..1",
+      "how the specimen was processed"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sample_storage",
+      "OntologyClass",
+      "0..1",
+      "how the specimen was stored"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Biosample"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element describes a group of individuals related in some phenotypic or genotypic aspect. For instance, a cohort can consist of individuals all of whom have been diagnosed with a certain disease or have been found to have a certain phenotypic feature."
+    },
+    {
+     "links": [],
+     "text": "We recommend using the Family element to describe families being investigated for the presence of a Mendelian disease."
+    },
+    {
+     "links": [],
+     "text": "The GA4GH is in the process of creating a Computable Cohort Working Group to define how a cohort is generated. It is the intention that the results of this definition should be collected into a Cohort message."
+    }
+   ],
+   "page": "cohort.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "An arbitrary identifier for the cohort. REQUIRED"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "text description of the cohort"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "members",
+      "Phenopacket",
+      "1..*",
+      "Phenopackets that represent members of the cohort. REQUIRED"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "files",
+      "File",
+      "0..*",
+      "list of files related to the whole cohort, e.g. multi-sample high-throughput sequencing files"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "meta_data",
+      "MetaData",
+      "1..1",
+      "Metadata related to the ontologies and references used in this message. REQUIRED"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Cohort"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement."
+    }
+   ],
+   "page": "complex-value.rst",
+   "rows": [
+    {
+     "cells": [
+      "typed_quantities",
+      "TypedQuantity",
+      "1..*",
+      "list of quantities required to fully describe the complex value. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "ComplexValue"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Complex Value element consists of a list of TypedQuantity elements."
+    }
+   ],
+   "page": "complex-value.rst",
+   "rows": [
+    {
+     "cells": [
+      "type",
+      "OntologyClass",
+      "1..1",
+      "OntologyClass to describe the type of the measurement. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "quantity",
+      "Quantity",
+      "1..1",
+      "Quantity denoting the outcome of the measurement. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "TypedQuantity"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The word phenotype is used with many different meanings, including \"the observable traits of an organism\u201d. In medicine, the word can be used with at least two different meanings. It is used to refer to some observed deviation from normal morphology, physiology, or behavior. In contrast, the disease is a diagnosis, i.e., an inference or hypothesis about the cause underlying the observed phenotypic abnormalities. Occasionally, physicians use the word phenotype to refer to a disease, but we do not use this meaning here."
+    }
+   ],
+   "page": "disease.rst",
+   "rows": [
+    {
+     "cells": [
+      "term",
+      "OntologyClass",
+      "1..1",
+      "An ontology class that represents the disease. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "excluded",
+      "boolean",
+      "0..1",
+      "Flag to indicate whether the disease was observed or not."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "onset",
+      "TimeElement",
+      "0..1",
+      "an element representing the age of onset of the disease"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "resolution",
+      "TimeElement",
+      "0..1",
+      "an element representing the age of resolution (abatement) of the disease"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "disease_stage",
+      "OntologyClass (List)",
+      "0..*",
+      "List of terms representing the disease stage e.g. AJCC stage group."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "clinical_tnm_finding",
+      "OntologyClass (List)",
+      "0..*",
+      "List of terms representing the tumor TNM score"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "primary_site",
+      "OntologyClass",
+      "0..1",
+      "the primary site of disease"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "laterality",
+      "OntologyClass",
+      "0..1",
+      "laterality (left or right) of the primary site of sites if applicable"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Disease"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element represents a block of time in which the dosage of a medication was constant. For example, to represent a period of 30 mg twice a day for an interval of 10 days, we would use a Quantity element to represent the individual 30 mg dose, and OntologyClass element to represent twice a day, and an Interval element to represent the 10-day interval."
+    }
+   ],
+   "page": "dose-interval.rst",
+   "rows": [
+    {
+     "cells": [
+      "quantity",
+      "Quantity",
+      "1..1",
+      "Amount administered in one dose. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "schedule_frequency",
+      "OntologyClass",
+      "1..1",
+      "how often doses are administered per day (or other indicated duration). REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "interval",
+      "TimeInterval",
+      "1..1",
+      "The specific interval over which the dosage was administered in the indicated quantity. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "DoseInterval"
+  },
+  {
+   "header": [
+    "Item",
+    "Value"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "Drugs can be administered in different contexts. This element does not intend to capture information about the administration route (e.g., by mouth or intravenous), but rather about the setting - inpatient, outpatient, or related to a (generally one-time) procedure."
+    },
+    {
+     "links": [],
+     "text": "DrugType is an enumeration."
+    }
+   ],
+   "page": "drug-type.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_DRUG_TYPE",
+      "0"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "PRESCRIPTION",
+      "1"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "EHR_MEDICATION_LIST",
+      "2"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "ADMINISTRATION_RELATED_TO_PROCEDURE",
+      "3"
+     ],
+     "links": []
+    }
+   ],
+   "section": "DrugType"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "http://purl.obolibrary.org/obo/eco.owl"
+     ],
+     "text": "This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We recommend the use of terms from the Evidence & Conclusion Ontology (ECO)"
+    }
+   ],
+   "page": "evidence.rst",
+   "rows": [
+    {
+     "cells": [
+      "evidence_code",
+      "OntologyClass",
+      "1..1",
+      "An ontology class that represents the evidence type. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "reference",
+      "ExternalReference",
+      "0..1",
+      "Representation of the source of the evidence"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Evidence"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Status",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element is intended to be used as a component of the Phenopacket message."
+    },
+    {
+     "links": [],
+     "text": "This represents a list of environmental exposures. The resources using these fields should define what this represents in their context."
+    }
+   ],
+   "page": "exposure.rst",
+   "rows": [
+    {
+     "cells": [
+      "description",
+      "string",
+      "optional",
+      "Free-text description of the exposure."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "type",
+      "OntologyClass",
+      "required",
+      "The primary ontology class which describes the exposure."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "negated",
+      "bool",
+      "optional",
+      "Flag to indicate whether the exposure occurred or not"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "route",
+      "OntologyClass",
+      "optional",
+      "Mechanism of the exposure"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "modifiers",
+      "OntologyClass (repeated)",
+      "optional",
+      "Characteristics of the exposure"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "occurrence",
+      "TimeElement",
+      "optional",
+      "When the exposure occurred"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "evidence",
+      "Evidence (repeated)",
+      "required",
+      "Evidences for how the exposure was determined."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Exposure"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element encodes information about an external reference. One typical use case for this elements is to provide a reference to a published article by showing its PubMed identifier as a part of an Evidence element."
+    }
+   ],
+   "page": "externalreference.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "0..1",
+      "An application specific identifier. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "reference",
+      "string",
+      "0..1",
+      "An application specific identifier. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "An application specific description"
+     ],
+     "links": []
+    }
+   ],
+   "section": "ExternalReference"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://github.com/genomicsengland/GelReportModels/blob/master/schemas/IDLs/org.gel.models.report.avro/5.0.0/InterpretationRequestRD.avdl"
+     ],
+     "text": "Phenotype, sample and pedigree data required for a genomic diagnosis. This element is equivalent to the Genomics England InterpretationRequestRD."
+    },
+    {
+     "links": [],
+     "text": "In many cases, genetic diagnostics of Mendelian and other disease is performed on a family basis in order to check for cosegregation of candidate variants with a disease. Usually, one family member is designated as the proband, for instance, a child affected by a genetic disease might be the proband in a family. Genomic diagnostics might involve genome sequencing of the child and his or her parents. In this case, the Family element would include a Phenopacket for the child (proband element). If the parents themselves display phenotypic findings relevant to the analysis, then Phenopackets are included for them (using the relatives element). If the parents do not display any relevant phenotypic findings, then it is not necessary to include Phenopacket elements for them. Instead, their status as unaffected can be recorded with the Pedigree element."
+    }
+   ],
+   "page": "family.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "application-specific identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "proband",
+      "Phenopacket",
+      "1..1",
+      "The proband (index patient) in the family. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "relatives",
+      "Phenopacket (list)",
+      "0..*",
+      "list of Phenopackets for family members other than the proband"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "pedigree",
+      "Pedigree",
+      "1..1",
+      "representation of the pedigree. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "files",
+      "File (list)",
+      "0..*",
+      "list of files related to the whole family, e.g. multi-sample high-throughput sequencing files"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "meta_data",
+      "MetaData",
+      "1..1",
+      "Metadata about ontologies and references used in this message. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Family"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This message is used for information about a file."
+    }
+   ],
+   "page": "file.rst",
+   "rows": [
+    {
+     "cells": [
+      "uri",
+      "string",
+      "1..1",
+      "A valid URI e.g. file://data/file1.vcf.gz or https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444. REQUIRED."
+     ],
+     "links": [
+      "file://data/file1.vcf.gz",
+      "https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444"
+     ]
+    },
+    {
+     "cells": [
+      "individual_to_file_identifiers",
+      "a map of string key: value",
+      "0..1",
+      "The mapping between the Individual.id or Biosample.id to any identifier in the file. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "file_attributes",
+      "a map of string key: value",
+      "0..1",
+      "A map of attributes pertaining to the file or its contents."
+     ],
+     "links": []
+    }
+   ],
+   "section": "File"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor"
+     ],
+     "text": "This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene Descriptors can be used to transmit the information that the gene is thought to play a causative role in the disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy reasons or because it is unknown."
+    },
+    {
+     "links": [],
+     "text": "Gene Descriptors may also be used to contextualize variants described in a VariationDescriptor."
+    }
+   ],
+   "page": "gene.rst",
+   "rows": [
+    {
+     "cells": [
+      "value_id",
+      "string",
+      "1..1",
+      "Official identifier of the gene. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "symbol",
+      "string",
+      "1..1",
+      "Official gene symbol. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "A free-text description of the gene"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "alternate_ids",
+      "list of string",
+      "0..*",
+      "Alternative identifier(s) of the gene"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "xrefs",
+      "list of string",
+      "0..*",
+      "Related concept IDs (e.g. gene ortholog IDs) may be placed in xrefs"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "alternate_symbols",
+      "list of string",
+      "0..*",
+      "Alternative symbol(s) of the gene"
+     ],
+     "links": []
+    }
+   ],
+   "section": "GeneDescriptor"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "genomic-interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "subject_or_biosample_id",
+      "string",
+      "1..1",
+      "The id of the patient or biosample that is the subject being interpreted. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "interpretation_status",
+      "enum InterpretationStatus",
+      "1..1",
+      "status of the interpretation. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "call",
+      "oneof {GeneDescriptor | VariantInterpretation}",
+      "1..1",
+      "represents the interpretation. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "GenomicInterpretation"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "genomic-interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_STATUS",
+      "0",
+      "No information is available about the status"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "REJECTED",
+      "1",
+      "The variant or gene reported here is interpreted not to be related to the diagnosis"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "CANDIDATE",
+      "2",
+      "The variant or gene reported here is interpreted to possibly be related to the diagnosis"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "CONTRIBUTORY",
+      "3",
+      "The variant or gene reported here is interpreted to be related to the diagnosis"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "CAUSATIVE",
+      "4",
+      "The variant or gene reported here is interpreted to be causative of the diagnosis"
+     ],
+     "links": []
+    }
+   ],
+   "section": "InterpretationStatus"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "Gestational age (or menstrual age) is the time elapsed between the first day of the last normal menstrual period and the day of delivery. The first day of the last menstrual period occurs approximately 2 weeks before ovulation and approximately 3 weeks before implantation of the blastocyst. Because most women know when their last period began but not when ovulation occurred, this definition traditionally has been used when estimating the expected date of delivery. In contrast, chronological age (or postnatal age) is the time elapsed after birth."
+    },
+    {
+     "links": [],
+     "text": "Gestational age is conventionally expressed as completed weeks. Therefore, a 25-week, 5-day fetus is considered a 25-week fetus. Gestational age is often reported as W+D. For instance, 33 weeks and 2 days could be reported as 33+2."
+    }
+   ],
+   "page": "gestational-age.rst",
+   "rows": [
+    {
+     "cells": [
+      "weeks",
+      "int32",
+      "1..1",
+      "Completed weeks of gestation according to the above definition. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "days",
+      "int32",
+      "0..1",
+      "RECOMMENDED, If available"
+     ],
+     "links": []
+    }
+   ],
+   "section": "GestationalAge"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The subject of the Phenopacket is represented by an Individual element. This element intends to represent an individual human or other organism. In this documentation, we explain the element using the example of a human proband in a clinical investigation."
+    }
+   ],
+   "page": "individual.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "An arbitrary identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "alternate_ids",
+      "a list of CURIE",
+      "0..*",
+      "A list of alternative identifiers for the individual"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "date_of_birth",
+      "timestamp",
+      "0..1",
+      "A timestamp either exact or imprecise"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "time_at_last_encounter",
+      "TimeElement",
+      "0..1",
+      "The age or age range of the individual when last encountered. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "vital_status",
+      "VitalStatus",
+      "0..1",
+      "The vital status of the individual e.g. whether they are alive or the time and cause of death. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sex",
+      "Sex",
+      "0..1",
+      "Observed apparent sex of the individual"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "karyotypic_sex",
+      "KaryotypicSex",
+      "0..1",
+      "The karyotypic sex of the individual"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "gender",
+      "KaryotypicSex",
+      "0..1",
+      "Self-identified gender"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "taxonomy",
+      "OntologyClass",
+      "0..1",
+      "an OntologyClass representing the species (e.g., NCBITaxon:9615)"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Individual"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic laboratory."
+    }
+   ],
+   "page": "interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "Arbitrary identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "progress_status",
+      "ProgressStatus",
+      "1..1",
+      "The current resolution status. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "diagnosis",
+      "Diagnosis",
+      "0..1",
+      "The diagnosis, if made."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "summary",
+      "string",
+      "0..1",
+      "Additional data about this interpretation"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Interpretation"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The interpretation has a ProgressStatus that refers to the status of the attempted diagnosis."
+    },
+    {
+     "links": [],
+     "text": "Implementation note - this is an enumerated type, therefore the values represented below are the only legal values. The value of this type SHALL NOT be null, instead it SHALL use the 0 (zero) ordinal element as the default value, should none be specified."
+    }
+   ],
+   "page": "interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_PROGRESS",
+      "0",
+      "No information is available about the diagnosis"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "IN_PROGRESS",
+      "1",
+      "No diagnosis has been found to date but additional differential diagnostic work is in progress."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "COMPLETED",
+      "2",
+      "The work on the interpretation is complete."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "SOLVED",
+      "3",
+      "The interpretation is complete and also considered to be a definitive diagnosis"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "UNSOLVED",
+      "4",
+      "The interpretation is complete but no definitive diagnosis was found"
+     ],
+     "links": []
+    }
+   ],
+   "section": "ProgressStatus"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the resolution_status is UNSOLVED then there is no diagnosis."
+    },
+    {
+     "links": [],
+     "text": "Data elements"
+    }
+   ],
+   "page": "interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "disease",
+      "OntologyClass",
+      "1..1",
+      "The diagnosed condition. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "genomic_interpretations",
+      "GenomicInterpretation",
+      "0..*",
+      "The genomic elements assessed as being responsible for the disease or empty"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Diagnosis"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This enumeration represents the chromosomal sex of an individual."
+    }
+   ],
+   "page": "karyotypicsex.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_KARYOTYPE",
+      "0",
+      "Untyped or inconclusive karyotyping"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XX",
+      "1",
+      "Female"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XY",
+      "2",
+      "Male"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XO",
+      "3",
+      "Single X chromosome only"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XXY",
+      "4",
+      "Two X and one Y chromosome"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XXX",
+      "5",
+      "Three X chromosomes"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XXYY",
+      "6",
+      "Two X chromosomes and two Y chromosomes"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XXXY",
+      "7",
+      "Three X chromosomes and one Y chromosome"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XXXX",
+      "8",
+      "Four X chromosomes"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "XYY",
+      "9",
+      "One X and two Y chromosomes"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "OTHER_KARYOTYPE",
+      "10",
+      "None of the above types"
+     ],
+     "links": []
+    }
+   ],
+   "section": "KaryotypicSex"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g., absent/present), or categorical measurements."
+    }
+   ],
+   "page": "measurement.rst",
+   "rows": [
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "free text."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "assay",
+      "OntologyClass",
+      "1..1",
+      "Class that describes the assay used to produce the measurement. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "measurement_value",
+      "one of {Value | ComplexValue}",
+      "1..1",
+      "The result of the measurement. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "time_observed",
+      "TimeElement",
+      "0..1",
+      "Time at which measurement was performed. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "procedure",
+      "Procedure",
+      "0..1",
+      "Clinical procdure performed to acquire the sample used for the measurement"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Measurement"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element describes medications, procedures, other actions taken for clinical management. The element is a list of options."
+    }
+   ],
+   "page": "medical-action.rst",
+   "rows": [
+    {
+     "cells": [
+      "action",
+      "one of {Procedure | Treatment | RadiationTherapy | TherapeuticRegimen}",
+      "1..1",
+      "One of a list of medical actions. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "treatment_target",
+      "OntologyClass",
+      "0..1",
+      "The condition or disease that this treatment was intended to address"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "treatment_intent",
+      "OntologyClass",
+      "0..1",
+      "Whether the intention of the treatment was curative, palliative..."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "response_to_treatment",
+      "OntologyClass",
+      "0..1",
+      "How the patient responded to the treatment"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "adverse_events",
+      "OntologyClass (List)",
+      "0..*",
+      "Any adverse effects experienced by the patient attributed to the treatment"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "treatment_termination_reason",
+      "OntologyClass",
+      "0..1",
+      "The reason that the treatment was stopped."
+     ],
+     "links": []
+    }
+   ],
+   "section": "MedicalAction"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this."
+    }
+   ],
+   "page": "metadata.rst",
+   "rows": [
+    {
+     "cells": [
+      "created",
+      "A Timestamp",
+      "1..1",
+      "Representation of the time when this object was created, e.g., 2019-04-01T15:10:17.808Z"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "created_by",
+      "string",
+      "1..1",
+      "Name of person who created the phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "submitted_by",
+      "string",
+      "0..1",
+      "Name of person who submitted the phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "resources",
+      "list of Resource",
+      "1..*",
+      "Ontologies used to create the phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "updates",
+      "list of Update",
+      "0..*",
+      "List of updates to the phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "phenopacket_schema_version",
+      "string",
+      "1..1",
+      "schema version of the current phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "external_references",
+      "List of ExternalReference",
+      "0..*",
+      "(See text)"
+     ],
+     "links": []
+    }
+   ],
+   "section": "MetaData"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element is used to represent classes (terms) from ontologies, and is used in many places throughout the Phenopacket standard. It is a simple, two element message that represents the identifier and the label of an ontology class."
+    },
+    {
+     "links": [],
+     "text": "The ID SHALL be a CURIE-style identifier e.g. HP:0100024, MP:0001284, UBERON:0001690, i.e., the primary key for the ontology class. The label should be the corresponding class name. The Phenopacket standard REQUIRES that the id and the label match in the original ontology. We note that occasionally, ontology maintainers change the primary label of a term."
+    }
+   ],
+   "page": "ontologyclass.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "a CURIE-style identifier e.g. HP:0001875. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "label",
+      "string",
+      "1..1",
+      "human-readable class name e.g. Neutropenia. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "OntologyClass"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element is used to represent a pedigree to describe the family relationships of each sample along with their gender and phenotype (affected status). The information in this element is for use by programs for analysis of a multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a Mendelian disease."
+    },
+    {
+     "links": [],
+     "text": "The phenopacket schema has implemented a PED-compatible data-model to promote interoperability between existing PED files and PED software, but does not actually store a PED file."
+    },
+    {
+     "links": [
+      "http://zzz.bwh.harvard.edu/plink/data.shtml"
+     ],
+     "text": "See the detailed description at the PLINK website for more information about PED files."
+    }
+   ],
+   "page": "pedigree.rst",
+   "rows": [
+    {
+     "cells": [
+      "persons",
+      "list of Person",
+      "1..*",
+      "list of family members in this pedigree. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Pedigree"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Person class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus."
+    }
+   ],
+   "page": "pedigree.rst",
+   "rows": [
+    {
+     "cells": [
+      "family_id",
+      "string",
+      "1..1",
+      "application specific identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "individual_id",
+      "string",
+      "1..1",
+      "application specific identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "paternal_id",
+      "string",
+      "1..1",
+      "application specific identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "maternal_id",
+      "string",
+      "1..1",
+      "application specific identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "sex",
+      "Sex",
+      "1..1",
+      "see text. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "affected_status",
+      "AffectedStatus",
+      "1..1",
+      "see text. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Person"
+  },
+  {
+   "header": [
+    "Name",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element is an enumeration to"
+    }
+   ],
+   "page": "pedigree.rst",
+   "rows": [
+    {
+     "cells": [
+      "MISSING",
+      "It is unknown if the individual has the affected phenotype"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "UNAFFECTED",
+      "The individual does not show the affected phenotype of the proband"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "AFFECTED",
+      "The individual has the affected phenotype of the proband"
+     ],
+     "links": []
+    }
+   ],
+   "section": "AffectedStatus"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Status",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This represents treatment with a pharmaceutical agent, broadly defined as prescription and over-the-counter medicines, vaccines, and large-molecule biologic therapies."
+    }
+   ],
+   "page": "pharmaceutical-treatment.rst",
+   "rows": [
+    {
+     "cells": [
+      "drug",
+      "OntologyClass",
+      "required",
+      "The drug."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "route_of_administration",
+      "OntologyClass",
+      "recommended",
+      "How was the drug administered?"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "dose_intervals",
+      "DoseInterval (list)",
+      "recommended",
+      "dosages"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "drug_type",
+      "DrugType",
+      "optional",
+      "Context of the drug administration"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "stop_reason_id",
+      "StopReason",
+      "optional",
+      "reason to stop taking the drug"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Pharmaceutical treatment"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Definition"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "A Phenopacket is an anonymous phenotypic description of an individual or biosample with potential genetic findings and/or diagnoses of interest. It can be used for multiple use cases. For instance, it can be used to describe the phenotypic findings observed in an individual with a disease that is being studied or for an individual in whom the diagnosis is being sought. The phenopacket can contain information about genetic findings that are causative of the disease, or alternatively it can contain a reference to a VCF file if genome scale sequencing is being performed as a part of the differential diagnostic process. A Phenopacket can also be used to describe the constitutional phenotypic findings of an individual with cancer (a Biosample should be used to describe the phenotypic abnormalities directly associated with an extirpated or biopsied tumor)."
+    }
+   ],
+   "page": "phenopacket.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "arbitrary identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "subject",
+      "Individual",
+      "0..1",
+      "The proband. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "phenotypic_features",
+      "List of PhenotypicFeature",
+      "0..*",
+      "Phenotypic features observed in the proband. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "measurements",
+      "List of Measurement",
+      "0..*",
+      "Measurements performed in the proband"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "biosamples",
+      "List of Biosample",
+      "0..*",
+      "samples (e.g., biopsies), if any"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "interpretations",
+      "List of Interpretation",
+      "0..*",
+      "Interpretations related to this phenopacket"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "diseases",
+      "List of Disease",
+      "0..*",
+      "Disease(s) diagnosed in the proband"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "medical_actions",
+      "List of MedicalAction",
+      "0..*",
+      "Medical actions performed"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "files",
+      "List of File",
+      "0..*",
+      "list of files related to the subject, e.g. VCF or other high-throughput sequencing files"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "meta_data",
+      "MetaData",
+      "1..1",
+      "Information about ontologies and references used in the phenopacket. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Phenopacket"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "http://www.human-phenotype-ontology.org"
+     ],
+     "text": "This element is intended to be used to describe a phenotype that characterizes the subject of the Phenopacket. For medical use cases the subject will generally be a patient or a proband of a study, and the phenotypes will be abnormalities described by an ontology such as the Human Phenotype Ontology. The word phenotype is used with many different meanings including disease entity, but in this context we mean An individual phenotypic feature, observed as either present or absent (excluded), with possible onset, modifiers and frequency."
+    }
+   ],
+   "page": "phenotype.rst",
+   "rows": [
+    {
+     "cells": [
+      "description",
+      "string",
+      "optional",
+      "human-readable verbiage NOT for structured text"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "type",
+      "OntologyClass",
+      "1..1",
+      "term denoting the phenotypic feature. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "excluded",
+      "boolean",
+      "0..1",
+      "defaults to false"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "severity",
+      "OntologyClass",
+      "0..1",
+      "description of the severity of the feature described in type. For instance terms from HP:0012824"
+     ],
+     "links": [
+      "https://hpo.jax.org/app/browse/term/HP:0012824"
+     ]
+    },
+    {
+     "cells": [
+      "modifiers",
+      "list of OntologyClass",
+      "0..*",
+      "For instance one or more terms from HP:0012823"
+     ],
+     "links": [
+      "https://hpo.jax.org/app/browse/term/HP:0012823"
+     ]
+    },
+    {
+     "cells": [
+      "onset",
+      "TimeElement",
+      "0..1",
+      "Age or time at which the feature was first observed."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "resolution",
+      "TimeElement",
+      "0..1",
+      "Age or time at which the feature resolved or abated."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "evidence",
+      "Evidence",
+      "0..*",
+      "the evidence for an assertion of the observation of a type. RECOMMENDED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "PhenotypicFeature"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Procedure element represents a clinical procedure performed on a subject. For example a surgical or diagnostic procedure such as a biopsy."
+    },
+    {
+     "links": [],
+     "text": "If the Procedure element is used, it must contain a code element, but only need contain the body_site element if needed."
+    }
+   ],
+   "page": "procedure.rst",
+   "rows": [
+    {
+     "cells": [
+      "code",
+      "OntologyClass",
+      "1..1",
+      "clinical procedure performed. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "body_site",
+      "OntologyClass",
+      "0..*",
+      "specific body site where the procedure was performed"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "performed",
+      "TimeElement",
+      "0..*",
+      "age/time when the procedure was performed"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Procedure"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&viewMode=All&siblings=false",
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&viewMode=All&siblings=false",
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&viewMode=All&siblings=false"
+     ],
+     "text": "This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number."
+    }
+   ],
+   "page": "quantity.rst",
+   "rows": [
+    {
+     "cells": [
+      "unit",
+      "OntologyClass",
+      "1..1",
+      "The kind of unit. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "value",
+      "double",
+      "1..1",
+      "the value of the quantity in the units e.g. 2.0 mg. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "reference_range",
+      "ReferenceRange",
+      "0..1",
+      "the normal range for the value"
+     ],
+     "links": []
+    }
+   ],
+   "section": "Quantity"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "Radiation therapy (or radiotherapy) uses ionizing radiation, generally as part of cancer treatment to control or kill malignant cells."
+    }
+   ],
+   "page": "radiotherapy.rst",
+   "rows": [
+    {
+     "cells": [
+      "modality",
+      "OntologyClass",
+      "1..1",
+      "The modality of radiation therapy (e.g., electron, photon,...). REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "body_site",
+      "OntologyClass",
+      "1..1",
+      "The anatomical site where radiation therapy was administered. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "dosage",
+      "int32",
+      "1..1",
+      "the total dose given in units of Gray (Gy). REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "fractions",
+      "int32",
+      "1..1",
+      "The total number of fractions delivered as part of treatment. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "RadiationTherapy"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "Mondo Disease Ontology provides a comprehensive logically structured ontology of diseases that integrates multiple other disease ontologies."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "incontinentia pigmenti",
+      "MONDO:0010631"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/mondo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FMONDO_0010631"
+     ]
+    },
+    {
+     "cells": [
+      "dilated cardiomyopathy 3B",
+      "MONDO:0010542"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/mondo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FMONDO_0010542"
+     ]
+    }
+   ],
+   "section": "Diseases"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://hpo.jax.org/app/"
+     ],
+     "text": "The Human Phenotype Ontology (HPO) provides a comprehensive logical standard to describe and computationally analyze phenotypic abnormalities found in human disease."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "Arachnodactyly",
+      "HP:0001166"
+     ],
+     "links": [
+      "https://hpo.jax.org/app/browse/term/HP:0001166"
+     ]
+    },
+    {
+     "cells": [
+      "Patent ductus arteriosus",
+      "HP:0001643"
+     ],
+     "links": [
+      "https://hpo.jax.org/app/browse/term/HP:0001643"
+     ]
+    }
+   ],
+   "section": "Phenotypic features"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/22293552/"
+     ],
+     "text": "UBERON is an integrated cross-species ontology with classes representing a variety of anatomical entities."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "heart",
+      "UBERON:0000948"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/uberon/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUBERON_0000948"
+     ]
+    },
+    {
+     "cells": [
+      "brain",
+      "UBERON:0000955"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/uberon/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUBERON_0000955"
+     ]
+    }
+   ],
+   "section": "Anatomy"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The HUGO Gene Nomenclature Committee (HGNC) provides standard names, symbols, and IDs for human genes."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "FBN1",
+      "HGNC:3603"
+     ],
+     "links": [
+      "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:3603"
+     ]
+    },
+    {
+     "cells": [
+      "NF1",
+      "HGNC:7765"
+     ],
+     "links": [
+      "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/HGNC:7765"
+     ]
+    }
+   ],
+   "section": "Genes"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/23060432/",
+      "https://www.ebi.ac.uk/ols/ontologies/uo"
+     ],
+     "text": "The Units of measurement ontology (denoted UO) provides terms for units commonly encountered in medical data. The following table shows some typical examples."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "millimolar",
+      "UO:0000063"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/uo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUO_0000063"
+     ]
+    },
+    {
+     "cells": [
+      "milligram",
+      "UO:0000022"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/uo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUO_0000022"
+     ]
+    },
+    {
+     "cells": [
+      "millimetres of mercury",
+      "UO:0000272"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/uo/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FUO_0000272"
+     ]
+    }
+   ],
+   "section": "Units of Measurement"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "GENO is anontology of genotypes their more fundamental sequence components, and links to related biological and experimental entities. We use GENO terms to denote genotypes."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "heteroyzgous",
+      "GENO:0000135"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/geno/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FGENO_0000135"
+     ]
+    },
+    {
+     "cells": [
+      "homozygous",
+      "GENO:0000136"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/geno/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FGENO_0000136"
+     ]
+    }
+   ],
+   "section": "Genotypes"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "Logical Observation Identifiers Names and Codes (LOINC) is a database and universal standard for identifying medical laboratory observations. It can be used to denote clinical assays in the Measurement element."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "Platelets [#/volume] in Blood",
+      "LOINC:26515-7"
+     ],
+     "links": [
+      "https://loinc.org/26515-7/"
+     ]
+    },
+    {
+     "cells": [
+      "Calcium [Mass/volume] in Serum or Plasma",
+      "LOINC:17861-6 <https://www"
+     ],
+     "links": [
+      "https://loinc.org/17861-6/"
+     ]
+    }
+   ],
+   "section": "Assays"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://pubmed.ncbi.nlm.nih.gov/33151287/"
+     ],
+     "text": "DrugCentral integrates a broad spectrum of drug resources related to chemical structures, biological activities, regulatory data, pharmacology and drug formulations"
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "losartan",
+      "DrugCentral:1610"
+     ],
+     "links": [
+      "https://drugcentral.org/drugcard/1610"
+     ]
+    },
+    {
+     "cells": [
+      "selumetinib",
+      "DrugCentral:5388"
+     ],
+     "links": [
+      "https://drugcentral.org/drugcard/5388"
+     ]
+    }
+   ],
+   "section": "Medications"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C25709",
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C64493"
+     ],
+     "text": "The National Cancer Institute's thesaurus (NCIT) provides a wide range of terms that can be useful for phenopackets. In addition to providing an ontology of cancers, NCIT provides terms for procedures, findings, units or measurement, scheduling, etc. The following table shows an an example pf the subhierarchy for Unit of Measure (NCIT:C25709). and for Schedule Frequency (NCIT:C64493)."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "Milligram per Kilogram per Dose",
+      "NCIT:C124458"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C124458"
+     ]
+    },
+    {
+     "cells": [
+      "Twice Daily",
+      "NCIT:C64496"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C64496"
+     ]
+    },
+    {
+     "cells": [
+      "Cells per Milliliter",
+      "NCIT:C74919"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C74919"
+     ]
+    }
+   ],
+   "section": "The National Cancer Institute's Thesaurus"
+  },
+  {
+   "header": [
+    "Label",
+    "Id"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/efo"
+     ],
+     "text": "Experimental factor ontology (EFO) is an ontology of experimental variables particularly those used in molecular biology. EFO imports terms from many source ontologies and provides additional terms needed to provide a systematic description of many experimental variables available in EBI databases."
+    }
+   ],
+   "page": "recommended-ontologies.rst",
+   "rows": [
+    {
+     "cells": [
+      "abnormal sample",
+      "EFO:0009655"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fwww.ebi.ac.uk%2Fefo%2FEFO_0009655"
+     ]
+    },
+    {
+     "cells": [
+      "genomic DNA",
+      "EFO:0008479"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fwww.ebi.ac.uk%2Fefo%2FEFO_0008479"
+     ]
+    },
+    {
+     "cells": [
+      "milligram per kilogram",
+      "EFO:0002902"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/efo/terms?iri=http%3A%2F%2Fwww.ebi.ac.uk%2Fefo%2FEFO_0002902"
+     ]
+    }
+   ],
+   "section": "Experimental Factor Ontology"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://loinc.org/26515-7/"
+     ],
+     "text": "This elements is provided to support the Measurement element, which can be used to report a numerical value such as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000 platelets per microliter."
+    }
+   ],
+   "page": "reference-range.rst",
+   "rows": [
+    {
+     "cells": [
+      "unit",
+      "OntologyClass",
+      "1..1",
+      "Ontology term describing the unit. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "low",
+      "double",
+      "1..1",
+      "lower range of normal. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "high",
+      "double",
+      "1..1",
+      "upper range of normal. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "ReferenceRange"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Resource element is a description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED or another data resource such as the HGNC or ClinVar."
+    },
+    {
+     "links": [],
+     "text": "A Resource is used to contain data used to expand CURIE identifiers when used in an id field. This is known as Identifier resolution."
+    },
+    {
+     "links": [],
+     "text": "The MetaData element uses one resource element to describe each resource that is referenced in the Phenopacket."
+    }
+   ],
+   "page": "resource.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "Resource identifier. e.g. hp. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "name",
+      "string",
+      "1..1",
+      "Formal name of the resource or ontology e.g. human phenotype ontology. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "namespace_prefix",
+      "1..1",
+      "required",
+      "Namespace prefix of the resource e.g HP. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "url",
+      "string",
+      "1..1",
+      "Uniform Resource Locator of the resource. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "version",
+      "string",
+      "1..1",
+      "The version string for the ontology or resource 2018-03-08. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "iri_prefix",
+      "string",
+      "1..1",
+      "Internationalized Resource Identifier such as http://purl.obolibrary.org/obo/HP_. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Resource"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "An enumeration used to represent the sex of an individual. This element does not represent gender identity or KaryotypicSex, but instead represents typical \"phenotypic sex\", as would be determined by a midwife or physician at birth."
+    }
+   ],
+   "page": "sex.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_SEX",
+      "0",
+      "Not assessed or not available. Maps to NCIT:C17998"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C17998"
+     ]
+    },
+    {
+     "cells": [
+      "FEMALE",
+      "1",
+      "Female sex. Maps to NCIT:C46113"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C46113"
+     ]
+    },
+    {
+     "cells": [
+      "MALE",
+      "2",
+      "Male sex. Maps to NCIT:C46112"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C46112"
+     ]
+    },
+    {
+     "cells": [
+      "OTHER_SEX",
+      "3",
+      "It is not possible to accurately assess the applicability of MALE/FEMALE. Maps to NCIT:C45908"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C45908"
+     ]
+    }
+   ],
+   "section": "Sex"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "therapeutic-regimen.rst",
+   "rows": [
+    {
+     "cells": [
+      "identifier",
+      "{OntologyClass | ExternalReference}",
+      "1..1",
+      "An identifier for the regimen. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "start_time",
+      "TimeElement",
+      "0..1",
+      "When the regimen was started. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "end_time",
+      "TimeElement",
+      "0..1",
+      "When the regimen ended. An empty end_time with a populated start_time would indicate the regimen was ongoing. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "status",
+      "RegimenStatus",
+      "1..1",
+      "Current status of the regimen for the enclosing MedicalAction on the Individual. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "TherapeuticRegimen"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "therapeutic-regimen.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_STATUS",
+      "0",
+      "The status of the regimen is unknown"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "STARTED",
+      "1",
+      "The regimen was started"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "COMPLETED",
+      "2",
+      "The regimen was completed"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "DISCONTINUED",
+      "3",
+      "The regimen was discontinued but not completed"
+     ],
+     "links": []
+    }
+   ],
+   "section": "RegimenStatus"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting with version 2, other elements will be required to use a TimeElement rather than any of the more specific elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the phenotypic feature. Version 2 will replace this with a TimeElement. This will mean that all references to time and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the hospital."
+    }
+   ],
+   "page": "time-element.rst",
+   "rows": [
+    {
+     "cells": [
+      "gestational_age",
+      "GestationalAge",
+      "(one of the options)",
+      "measure of the age of a pregnancy"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "age",
+      "Age",
+      "(one of the options)",
+      "represents age as a ISO8601 duration (e.g., P40Y10M05D)."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "age_range",
+      "AgeRange",
+      "(one of the options)",
+      "indicates that the individual's age lies within a given range"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "ontology_class",
+      "OntologyClass",
+      "(one of the options)",
+      "indicates the age of the individual as an ontology class"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "timestamp",
+      "Timestamp",
+      "(one of the options)",
+      "indicates a specific time"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "interval",
+      "TimeInterval",
+      "(one of the options)",
+      "indicates an interval of time"
+     ],
+     "links": []
+    }
+   ],
+   "section": "TimeElement"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "An time interval is meant to denote an interval of time whose begin and end is defined by Timestamp."
+    }
+   ],
+   "page": "time-interval.rst",
+   "rows": [
+    {
+     "cells": [
+      "start",
+      "Timestamp",
+      "1..1",
+      "begin of interval. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "end",
+      "Timestamp",
+      "1..1",
+      "end of interval. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "TimeInterval"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This represents treatment with an agent such as a drug (pharmaceutical agent), broadly defined as prescription and over-the-counter medicines, vaccines, and large-molecule biologic therapies."
+    }
+   ],
+   "page": "treatment.rst",
+   "rows": [
+    {
+     "cells": [
+      "agent",
+      "OntologyClass",
+      "1..1",
+      "The drug or therapeutic agent. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "route_of_administration",
+      "OntologyClass",
+      "0..1",
+      "How was the drug administered. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "dose_intervals",
+      "DoseInterval (List)",
+      "0..*",
+      "dosages. RECOMMENDED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "drug_type",
+      "DrugType",
+      "0..1",
+      "Context of the drug administration"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "cumulative_dose",
+      "Quantity",
+      "0..1",
+      "The cumulative dose administered during the period of the treatment."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Treatment"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "A class for holding data about an update event to a record. This is used to hold brief details about when it occurred and optionally who or what made the update and any pertinent information regarding the content and/or reason for the update. The class is used in the MetaData element."
+    }
+   ],
+   "page": "update.rst",
+   "rows": [
+    {
+     "cells": [
+      "timestamp",
+      "ISO8601 UTC timestamp",
+      "1..1",
+      "ISO8601 UTC timestamp at which this record was updated. REQUIRED."
+     ],
+     "links": [
+      "https://en.wikipedia.org/wiki/ISO_8601"
+     ]
+    },
+    {
+     "cells": [
+      "updated_by",
+      "string",
+      "0..1",
+      "Information about the person/organisation/network that has updated the phenopacket."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "comment",
+      "string",
+      "0..1",
+      "Textual comment about the changes made to the content and/or reason for the update."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Update"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The value element is meant to be used as part of the Measurement element, and it represents the outcome of a measurment."
+    }
+   ],
+   "page": "value.rst",
+   "rows": [
+    {
+     "cells": [
+      "value",
+      "{Quantity | OntologyClass}",
+      "1..1",
+      "the outcome (value) of a measurement. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Value"
+  },
+  {
+   "header": [
+    "Term",
+    "ID"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "See Quantity for explanations of how to contruct that element. For ordinal measurements, the following terms may be useful."
+    }
+   ],
+   "page": "value.rst",
+   "rows": [
+    {
+     "cells": [
+      "Present",
+      "NCIT:C25626"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C25626"
+     ]
+    },
+    {
+     "cells": [
+      "Absent",
+      "NCIT:C48190"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48190"
+     ]
+    },
+    {
+     "cells": [
+      "Abnormal",
+      "NCIT:C25401"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C25401"
+     ]
+    },
+    {
+     "cells": [
+      "Elevated",
+      "NCIT:C25493"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C25493"
+     ]
+    },
+    {
+     "cells": [
+      "Reduced",
+      "NCIT:C25640"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C25640"
+     ]
+    }
+   ],
+   "section": "Explanations"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "variant-interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "acmg_pathogenicity_classification",
+      "AcmgPathogenicityClassification",
+      "1..1",
+      "one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "therapeutic_actionability",
+      "TherapeuticActionability",
+      "1..1",
+      "The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "variant",
+      "VariationDescriptor",
+      "1..1",
+      "a genetic/genomic variant"
+     ],
+     "links": []
+    }
+   ],
+   "section": "VariantInterpretation"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description",
+    ""
+   ],
+   "introduction": [],
+   "page": "variant-interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "NOT_PROVIDED",
+      "0",
+      "The variant has not been subject to classification",
+      ""
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "BENIGN",
+      "1",
+      "This variant does not cause disease",
+      ""
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "LIKELY_BENIGN",
+      "2",
+      "This variant is not expected to have a major effect on disease. However",
+      "the scientific evidence is currently insufficient to prove this conclusively"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "UNCERTAIN_SIGNIFICANCE",
+      "3",
+      "There is not enough information at this time to support a more definitive classification of this variant",
+      ""
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "LIKELY_PATHOGENIC",
+      "4",
+      "There is a high likelihood (greater than 90% certainty) that this variant is disease-causing",
+      ""
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "PATHOGENIC",
+      "5",
+      "This variant directly contributes to the development of disease",
+      ""
+     ],
+     "links": []
+    }
+   ],
+   "section": "AcmgPathogenicityClassification"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "variant-interpretation.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_ACTIONABILITY",
+      "0",
+      "There is not enough information at this time to support any therapeutic actionability for this variant"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "NOT_ACTIONABLE",
+      "1",
+      "This variant has no therapeutic actionability."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "ACTIONABLE",
+      "2",
+      "This variant is known to be therapeutically actionable."
+     ],
+     "links": []
+    }
+   ],
+   "section": "TherapeuticActionability"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://vrsatile.readthedocs.io",
+      "https://vrs.ga4gh.org"
+     ],
+     "text": "Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation of variation concepts provided by VRS."
+    },
+    {
+     "links": [
+      "https://varnomen.hgvs.org",
+      "https://samtools.github.io/hts-specs/VCFv4.3.pdf",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7523648/"
+     ],
+     "text": "Consequently, many forms and formats of variation can be used in variation descriptors, including HGVS descriptions, VCF Records, and SPDI alleles. We recommend the use of VRS Variation objects for representing variants when possible."
+    },
+    {
+     "links": [],
+     "text": "The Variation Descriptor should be used to describe candidate variants or diagnosed causative variants. The VariationDescriptor element itself is an element of a VariantInterpretation. If it is present, the Phenopacket standard has the following requirements."
+    },
+    {
+     "links": [],
+     "text": "A variation can refer to an external source, for example the ClinGen allele registry, ClinVar, dbSNP, dbVAR etc. using the id field. It is RECOMMENDED to use a CURIE identifier and corresponding Resource. When indicating multiple alternate ids for a variation, use the alternate_ids field."
+    },
+    {
+     "links": [
+      "https://https://vrs.ga4gh.org/en/latest/terms_and_model.html#haplotype"
+     ],
+     "text": "Multiple alleles in-cis can be modeled as a VRS Haplotype."
+    },
+    {
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/geno",
+      "https://www.ebi.ac.uk/ols/ontologies/geno/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FGENO_0000135"
+     ],
+     "text": "The zygosity of the variant as determined in all of the samples represented in this Phenopacket is represented using a list of terms taken from the Genotype Ontology (GENO). For instance, if a variant affects one of two alleles at a certain locus, we could record the zygosity using the term heterozygous (GENO:0000135). This value is stored in the Variation Descriptor alleleic_state field."
+    }
+   ],
+   "page": "variant.rst",
+   "rows": [
+    {
+     "cells": [
+      "id",
+      "string",
+      "1..1",
+      "Descriptor ID; MUST be unique within document. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "variation",
+      "Variation",
+      "0..1",
+      "The VRS Variation object"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "label",
+      "string",
+      "0..1",
+      "A primary label for the variation"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "description",
+      "string",
+      "0..1",
+      "A free-text description of the variation"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "gene_context",
+      "GeneDescriptor",
+      "0..1",
+      "A specific gene context that applies to this variant"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "expressions",
+      "Expression",
+      "0..*",
+      "HGVS, SPDI, and gnomAD-style strings should be represented as Expressions"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "vcf_record",
+      "VcfRecord",
+      "0..1",
+      "A VCF Record of the variant. This SHOULD be a single allele, the VCF genotype (GT) field should be represented in the allelic_state"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "xrefs",
+      "string",
+      "0..*",
+      "List of CURIEs representing associated concepts. Allele registry, ClinVar, or other related IDs should be included as xrefs"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "alternate_labels",
+      "string",
+      "0..*",
+      "Common aliases for a variant, e.g. EGFR vIII, are alternate labels"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "extensions",
+      "Extension",
+      "0..*",
+      "List of resource-specific Extensions needed to describe the variation"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "molecule_context",
+      "MoleculeContext",
+      "1..1",
+      "The molecular context of the vrs variation."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "structural_type",
+      "OntologyClass",
+      "0..1",
+      "The structural variant type associated with this variant, such as a substitution, deletion, or fusion. We RECOMMEND using a descendent term of SO:0001537."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "vrs_ref_allele_seq",
+      "string",
+      "0..1",
+      "A Sequence corresponding to a \u201cref allele\u201d, describing the sequence expected at a SequenceLocation reference."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "allelic_state",
+      "OntologyClass",
+      "0..1",
+      "See allelic_state below. RECOMMENDED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "VariationDescriptor"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [
+      "https://samtools.github.io/hts-specs/VCFv4.3.pdf"
+     ],
+     "text": "This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file."
+    },
+    {
+     "links": [],
+     "text": "In the Phenopacket format, it is expected that one VcfRecord message described a single allele (in contrast to the actual VCF format that allows multiple alleles at the same position to be reported on the same line; to report these in Phenopacket format, two VariantDescriptor messages would be required). In general the VcfRecord should be used only for the purposes of reporting variants of specific interest, such as in the VariantInterpretation, for cases requiring larger numbers of variants in VCF format, the File should be used."
+    },
+    {
+     "links": [],
+     "text": "For structural variation the INFO field should contain the relevant information . In general, the info field should only be used to report structural variants and it is not expected that the Phenopacket will report the contents of the info field for single nucleotide and other small variants."
+    }
+   ],
+   "page": "variant.rst",
+   "rows": [
+    {
+     "cells": [
+      "genome_assembly",
+      "string",
+      "1..1",
+      "Identifier for the genome assembly used to call the allele. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "chrom",
+      "string",
+      "1..1",
+      "Chromosome or contig identifier. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "pos",
+      "int",
+      "1..1",
+      "The reference position, with the 1st base having position 1. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "id",
+      "string",
+      "0..1",
+      "Identifier: Semicolon-separated list of unique identifiers where available. If this is a dbSNP variant thers number(s) should be used."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "ref",
+      "string",
+      "1..1",
+      "Reference base. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "alt",
+      "string",
+      "1..1",
+      "Alternate base. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "qual",
+      "string",
+      "0..1",
+      "Quality: Phred-scaled quality score for the assertion made in ALT."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "filter",
+      "string",
+      "0..1",
+      "Filter status: PASS if this position has passed all filters."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "info",
+      "string",
+      "0..1",
+      "Additional information: Semicolon-separated series of additional information fields"
+     ],
+     "links": []
+    }
+   ],
+   "section": "VcfRecord"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Extension class provides a means to extend descriptions with other attributes unique to a content provider. These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated exchange of message attributes when needed."
+    }
+   ],
+   "page": "variant.rst",
+   "rows": [
+    {
+     "cells": [
+      "name",
+      "string",
+      "1..1",
+      "A name for the Extension. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "value",
+      "google.protobuf.Any",
+      "1..*",
+      "Any primitive or structured object. REQUIRED."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Extension"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for representing an object. Common examples of expressions for the description of molecular variation include the HGVS and ISCN nomenclatures."
+    },
+    {
+     "links": [],
+     "text": "We RECOMMEND the use one of the following values in the syntax field: hgvs, iscn, spdi"
+    }
+   ],
+   "page": "variant.rst",
+   "rows": [
+    {
+     "cells": [
+      "syntax",
+      "string",
+      "1..1",
+      "A name for the expression syntax. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "value",
+      "string",
+      "1..1",
+      "The concept expression as a string. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "version",
+      "string",
+      "0..1",
+      "An optional version of the expression syntax."
+     ],
+     "links": []
+    }
+   ],
+   "section": "Expression"
+  },
+  {
+   "header": [
+    "Field",
+    "Type",
+    "Multiplicity",
+    "Description"
+   ],
+   "introduction": [
+    {
+     "links": [],
+     "text": "This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown)."
+    }
+   ],
+   "page": "vital-status.rst",
+   "rows": [
+    {
+     "cells": [
+      "status",
+      "Status",
+      "1..1",
+      "one of UNKNOWN_STATUS, ALIVE, DECEASED. REQUIRED."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "time_of_death",
+      "TimeElement",
+      "0..1",
+      "Should be left blank if patient not known to be deceased"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "cause_of_death",
+      "OntologyClass",
+      "0..1",
+      "Should be left blank if patient not known to be deceased"
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "survival_time_in_days",
+      "integer",
+      "0..1",
+      "Number of days the patient was alive after their primary diagnosis"
+     ],
+     "links": []
+    }
+   ],
+   "section": "VitalStatus"
+  },
+  {
+   "header": [
+    "Name",
+    "Ordinal",
+    "Description"
+   ],
+   "introduction": [],
+   "page": "vital-status.rst",
+   "rows": [
+    {
+     "cells": [
+      "UNKNOWN_STATUS",
+      "0",
+      "Not assessed or not available."
+     ],
+     "links": []
+    },
+    {
+     "cells": [
+      "ALIVE",
+      "1",
+      "Alive. Maps to NCIT:C37987"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C37987"
+     ]
+    },
+    {
+     "cells": [
+      "DECEASED",
+      "2",
+      "Dead. Maps to NCIT:C28554"
+     ],
+     "links": [
+      "https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28554"
+     ]
+    }
+   ],
+   "section": "Status"
+  }
+ ]
+}

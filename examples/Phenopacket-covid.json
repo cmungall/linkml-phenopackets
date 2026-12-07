@@ -1,7 +1,9 @@
 {
+  "id": "arbitrary.phenopacket.id",
   "metaData": {
     "created": "2021-08-17T00:00:00Z",
     "createdBy": "anonymous biocurator",
+    "phenopacketSchemaVersion": "2.0.0",
     "externalReferences": [
       {
         "description": "The Imperfect Cytokine Storm: Severe COVID-19 With ARDS in a Patient on Durable LVAD Support",
@@ -9,7 +11,6 @@
         "reference": "PMID:32292915"
       }
     ],
-    "phenopacketSchemaVersion": "2.0.0",
     "resources": [
       {
         "id": "hp",
@@ -71,31 +72,30 @@
   },
   "diseases": [
     {
-      "excluded": true,
       "term": {
         "id": "MONDO:0005015",
         "label": "diabetes mellitus"
-      }
+      },
+      "excluded": true
     },
     {
-      "excluded": false,
       "term": {
         "id": "MONDO:0004994",
         "label": "cardiomyopathy"
-      }
+      },
+      "excluded": false
     },
     {
-      "excluded": false,
-      "onset": {
-        "timestamp": "2020-03-17T00:00:00Z"
-      },
       "term": {
         "id": "MONDO:0100096",
         "label": "COVID-19"
+      },
+      "excluded": false,
+      "onset": {
+        "timestamp": "2020-03-17T00:00:00Z"
       }
     }
   ],
-  "id": "arbitrary.phenopacket.id",
   "measurements": [
     {
       "assay": {
@@ -300,92 +300,92 @@
   ],
   "phenotypicFeatures": [
     {
-      "excluded": false,
-      "onset": {
-        "timestamp": "2021-02-01T05:00:00Z"
-      },
       "type": {
         "id": "HP:0001945",
         "label": "Fever "
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "timestamp": "2021-02-01T05:00:00Z"
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0030157",
         "label": "Flank pain"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "timestamp": "2021-02-01T05:00:00Z"
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0000790",
         "label": "Hematuria"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "timestamp": "2021-02-01T05:00:00Z"
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0012625",
         "label": "Stage 3 chronic kidney disease"
+      },
+      "excluded": false,
+      "onset": {
+        "timestamp": "2021-02-01T05:00:00Z"
       }
     },
     {
-      "excluded": false,
-      "onset": {
-        "interval": {
-          "end": "2020-03-20T00:00:00Z",
-          "start": "2020-03-18T00:00:00Z"
-        }
-      },
       "type": {
         "id": "HP:0003326",
         "label": "Myalgia"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "interval": {
           "end": "2020-03-20T00:00:00Z",
           "start": "2020-03-18T00:00:00Z"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0002014",
         "label": "Diarrhea"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "interval": {
           "end": "2020-03-20T00:00:00Z",
           "start": "2020-03-18T00:00:00Z"
         }
-      },
-      "type": {
-        "id": "HP:0002094",
-        "label": "Dyspnea"
       }
     },
     {
+      "type": {
+        "id": "HP:0002094",
+        "label": "Dyspnea"
+      },
       "excluded": false,
       "onset": {
-        "timestamp": "2020-03-20T00:00:00Z"
-      },
+        "interval": {
+          "end": "2020-03-20T00:00:00Z",
+          "start": "2020-03-18T00:00:00Z"
+        }
+      }
+    },
+    {
       "type": {
         "id": "HP:0033677",
         "label": "Acute respiratory distress syndrome"
+      },
+      "excluded": false,
+      "onset": {
+        "timestamp": "2020-03-20T00:00:00Z"
       }
     }
   ],

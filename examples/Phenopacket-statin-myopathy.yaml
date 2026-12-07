@@ -1,11 +1,12 @@
+id: arbitrary.id
 metaData:
   created: '2022-04-21T10:35:00Z'
   createdBy: anonymous biocurator
+  phenopacketSchemaVersion: 2.0.0
   externalReferences:
   - description: Severe statin-induced autoimmune myopathy successfully treated with
       intravenous immunoglobulin
     id: PMID:32444443
-  phenopacketSchemaVersion: 2.0.0
   resources:
   - id: ncit
     iriPrefix: http://purl.obolibrary.org/obo/NCIT_
@@ -44,52 +45,51 @@ metaData:
     url: https://drugcentral.org/
     version: '2022-08-22'
 diseases:
-- excluded: false
-  onset:
-    age:
-      iso8601duration: P55Y
-  term:
+- term:
     id: MONDO:0005148
     label: type 2 diabetes mellitus
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P55Y
-  term:
+- term:
     id: MONDO:0001134
     label: essential hypertension
-id: arbitrary.id
+  excluded: false
+  onset:
+    age:
+      iso8601duration: P55Y
 measurements:
 - assay:
     id: LOINC:2157-6
     label: Creatine kinase [Enzymatic activity/volume] in Serum or Plasma
   value:
     quantity:
+      unit:
+        id: UCUM:U.L-1
+        label: enzyme unit per liter
+      value: 4292.0
       referenceRange:
         high: 200.0
         low: 20.0
         unit:
           id: UCUM:U.L-1
           label: enzyme unit per liter
-      unit:
-        id: UCUM:U.L-1
-        label: enzyme unit per liter
-      value: 4292.0
 - assay:
     id: LOINC:1742-6
     label: Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
   value:
     quantity:
+      unit:
+        id: UCUM:U.L-1
+        label: enzyme unit per liter
+      value: 234.0
       referenceRange:
         high: 36.0
         low: 4.0
         unit:
           id: UCUM:U.L-1
           label: enzyme unit per liter
-      unit:
-        id: UCUM:U.L-1
-        label: enzyme unit per liter
-      value: 234.0
 medicalActions:
 - adverseEvents:
   - id: HP:0003198
@@ -201,55 +201,55 @@ medicalActions:
       id: NCIT:C38276
       label: Intravenous Route of Administration
 phenotypicFeatures:
-- excluded: false
-  onset:
-    age:
-      iso8601duration: P65Y
-  type:
+- type:
     id: HP:0008994
     label: Proximal muscle weakness in lower limbs
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0007289
     label: Limb fasciculations
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0008956
     label: Proximal lower limb amyotrophy
-- excluded: true
+  excluded: false
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0003808
     label: Abnormal muscle tone
-- excluded: false
+  excluded: true
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0003391
     label: Gowers sign
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0003551
     label: Difficulty climbing stairs
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P65Y
-  type:
+- type:
     id: HP:0006886
     label: Impaired distal vibration sensation
+  excluded: false
+  onset:
+    age:
+      iso8601duration: P65Y
 subject:
   id: 65-year-old man
   karyotypicSex: UNKNOWN_KARYOTYPE

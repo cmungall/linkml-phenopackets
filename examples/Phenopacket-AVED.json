@@ -1,14 +1,15 @@
 {
+  "id": "arbitrary.id",
   "metaData": {
     "created": "2022-04-21T10:35:00Z",
     "createdBy": "anonymous biocurator",
+    "phenopacketSchemaVersion": "2.0.0",
     "externalReferences": [
       {
         "description": "Ataxia due to vitamin E deficiency: A case report and updated review",
         "id": "doi:10.1002/ccr3.6303"
       }
     ],
-    "phenopacketSchemaVersion": "2.0.0",
     "resources": [
       {
         "id": "ncit",
@@ -78,22 +79,22 @@
   },
   "diseases": [
     {
+      "term": {
+        "id": "MONDO:0100308",
+        "label": "atactic disorder"
+      },
       "excluded": false,
       "onset": {
         "ontologyClass": {
           "id": "HP:0011463",
           "label": "Childhood onset"
         }
-      },
-      "term": {
-        "id": "MONDO:0100308",
-        "label": "atactic disorder"
       }
     }
   ],
-  "id": "arbitrary.id",
   "interpretations": [
     {
+      "id": "interpretation.1",
       "diagnosis": {
         "disease": {
           "id": "MONDO:0100340",
@@ -101,20 +102,20 @@
         },
         "genomicInterpretations": [
           {
+            "subjectOrBiosampleId": "16-year-old boy",
             "gene": {
               "symbol": "FXN",
               "valueId": "HGNC:3951"
             },
-            "interpretationStatus": "REJECTED",
-            "subjectOrBiosampleId": "16-year-old boy"
+            "interpretationStatus": "REJECTED"
           }
         ]
       },
-      "id": "interpretation.1",
       "progressStatus": "COMPLETED",
       "summary": "Genetic analysis of the frataxin gene confirmed two alleles in the normal size range and no evidence of an expansion."
     },
     {
+      "id": "interpretation.2",
       "diagnosis": {
         "disease": {
           "id": "MONDO:0010188",
@@ -122,12 +123,11 @@
         },
         "genomicInterpretations": [
           {
-            "interpretationStatus": "CAUSATIVE",
             "subjectOrBiosampleId": "16-year-old boy",
+            "interpretationStatus": "CAUSATIVE",
             "variantInterpretation": {
-              "acmgPathogenicityClassification": "PATHOGENIC",
-              "therapeuticActionability": "ACTIONABLE",
               "variationDescriptor": {
+                "id": "variant.1",
                 "allelicState": {
                   "id": "GENO:0000136",
                   "label": "homozygous"
@@ -146,7 +146,6 @@
                   "symbol": "TTPA",
                   "valueId": "HGNC:12404"
                 },
-                "id": "variant.1",
                 "label": "NP_000361.1:p.(His236IlefsTer28)",
                 "moleculeContext": "genomic",
                 "variation": {
@@ -171,12 +170,13 @@
                   "pos": 63061382,
                   "ref": "TG"
                 }
-              }
+              },
+              "acmgPathogenicityClassification": "PATHOGENIC",
+              "therapeuticActionability": "ACTIONABLE"
             }
           }
         ]
       },
-      "id": "interpretation.2",
       "progressStatus": "SOLVED"
     }
   ],
@@ -193,6 +193,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:ug.dL-1",
+            "label": "microgram per deciliter"
+          },
+          "value": 45.0,
           "referenceRange": {
             "high": 60.0,
             "low": 20.0,
@@ -200,12 +205,7 @@
               "id": "UCUM:ug.dL-1",
               "label": "microgram per deciliter"
             }
-          },
-          "unit": {
-            "id": "UCUM:ug.dL-1",
-            "label": "microgram per deciliter"
-          },
-          "value": 45.0
+          }
         }
       }
     },
@@ -221,6 +221,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mg.dL-1",
+            "label": "milligram per deciliter"
+          },
+          "value": 3.9,
           "referenceRange": {
             "high": 10.0,
             "low": 6.0,
@@ -228,12 +233,7 @@
               "id": "UCUM:mg.dL-1",
               "label": "milligram per deciliter"
             }
-          },
-          "unit": {
-            "id": "UCUM:mg.dL-1",
-            "label": "milligram per deciliter"
-          },
-          "value": 3.9
+          }
         }
       }
     },
@@ -249,6 +249,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:U.L-1",
+            "label": "enzyme unit per liter"
+          },
+          "value": 80.0,
           "referenceRange": {
             "high": 198.0,
             "low": 22.0,
@@ -256,12 +261,7 @@
               "id": "UCUM:U.L-1",
               "label": "enzyme unit per liter"
             }
-          },
-          "unit": {
-            "id": "UCUM:U.L-1",
-            "label": "enzyme unit per liter"
-          },
-          "value": 80.0
+          }
         }
       }
     },
@@ -277,6 +277,11 @@
       },
       "value": {
         "quantity": {
+          "unit": {
+            "id": "UCUM:mg.dL-1",
+            "label": "milligram per deciliter"
+          },
+          "value": 17.34,
           "referenceRange": {
             "high": 10.0,
             "low": 6.0,
@@ -284,12 +289,7 @@
               "id": "UCUM:mg.dL-1",
               "label": "milligram per deciliter"
             }
-          },
-          "unit": {
-            "id": "UCUM:mg.dL-1",
-            "label": "milligram per deciliter"
-          },
-          "value": 17.34
+          }
         }
       }
     }
@@ -315,18 +315,22 @@
   ],
   "phenotypicFeatures": [
     {
+      "type": {
+        "id": "HP:0001288",
+        "label": "Gait disturbance"
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P10Y"
         }
-      },
-      "type": {
-        "id": "HP:0001288",
-        "label": "Gait disturbance"
       }
     },
     {
+      "type": {
+        "id": "HP:0001324",
+        "label": "Muscle weakness"
+      },
       "excluded": false,
       "modifiers": [
         {
@@ -338,142 +342,138 @@
         "age": {
           "iso8601duration": "P10Y"
         }
-      },
-      "type": {
-        "id": "HP:0001324",
-        "label": "Muscle weakness"
       }
     },
     {
-      "excluded": false,
-      "onset": {
-        "age": {
-          "iso8601duration": "P16Y"
-        }
-      },
       "type": {
         "id": "HP:0002066",
         "label": "Gait ataxia"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0001308",
         "label": "Tongue fasciculations"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0002080",
         "label": "Intention tremor"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0002075",
         "label": "Dysdiadochokinesis"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0001251",
         "label": "Ataxia"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0001284",
         "label": "Areflexia"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0011448",
         "label": "Ankle clonus"
-      }
-    },
-    {
+      },
       "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0003690",
         "label": "Limb muscle weakness"
-      }
-    },
-    {
-      "excluded": true,
+      },
+      "excluded": false,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0003474",
         "label": "Somatic sensory dysfunction"
-      }
-    },
-    {
+      },
       "excluded": true,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0002599",
         "label": "Head titubation"
-      }
-    },
-    {
+      },
       "excluded": true,
       "onset": {
         "age": {
           "iso8601duration": "P16Y"
         }
-      },
+      }
+    },
+    {
       "type": {
         "id": "HP:0031910",
         "label": "Abnormal cranial nerve physiology"
+      },
+      "excluded": true,
+      "onset": {
+        "age": {
+          "iso8601duration": "P16Y"
+        }
       }
     }
   ],

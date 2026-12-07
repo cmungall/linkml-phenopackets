@@ -1,3 +1,4 @@
+id: arbitrary.id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -36,36 +37,35 @@ metaData:
 biosamples:
 - id: biosample.1
   phenotypicFeatures:
-  - excluded: false
-    type:
+  - type:
       id: HP:0003798
       label: Nemaline bodies
+    excluded: false
   procedure:
-    bodySite:
-      id: UBERON:0002378
-      label: muscle of abdomen
     code:
       id: NCIT:C51895
       label: Muscle Biopsy
+    bodySite:
+      id: UBERON:0002378
+      label: muscle of abdomen
     performed:
       age:
         iso8601duration: P1D
   sampledTissue:
     id: UBERON:0002378
     label: muscle of abdomen
-id: arbitrary.id
 interpretations:
-- diagnosis:
+- id: interpretation.id
+  diagnosis:
     disease:
       id: MONDO:0014138
       label: nemaline myopathy 8
     genomicInterpretations:
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: interpretation.1
+    - subjectOrBiosampleId: interpretation.1
+      interpretationStatus: CAUSATIVE
       variantInterpretation:
-        acmgPathogenicityClassification: PATHOGENIC
-        therapeuticActionability: UNKNOWN_ACTIONABILITY
         variationDescriptor:
+          id: rs397509420
           allelicState:
             id: GENO:0000135
             label: heterozygous
@@ -77,7 +77,6 @@ interpretations:
           geneContext:
             symbol: KLHL40
             valueId: HGNC:30372
-          id: rs397509420
           label: NM_152393.4(KLHL40):c.602G>A (p.Trp201Ter)
           moleculeContext: transcript
           variation:
@@ -91,12 +90,13 @@ interpretations:
                     value: 42686220
                   startNumber:
                     value: 42686219
-    - interpretationStatus: CAUSATIVE
-      subjectOrBiosampleId: interpretation.2
-      variantInterpretation:
         acmgPathogenicityClassification: PATHOGENIC
         therapeuticActionability: UNKNOWN_ACTIONABILITY
+    - subjectOrBiosampleId: interpretation.2
+      interpretationStatus: CAUSATIVE
+      variantInterpretation:
         variationDescriptor:
+          id: rs778022582
           allelicState:
             id: GENO:0000135
             label: heterozygous
@@ -108,7 +108,6 @@ interpretations:
           geneContext:
             symbol: KLHL40
             valueId: HGNC:30372
-          id: rs778022582
           label: NM_152393.4(KLHL40):c.1516A>C (p.Thr506Pro)
           moleculeContext: transcript
           variation:
@@ -122,83 +121,84 @@ interpretations:
                     value: 42688963
                   startNumber:
                     value: 42688962
-  id: interpretation.id
+        acmgPathogenicityClassification: PATHOGENIC
+        therapeuticActionability: UNKNOWN_ACTIONABILITY
   progressStatus: SOLVED
 phenotypicFeatures:
-- excluded: false
+- type:
+    id: HP:0001558
+    label: Decreased fetal movement
+  excluded: false
   onset:
     gestationalAge:
       weeks: 23
-  type:
-    id: HP:0001558
-    label: Decreased fetal movement
-- excluded: false
-  onset:
-    gestationalAge:
-      days: 4
-      weeks: 32
-  type:
+- type:
     id: HP:0025672
     label: Fetal skin edema
-- excluded: false
+  excluded: false
   onset:
     gestationalAge:
-      days: 4
       weeks: 32
-  type:
+      days: 4
+- type:
     id: HP:0010557
     label: Overlapping fingers
-- excluded: false
+  excluded: false
+  onset:
+    gestationalAge:
+      weeks: 32
+      days: 4
+- type:
+    id: HP:0001561
+    label: Polyhydramnios
+  excluded: false
   modifiers:
   - id: HP:0012827
     label: Borderline
   onset:
     gestationalAge:
-      days: 4
       weeks: 32
-  type:
-    id: HP:0001561
-    label: Polyhydramnios
-- excluded: false
-  onset:
-    ontologyClass:
-      id: HP:0003577
-      label: Congenital onset
-  type:
+      days: 4
+- type:
     id: HP:0030931
     label: 1-minute APGAR score of 4
-- excluded: false
+  excluded: false
   onset:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
     id: HP:0030922
     label: 5-minute APGAR score of 2
-- excluded: false
+  excluded: false
   onset:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
     id: HP:0033469
     label: 10-minute APGAR score of 1
-- excluded: false
+  excluded: false
   onset:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
     id: HP:0012027
     label: Laryngeal edema
-- excluded: false
+  excluded: false
   onset:
     ontologyClass:
       id: HP:0003577
       label: Congenital onset
-  type:
+- type:
     id: HP:0001290
     label: Generalized hypotonia
+  excluded: false
+  onset:
+    ontologyClass:
+      id: HP:0003577
+      label: Congenital onset
 subject:
   id: proband A
   karyotypicSex: UNKNOWN_KARYOTYPE

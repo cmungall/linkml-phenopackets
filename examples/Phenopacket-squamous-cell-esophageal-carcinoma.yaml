@@ -1,3 +1,4 @@
+id: arbitrary.id
 metaData:
   created: '2021-05-14T10:35:00Z'
   createdBy: anonymous biocurator
@@ -43,13 +44,13 @@ biosamples:
   tumorProgression:
     id: NCIT:C4813
     label: Recurrent Malignant Neoplasm
-- diagnosticMarkers:
+- id: biosample 2
+  diagnosticMarkers:
   - id: NCIT:C131711
     label: Human Papillomavirus-18 Positive
   histologicalDiagnosis:
     id: NCIT:C4024
     label: Esophageal Squamous Cell Carcinoma
-  id: biosample 2
   individualId: proband A
   procedure:
     code:
@@ -80,7 +81,10 @@ biosamples:
     id: NCIT:C3261
     label: Metastatic Neoplasm
 diseases:
-- clinicalTnmFinding:
+- term:
+    id: NCIT:C4024
+    label: Esophageal Squamous Cell Carcinoma
+  clinicalTnmFinding:
   - id: NCIT:C48724
     label: T2 Stage Finding
   - id: NCIT:C48706
@@ -88,10 +92,6 @@ diseases:
   - id: NCIT:C48699
     label: M0 Stage Finding
   excluded: false
-  term:
-    id: NCIT:C4024
-    label: Esophageal Squamous Cell Carcinoma
-id: arbitrary.id
 subject:
   id: proband A
   karyotypicSex: UNKNOWN_KARYOTYPE

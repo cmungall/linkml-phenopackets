@@ -58,36 +58,18 @@ classes:
       resolution: 
         annotations: 
           rank: 4
-        description: ''
+        description: an element representing the age of resolution (abatement) of the disease
         inlined: true
         range: TimeElement
       term: 
         annotations: 
           rank: 1
-        comments: 
-          - note these are all equivalent
-        description: The identifier of this disease
+        description: The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent)
         exact_mappings: 
           - ARGO:primary_diagnosis.submitter_primary_diagnosis_id
-        examples: 
-          - 
-            object: 
-              id: MONDO:0007043
-            value: MONDO:0007043
-          - 
-            object: 
-              id: OMIM:101600
-            value: OMIM:101600
-          - 
-            object: 
-              id: Orphanet:710
-            value: Orphanet:710
-          - 
-            object: 
-              id: DOID:14705
-            value: DOID:14705
         inlined: true
         range: OntologyClass
+        required: true
     description: Message to indicate a disease (diagnosis) and its recorded onset.
 default_prefix: disease
 description: Automatic translation of phenopackets protobuf to LinkML.

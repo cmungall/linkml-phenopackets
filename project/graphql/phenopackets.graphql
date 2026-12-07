@@ -258,13 +258,13 @@ type Abundance
 
 type Age
   {
-    iso8601duration: String
+    iso8601duration: String!
   }
 
 type AgeRange
   {
-    end: Age
-    start: Age
+    end: Age!
+    start: Age!
   }
 
 type Allele
@@ -292,7 +292,7 @@ type Biosample
     diagnosticMarkers: [OntologyClass]
     files: [File]
     histologicalDiagnosis: OntologyClass
-    id: String
+    id: String!
     individualId: String
     materialSample: OntologyClass
     measurements: [Measurement]
@@ -322,14 +322,14 @@ type Cohort
   {
     description: String
     files: [File]
-    id: String
-    members: [Phenopacket]
+    id: String!
+    members: [Phenopacket]!
     metaData: MetaData!
   }
 
 type ComplexValue
   {
-    typedQuantities: [TypedQuantity]
+    typedQuantities: [TypedQuantity]!
   }
 
 type CopyNumber
@@ -367,7 +367,7 @@ type DerivedSequenceExpression
 
 type Diagnosis
   {
-    disease: OntologyClass
+    disease: OntologyClass!
     genomicInterpretations: [GenomicInterpretation]
   }
 
@@ -386,33 +386,33 @@ type Disease
     onset: TimeElement
     primarySite: OntologyClass
     resolution: TimeElement
-    term: OntologyClass
+    term: OntologyClass!
   }
 
 type DoseInterval
   {
-    interval: TimeInterval
-    quantity: Quantity
-    scheduleFrequency: OntologyClass
+    interval: TimeInterval!
+    quantity: Quantity!
+    scheduleFrequency: OntologyClass!
   }
 
 type Evidence
   {
-    evidenceCode: OntologyClass
+    evidenceCode: OntologyClass!
     reference: ExternalReference
   }
 
 type Expression
   {
-    syntax: String
-    value: String
+    syntax: String!
+    value: String!
     version: String
   }
 
 type Extension
   {
-    name: String
-    value: [String]
+    name: String!
+    value: [String]!
   }
 
 type ExternalReference
@@ -426,10 +426,10 @@ type Family
   {
     consanguinousParents: Boolean
     files: [File]
-    id: String
+    id: String!
     metaData: MetaData!
-    pedigree: Pedigree
-    proband: Phenopacket
+    pedigree: Pedigree!
+    proband: Phenopacket!
     relatives: [Phenopacket]
   }
 
@@ -442,7 +442,7 @@ type File
   {
     fileAttributes: [DictionaryEntry]
     individualToFileIdentifiers: [DictionaryEntry]
-    uri: String
+    uri: String!
   }
 
 type Gene
@@ -455,8 +455,8 @@ type GeneDescriptor
     alternateIds: [String]
     alternateSymbols: [String]
     description: String
-    symbol: String
-    valueId: String
+    symbol: String!
+    valueId: String!
     xrefs: [String]
   }
 
@@ -464,14 +464,14 @@ type GenomicInterpretation
   {
     gene: GeneDescriptor
     interpretationStatus: InterpretationStatus
-    subjectOrBiosampleId: String
+    subjectOrBiosampleId: String!
     variantInterpretation: VariantInterpretation
   }
 
 type GestationalAge
   {
     days: Int
-    weeks: Int
+    weeks: Int!
   }
 
 type Haplotype
@@ -497,7 +497,7 @@ type Individual
     alternateIds: [String]
     dateOfBirth: String
     gender: OntologyClass
-    id: String
+    id: String!
     karyotypicSex: KaryotypicSex
     sex: Sex
     taxonomy: OntologyClass
@@ -508,7 +508,7 @@ type Individual
 type Interpretation
   {
     diagnosis: Diagnosis
-    id: String
+    id: String!
     progressStatus: ProgressStatus
     summary: String
   }
@@ -526,7 +526,7 @@ type Location
 
 type Measurement
   {
-    assay: OntologyClass
+    assay: OntologyClass!
     complexValue: ComplexValue
     description: String
     procedure: Procedure
@@ -549,10 +549,10 @@ type MedicalAction
 
 type MetaData
   {
-    created: String
-    createdBy: String
+    created: String!
+    createdBy: String!
     externalReferences: [ExternalReference]
-    phenopacketSchemaVersion: String
+    phenopacketSchemaVersion: String!
     resources: [Resource]
     submittedBy: String
     updates: [Update]
@@ -572,21 +572,21 @@ type Number
 type OntologyClass
   {
     id: String!
-    label: String
+    label: String!
   }
 
 type Pedigree
   {
-    persons: [Person]
+    persons: [Person]!
   }
 
 type Person
   {
     affectedStatus: AffectedStatus
-    familyId: String
-    individualId: String
-    maternalId: String
-    paternalId: String
+    familyId: String!
+    individualId: String!
+    maternalId: String!
+    paternalId: String!
     sex: Sex
   }
 
@@ -595,7 +595,7 @@ type Phenopacket
     biosamples: [Biosample]
     diseases: [Disease]
     files: [File]
-    id: String
+    id: String!
     interpretations: [Interpretation]
     measurements: [Measurement]
     medicalActions: [MedicalAction]
@@ -613,21 +613,21 @@ type PhenotypicFeature
     onset: TimeElement
     resolution: TimeElement
     severity: OntologyClass
-    type: OntologyClass
+    type: OntologyClass!
   }
 
 type Procedure
   {
     bodySite: OntologyClass
-    code: OntologyClass
+    code: OntologyClass!
     performed: TimeElement
   }
 
 type Quantity
   {
     referenceRange: ReferenceRange
-    unit: OntologyClass
-    value: Float
+    unit: OntologyClass!
+    value: Float!
   }
 
 type RadiationTherapy
@@ -640,9 +640,9 @@ type RadiationTherapy
 
 type ReferenceRange
   {
-    high: Float
-    low: Float
-    unit: OntologyClass
+    high: Float!
+    low: Float!
+    unit: OntologyClass!
   }
 
 type RepeatedSequenceExpression
@@ -656,12 +656,12 @@ type RepeatedSequenceExpression
 
 type Resource
   {
-    id: String
-    iriPrefix: String
-    name: String
-    namespacePrefix: String
-    url: String
-    version: String
+    id: String!
+    iriPrefix: String!
+    name: String!
+    namespacePrefix: String!
+    url: String!
+    version: String!
   }
 
 type SequenceExpression
@@ -732,8 +732,8 @@ type TimeElement
 
 type TimeInterval
   {
-    end: String
-    start: String
+    end: String!
+    start: String!
   }
 
 type Timestamp
@@ -744,7 +744,7 @@ type Timestamp
 
 type Treatment
   {
-    agent: OntologyClass
+    agent: OntologyClass!
     cumulativeDose: Quantity
     doseIntervals: [DoseInterval]
     drugType: DrugType
@@ -753,8 +753,8 @@ type Treatment
 
 type TypedQuantity
   {
-    quantity: Quantity
-    type: OntologyClass
+    quantity: Quantity!
+    type: OntologyClass!
   }
 
 type Update
@@ -780,7 +780,7 @@ type VariantInterpretation
   {
     acmgPathogenicityClassification: AcmgPathogenicityClassification
     therapeuticActionability: TherapeuticActionability
-    variationDescriptor: VariationDescriptor
+    variationDescriptor: VariationDescriptor!
   }
 
 type Variation
@@ -800,7 +800,7 @@ type VariationDescriptor
     expressions: [Expression]
     extensions: [Extension]
     geneContext: GeneDescriptor
-    id: String
+    id: String!
     label: String
     moleculeContext: MoleculeContext
     structuralType: OntologyClass
@@ -828,15 +828,15 @@ type VariationSetMember
 
 type VcfRecord
   {
-    alt: String
-    chrom: String
+    alt: String!
+    chrom: String!
     filter: String
-    genomeAssembly: String
+    genomeAssembly: String!
     id: String
     info: String
-    pos: Int
+    pos: Int!
     qual: String
-    ref: String
+    ref: String!
   }
 
 type VitalStatus

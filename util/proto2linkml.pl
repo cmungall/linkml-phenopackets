@@ -3,17 +3,22 @@ use YAML::Syck;
 use Getopt::Long;
 use strict;
 
-# Usage: proto2linkml.pl [--source URL] FILE.proto > FILE.yaml
+# Usage: proto2linkml.pl [--source URL] [--docs DIR] FILE.proto > FILE.yaml
 #
 #   --source   URL of the .proto file that was converted, which becomes the
 #              `source` of the schema. Only used for the root module.
+#   --docs     The docs directory of the phenopacket-schema release. Its pages
+#              give the requirement levels of the fields, and a description for
+#              what has none in the .proto file. The files that FILE.proto
+#              imports have to be next to it, as they are in the release.
 #
 # This is not a general protobuf parser. It handles the constructs that are used
 # in phenopacket-schema, one statement per line, and stops at anything else.
-my $schema_source;
-GetOptions("source=s" => \$schema_source)
-    or die "Usage: $0 [--source URL] FILE.proto\n";
+my ($schema_source, $docs);
+GetOptions("source=s" => \$schema_source, "docs=s" => \$docs)
+    or die "Usage: $0 [--source URL] [--docs DIR] FILE.proto\n";
 
+my $proto_file = $ARGV[0];
 my $id = $ARGV[0];
 $id =~ s@.*/@@;
 $id =~ s@\.proto@@;
@@ -275,7 +280,7 @@ foreach (@lines) {
         # the number of an enum value is recorded in the same way as a field number
         my $pv = {description=>$desc, annotations=>{rank=>$number}};
         $pv->{comments} = [@detached] if @detached;
-        push(@documented, {element=>$pv, kind=>'value', name=>$value, detached=>scalar(@detached)});
+        push(@documented, {element=>$pv, kind=>'value', name=>$value, detached=>scalar(@detached), enum=>$current_enum});
         $pv->{deprecated} = deprecation() if is_deprecated($opts);
         $e->{permissible_values}->{$value} = $pv;
         push(@{$pv_order{$current_enum}}, $value);
@@ -283,6 +288,7 @@ foreach (@lines) {
     }
     elsif (($top eq 'c' || $top eq 'oneof') && $code =~ m@^\s*(\S.*?)\s+(\w+)\s*=\s*(\d+)\s*(\[[^\]]*\])?\s*;\s*$@) {
         my ($range, $n, $ord, $opts) = ($1,$2,$3,$4);
+        my $field = $n;    # the name of the field in the .proto file, which the documentation uses
         my $mv = 0;
         if ($range =~ s@^repeated\s+@@) {
             $mv = 1;
@@ -321,7 +327,7 @@ foreach (@lines) {
         }
         my $attribute = {range=>$range, description=>$desc, annotations=>{rank=>$ord}};
         $attribute->{comments} = [@detached] if @detached;
-        push(@documented, {element=>$attribute, kind=>'attribute', name=>$n, detached=>scalar(@detached), class=>$current_class});
+        push(@documented, {element=>$attribute, kind=>'attribute', name=>$n, detached=>scalar(@detached), class=>$current_class, field=>$field});
         # a field that has a comment behind it cannot get another one below it
         $new = $attribute if $trailing eq '';
         if ($trailing ne '') {
@@ -386,7 +392,7 @@ foreach (@lines) {
             push(@{$oneof->{comments}}, @notes);
             $rule->{description} = $oneof->{description} if $oneof->{description} ne '';
             $rule->{comments} = $oneof->{comments} if @{$oneof->{comments}};
-            push(@documented, {element=>$rule, kind=>'rule', name=>$oneof->{name}, detached=>$oneof->{detached}});
+            push(@documented, {element=>$rule, kind=>'rule', name=>$oneof->{name}, detached=>$oneof->{detached}, class=>$current_class});
             push(@{$c->{rules}}, $rule);
             @oneofs = ();
         }
@@ -446,6 +452,11 @@ my $CURIE = qr@[A-Za-z]\w*:[A-Za-z0-9][\w-]*@;
 my $FHIR_PATH = qr@[A-Z]\w*(?:(?:\.|::)\w+)*@;
 my $EXAMPLE = qr@(?:[Ee]\.g\.,?|For example|Examples?:)@;
 
+# The pages of the documentation of the release, see below
+my %doc_label = ();    # label => title of the section that it is in front of
+my %doc_table = ();    # title of a section => {page, header, rows, introduction}
+read_documentation($docs) if defined $docs;
+
 # The comments of google/protobuf/*.proto do not use these keywords: they are kept whole
 my $has_keywords = !defined($pack) || $pack ne 'google.protobuf';
 foreach my $d (@documented) {
@@ -468,15 +479,102 @@ foreach my $d (@documented) {
     if ($d->{kind} eq 'attribute') {
         my $required = $documentation =~ m@REQUIRED@;
         $element->{required} = 'true' if $required;
-        if ($d->{name} eq 'id') {
-            if ($required) {
-                $element->{identifier} = 'true';
+        # Only an id that the .proto file itself calls REQUIRED is the identifier of its
+        # class. An id that the documentation pages require, see below, is required and
+        # no more than that: its objects are written in full wherever they are used.
+        $element->{identifier} = 'true' if $required && $d->{name} eq 'id';
+    }
+}
+
+# The pages of the documentation of the release (docs/*.rst) say more than the
+# comments do. A page describes an element in a section that is named after it:
+# a paragraph that introduces it, and a table of its fields or, for an enum, of
+# its values:
+#
+#   Field, Type, Multiplicity, Description     the fields of a message
+#   Name, Ordinal, Description                 the values of an enum
+#
+# The schema takes from them:
+#
+#   required      A field with a multiplicity of 1..1 or 1..*, or whose description
+#                 says REQUIRED. An enum or a boolean is not made required: protobuf
+#                 leaves it out of JSON when it has its default value, and the
+#                 command line tool of the phenopacket-tools validator writes it
+#                 back before it checks a file.
+#   recommended   A field whose description says RECOMMENDED.
+#   description   Of a field or of an enum value, without the requirement level, and
+#                 of a message, which is the first paragraph of its section. Only
+#                 when the comment in the .proto file gives none.
+#
+# The text of a page is written as plain text: a link is its text, with its target
+# in see_also, and a reference to another section is the title of that section.
+
+# Rows of the tables that name a field differently from the .proto file
+my %DOC_FIELD = (
+    'TherapeuticRegimen.status' => 'regimen_status',
+    'VariantInterpretation.variant' => 'variation_descriptor',
+);
+# The pages give this field a multiplicity of 1..* without saying REQUIRED, and
+# the validator of phenopacket-tools does not require it
+my %DOC_OPTIONAL = ('MetaData.resources' => 1);
+
+if (defined $docs) {
+    # The enums that a field can have as its type: those of this file and of the files it imports
+    my %is_enum = map { ($_ => 1) } keys %enum_count;
+    foreach (@lines) {
+        my ($code) = split_comment($_);
+        next unless $code =~ m@^\s*import\s+(?:public\s+|weak\s+)?"([^"]+)"\s*;\s*$@;
+        my $imported = find_import($1) or die "$id.proto: cannot find $1, which it imports\n";
+        open(my $in, '<', $imported) or die "$imported: $!\n";
+        while (my $line = <$in>) {
+            $line =~ s@\r?\n$@@;
+            my ($declaration) = split_comment($line);
+            $is_enum{$1} = 1 if $declaration =~ $ENUM;
+        }
+        close($in);
+    }
+
+    # What each message and enum of the file has, by the names of the .proto file
+    my (%fields, %oneofs, %values);
+    foreach my $d (@documented) {
+        $fields{$d->{class}}->{$d->{field}} = $d->{element} if $d->{kind} eq 'attribute';
+        $oneofs{$d->{class}}->{$d->{name}} = 1 if $d->{kind} eq 'rule';
+        $values{$d->{enum}}->{$d->{name}} = $d->{element} if $d->{kind} eq 'value';
+    }
+    foreach my $d (@documented) {
+        my $name = $d->{name};
+        my $table = $doc_table{$name} or next;
+        if ($d->{kind} eq 'class' && $table->{header}->[0] eq 'Field') {
+            describe($d->{element}, $table->{introduction});
+            foreach my $row (@{$table->{rows}}) {
+                my $field = name_cell($row);
+                $field = $DOC_FIELD{"$name.$field"} if $DOC_FIELD{"$name.$field"};
+                # a oneof is a rule already, which says that one of its fields is required
+                next if $oneofs{$name}->{$field};
+                my $attribute = $fields{$name}->{$field}
+                    or die "$table->{page}: $name has no field $field\n";
+                my ($required, $recommended, $text) = row_level($table, $row);
+                if ($required && !$attribute->{required}) {
+                    my $has_default = $is_enum{$attribute->{range}} || $attribute->{range} eq 'boolean';
+                    $attribute->{required} = 'true' unless $has_default || $DOC_OPTIONAL{"$name.$field"};
+                }
+                $attribute->{recommended} = 'true' if $recommended && !$attribute->{required};
+                describe($attribute, $text);
             }
-            else {
-                warn "$id.proto: id for $d->{class} not required\n";
+        }
+        elsif ($d->{kind} eq 'enum' && $table->{header}->[0] eq 'Name') {
+            foreach my $row (@{$table->{rows}}) {
+                my $value = $values{$name}->{name_cell($row)}
+                    or die "$table->{page}: $name has no value " . name_cell($row) . "\n";
+                describe($value, cells_from($row, column($table, 'Description', 'Definition')));
             }
         }
     }
+}
+
+foreach my $d (@documented) {
+    next unless $d->{kind} eq 'attribute' && $d->{name} eq 'id';
+    warn "$id.proto: id for $d->{class} not required\n" unless $d->{element}->{required};
 }
 
 # YAML::Syck sorts mapping keys, but the order of enum values is meaningful: the
@@ -494,7 +592,7 @@ my $s = Dump($schema);
 $s =~ s@^( *)permissible_values: (PERMISSIBLE_VALUES_OF_\w+) *$@dump_permissible_values($1, $pv_placeholder{$2})@gme;
 $s =~ s@\-\-\-@@;
 # booleans are set as the string 'true' above
-$s =~ s@^(\s*(?:identifier|inlined|inlined_as_list|key|multivalued|percent_encoded|required|tree_root): )'true'$@$1true@gm;
+$s =~ s@^(\s*(?:identifier|inlined|inlined_as_list|key|multivalued|percent_encoded|recommended|required|tree_root): )'true'$@$1true@gm;
 # The value of an example is a string. YAML::Syck does not quote a string that
 # looks like a number or a timestamp, which a YAML parser then reads as one.
 $s =~ s@^(\s+value: )([-+.\d]\S*)$@$1 . single_quoted($2)@gme;
@@ -721,6 +819,9 @@ sub example_values {
                 }
             }
         }
+        # A class without its label is not a value of the attribute when the
+        # documentation requires the label: the example then stays in the description
+        return if doc_requires('OntologyClass', 'label') && grep { !defined $_->[1] } @terms;
         foreach my $term (@terms) {
             my ($curie, $label) = @$term;
             # `value` is what the documentation shows, `object` is the example itself
@@ -835,6 +936,267 @@ sub resolve_range {
         }
     }
     return $name;
+}
+
+# The file that an import names, which is given relative to a directory above this file
+sub find_import {
+    my $import = shift;
+    my $dir = $proto_file;
+    while ($dir =~ s@/[^/]*$@@) {
+        return "$dir/$import" if -e "$dir/$import";
+    }
+    return -e $import ? $import : undef;
+}
+
+# Read the pages of the documentation: the labels of their sections, and the tables
+# that describe a message or an enum. This is not a general reStructuredText parser
+# either. It reads headings, labels and the csv-table and list-table directives the
+# way that these pages write them.
+sub read_documentation {
+    my $dir = shift;
+    opendir(my $handle, $dir) or die "$dir: $!\n";
+    my @pages = sort grep { m@\.rst$@ } readdir($handle);
+    closedir($handle);
+    die "$dir: no pages (*.rst)\n" unless @pages;
+    foreach my $page (@pages) {
+        open(my $in, '<', "$dir/$page") or die "$dir/$page: $!\n";
+        my @text = <$in>;
+        close($in);
+        s@\r?\n$@@ foreach @text;
+        read_page($page, \@text);
+    }
+}
+
+sub read_page {
+    my ($page, $text) = @_;
+    my $adornment = qr@^([#=~^*"'`+-])\1{2,}\s*$@;
+    # The headings of the page: [line of the title, title, level]. The level of a
+    # heading is the order in which its style of adornment first occurs on the page.
+    my @headings = ();
+    my %level = ();
+    my @labels = ();    # the labels in front of the next heading
+    for (my $i = 0; $i < @$text; $i++) {
+        my $line = $text->[$i];
+        if ($line =~ m@^\.\. _([^:]+):\s*$@) {
+            push(@labels, label($1));
+        }
+        elsif ($line =~ $adornment) {
+            my $character = $1;
+            next unless $i > 0 && $text->[$i-1] =~ m@\S@ && $text->[$i-1] !~ $adornment;
+            my $overline = $i > 1 && $text->[$i-2] =~ $adornment && substr($text->[$i-2], 0, 1) eq $character;
+            my $style = $character . ($overline ? ' with an overline' : '');
+            $level{$style} = 1 + scalar(keys %level) unless $level{$style};
+            my $title = trim($text->[$i-1]);
+            push(@headings, [$i - 1, $title, $level{$style}]);
+            $doc_label{$_} = $title foreach @labels;
+            @labels = ();
+        }
+        elsif ($line =~ m@\S@ && !($i + 1 < @$text && $text->[$i+1] =~ $adornment)) {
+            # text that is not a title: the labels above it are not those of a section
+            @labels = ();
+        }
+    }
+    for (my $i = 0; $i < @$text; $i++) {
+        next unless $text->[$i] =~ m@^(\s*)\.\. (csv-table|list-table)::@;
+        my ($indent, $kind, $start) = (length($1), $2, $i);
+        my %option = ();
+        while ($i + 1 < @$text && $text->[$i+1] =~ m@^\s+:([\w-]+):\s*(.*?)\s*$@) {
+            $option{$1} = $2;
+            $i++;
+        }
+        my @content = ();
+        while ($i + 1 < @$text && ($text->[$i+1] !~ m@\S@ || indentation($text->[$i+1]) > $indent)) {
+            push(@content, $text->[++$i]);
+        }
+        my ($header, @rows) = $kind eq 'csv-table'
+            ? csv_table(\%option, \@content, "$page line " . ($start + 1))
+            : list_table(\%option, \@content);
+        # the tables of the fields of a message and of the values of an enum
+        next unless $header && $header->[0] =~ m@^(?:Field|Name)$@;
+        # the section that the table is in, or the one around it when that is called Data model
+        my @above = grep { $_->[0] < $start } @headings;
+        my $section = pop(@above);
+        while ($section && lc($section->[1]) eq 'data model') {
+            my $inner = $section;
+            $section = undef;
+            while (my $heading = pop(@above)) {
+                next unless $heading->[2] < $inner->[2];
+                $section = $heading;
+                last;
+            }
+        }
+        next unless $section;
+        my $title = $section->[1];
+        die "$page: more than one table describes $title\n" if $doc_table{$title};
+        $doc_table{$title} = {
+            page => $page,
+            header => $header,
+            rows => \@rows,
+            introduction => first_paragraph($text, $section->[0] + 2, $start, $adornment),
+        };
+    }
+}
+
+# The header and the rows of a csv-table. The last cell of a row is the rest of the
+# row, with the commas that it has.
+sub csv_table {
+    my ($option, $content, $where) = @_;
+    return unless defined $option->{header};
+    my @header = map { trim($_) } split(/,/, $option->{header});
+    my @rows = ();
+    foreach my $line (grep { m@\S@ } @$content) {
+        die "$where: a quoted cell is not supported: $line\n" if $line =~ m@"@;
+        push(@rows, [map { trim($_) } split(/,/, $line, scalar(@header))]);
+    }
+    return (\@header, @rows);
+}
+
+# The header and the rows of a list-table: a row is "* - cell", followed by a line
+# "- cell" for each of its other cells
+sub list_table {
+    my ($option, $content) = @_;
+    my @rows = ();
+    foreach my $line (@$content) {
+        if ($line =~ m@^\s*\*\s+-(?:\s+(.*?))?\s*$@) {
+            push(@rows, [defined $1 ? $1 : '']);
+        }
+        elsif (@rows && $line =~ m@^\s+-(?:\s+(.*?))?\s*$@) {
+            push(@{$rows[-1]}, defined $1 ? $1 : '');
+        }
+        elsif (@rows && $line =~ m@\S@) {
+            # a cell that goes on
+            $rows[-1]->[-1] = trim($rows[-1]->[-1] . ' ' . trim($line));
+        }
+    }
+    return unless @rows && ($option->{'header-rows'} || 0) >= 1;
+    # docutils, which builds the pages, leaves out a table whose rows or widths do not
+    # all have the same number of columns
+    my $columns = scalar(@{$rows[0]});
+    return if grep { scalar(@$_) != $columns } @rows;
+    if (defined $option->{widths} && $option->{widths} =~ m@\d@) {
+        my @widths = split(/[\s,]+/, trim($option->{widths}));
+        return if @widths != $columns;
+    }
+    my $header = shift(@rows);
+    return ($header, @rows);
+}
+
+# The first paragraph of a section, which is between its heading and its table
+sub first_paragraph {
+    my ($text, $from, $to, $adornment) = @_;
+    my $i = $from;
+    while ($i < $to) {
+        if ($text->[$i] !~ m@\S@) {
+            $i++;
+            next;
+        }
+        # the lines up to the next empty line
+        my @block = ();
+        push(@block, $text->[$i++]) while $i < $to && $text->[$i] =~ m@\S@;
+        # the next heading ends the introduction
+        last if grep { $_ =~ $adornment } @block;
+        if ($block[0] =~ m@^\s*\.\.(?:\s|$)@) {
+            # a label, a comment or a directive, with what is indented below it
+            my $indent = indentation($block[0]);
+            $i++ while $i < $to && ($text->[$i] !~ m@\S@ || indentation($text->[$i]) > $indent);
+            next;
+        }
+        # a quoted block, a list, or the words Data model in bold
+        next if $block[0] =~ m@^\s@ || $block[0] =~ m@^(?:[*+-]|\d+\.|#\.)\s@;
+        next if @block == 1 && $block[0] =~ m@^\*\*data model\*\*\s*$@i;
+        return join(' ', map { trim($_) } @block);
+    }
+    return undef;
+}
+
+sub indentation {
+    my $line = shift;
+    $line =~ m@^(\s*)@;
+    return length($1);
+}
+
+# A label as reStructuredText compares it: in lower case, with single spaces
+sub label {
+    my $label = lc(trim(shift));
+    $label =~ s@\s+@ @g;
+    return $label;
+}
+
+# The name in the first cell of a row
+sub name_cell {
+    my $row = shift;
+    my $name = $row->[0];
+    $name =~ s@^[`*]+|[`*]+$@@g;
+    return $name;
+}
+
+# The text of a row from a column on. A csv-table gives a row more cells when
+# its last cell has a comma.
+sub cells_from {
+    my ($row, $column) = @_;
+    return '' unless defined $column;
+    return join(', ', grep { $_ ne '' } @$row[$column..$#$row]);
+}
+
+# The column of a table that has one of these names
+sub column {
+    my ($table, @names) = @_;
+    foreach my $i (0..$#{$table->{header}}) {
+        return $i if grep { $table->{header}->[$i] eq $_ } @names;
+    }
+    return undef;
+}
+
+# What a row of a table of fields says about its field: whether it is required,
+# whether it is recommended, and its description without the requirement level
+sub row_level {
+    my ($table, $row) = @_;
+    my $counted = column($table, 'Multiplicity');
+    my $multiplicity = defined $counted ? $row->[$counted] : '';
+    my $text = cells_from($row, column($table, 'Description', 'Definition'));
+    my $required = $multiplicity =~ m@^1\.\.@ || $text =~ m@\bREQUIRED\b@;
+    my $recommended = $text =~ m@\bRECOMMENDED\b@;
+    $text =~ s@\s*\b(?:REQUIRED|RECOMMENDED)\b[.,!]?@@g;
+    return ($required, $recommended, $text);
+}
+
+# Whether the pages mark a field of a message as required
+sub doc_requires {
+    my ($class, $field) = @_;
+    my $table = $doc_table{$class} or return 0;
+    foreach my $row (@{$table->{rows}}) {
+        return (row_level($table, $row))[0] if name_cell($row) eq $field;
+    }
+    return 0;
+}
+
+# The text of a page as plain text, and the links in it
+sub plain_text {
+    my $text = shift;
+    my @links = ();
+    # :ref:`text <label>` and :ref:`label` refer to a section. A label that no section
+    # has is shown as it is written, which is what the pages do.
+    $text =~ s@:ref:`([^`<>]+?)\s*<[^`<>]+>`@$1@g;
+    $text =~ s@:ref:`([^`]+)`@defined $doc_label{label($1)} ? $doc_label{label($1)} : $1@ge;
+    # `text <target>`_ is a link
+    $text =~ s{`([^`<>]+?)\s*<([^`<>]+)>`__?}{push(@links, $2); $1}ge;
+    # ``literal``
+    $text =~ s@``([^`]+)``@`$1`@g;
+    $text =~ s@\s+@ @g;
+    push(@links, links($text));
+    return (trim($text), grep { m@^\w+://@ } unique(@links));
+}
+
+# Give an element the description of the documentation when it has none of its own
+sub describe {
+    my ($element, $documentation) = @_;
+    return unless defined $documentation;
+    return if defined $element->{description} && $element->{description} ne '';
+    my ($text, @links) = plain_text($documentation);
+    # a description that only points to the rest of the page says nothing here
+    return if $text eq '' || $text =~ m@^see text\.?$@i;
+    $element->{description} = $text;
+    $element->{see_also} = [unique(@{$element->{see_also} || []}, @links)] if @links;
 }
 
 sub dump_permissible_values {

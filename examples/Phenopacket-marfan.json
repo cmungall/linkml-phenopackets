@@ -1,4 +1,5 @@
 {
+  "id": "id-C",
   "metaData": {
     "created": "2021-05-14T10:35:00Z",
     "createdBy": "anonymous biocurator",
@@ -48,14 +49,13 @@
   },
   "diseases": [
     {
-      "excluded": false,
       "term": {
         "id": "OMIM:154700",
         "label": "Marfan syndrome"
-      }
+      },
+      "excluded": false
     }
   ],
-  "id": "id-C",
   "medicalActions": [
     {
       "treatment": {
@@ -92,11 +92,11 @@
   ],
   "phenotypicFeatures": [
     {
-      "excluded": false,
       "type": {
         "id": "HP:0002616",
         "label": "Aortic root aneurysm"
-      }
+      },
+      "excluded": false
     }
   ],
   "subject": {

@@ -1,3 +1,4 @@
+id: id.1
 metaData:
   created: '2022-04-17T10:35:00Z'
   createdBy: biocurator
@@ -16,52 +17,51 @@ metaData:
     url: http://purl.obolibrary.org/obo/mondo.obo
     version: v2022-04-04
 diseases:
-- excluded: false
-  onset:
-    age:
-      iso8601duration: P4D
-  term:
+- term:
     id: MONDO:0016649
     label: Warburg micro syndrome
-id: id.1
-phenotypicFeatures:
-- excluded: false
+  excluded: false
   onset:
-    gestationalAge:
-      days: 2
-      weeks: 27
-  type:
+    age:
+      iso8601duration: P4D
+phenotypicFeatures:
+- type:
     id: HP:0034248
     label: Increased fetal lens echogenicity
-- excluded: true
+  excluded: false
   onset:
     gestationalAge:
-      days: 2
       weeks: 27
-  type:
+      days: 2
+- type:
     id: HP:0000568
     label: Microphthalmia
-- excluded: false
+  excluded: true
   onset:
-    age:
-      iso8601duration: P4D
-  type:
+    gestationalAge:
+      weeks: 27
+      days: 2
+- type:
     id: HP:0000369
     label: Low-set ears
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P4D
-  type:
+- type:
     id: HP:0008936
     label: Axial hypotonia
-- excluded: false
+  excluded: false
   onset:
     age:
       iso8601duration: P4D
-  type:
+- type:
     id: HP:0000568
     label: Microphthalmia
+  excluded: false
+  onset:
+    age:
+      iso8601duration: P4D
 subject:
   id: case1
   karyotypicSex: UNKNOWN_KARYOTYPE

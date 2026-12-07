@@ -5,27 +5,30 @@ classes:
       interval: 
         annotations: 
           rank: 3
-        description: ''
+        description: The specific interval over which the dosage was administered in the indicated quantity.
         inlined: true
         range: TimeInterval
+        required: true
       quantity: 
         annotations: 
           rank: 1
-        description: ''
+        description: Amount administered in one dose.
         range: Quantity
+        required: true
       scheduleFrequency: 
         annotations: 
           rank: 2
-        description: ''
+        description: how often doses are administered per day (or other indicated duration).
         inlined: true
         range: OntologyClass
+        required: true
     description: e.g. 50mg/ml 3 times daily for two weeks
   MedicalAction: 
     attributes: 
       adverseEvents: 
         annotations: 
           rank: 8
-        description: ''
+        description: Any adverse effects experienced by the patient attributed to the treatment
         exact_mappings: 
           - ARGO:treatment.adverse_events
         inlined_as_list: true
@@ -44,7 +47,7 @@ classes:
       responseToTreatment: 
         annotations: 
           rank: 7
-        description: ''
+        description: How the patient responded to the treatment
         exact_mappings: 
           - ARGO:treatment.response_to_treatment
         inlined: true
@@ -78,7 +81,7 @@ classes:
       treatmentTerminationReason: 
         annotations: 
           rank: 9
-        description: ''
+        description: The reason that the treatment was stopped.
         exact_mappings: 
           - ARGO:treatment.treatment_outcome
         inlined: true
@@ -157,6 +160,7 @@ classes:
         description: end time can be empty which would indicate ongoing
         inlined: true
         range: TimeElement
+        recommended: true
       externalReference: 
         annotations: 
           rank: 1
@@ -172,7 +176,7 @@ classes:
       regimenStatus: 
         annotations: 
           rank: 5
-        description: ''
+        description: Current status of the regimen for the enclosing MedicalAction on the Individual.
         range: RegimenStatus
       startTime: 
         annotations: 
@@ -180,6 +184,7 @@ classes:
         description: possibly undefined;
         inlined: true
         range: TimeElement
+        recommended: true
     description: ''
     rules: 
       - 
@@ -205,24 +210,26 @@ classes:
         description: for instance, DrugCentral, RxNorm Drugbank concept
         inlined: true
         range: OntologyClass
+        required: true
       cumulativeDose: 
         annotations: 
           rank: 5
-        description: ''
+        description: The cumulative dose administered during the period of the treatment.
         exact_mappings: 
           - ARGO:chemotherapy.cumulative_drug_dosage
         range: Quantity
       doseIntervals: 
         annotations: 
           rank: 3
-        description: ''
+        description: dosages.
         inlined_as_list: true
         multivalued: true
         range: DoseInterval
+        recommended: true
       drugType: 
         annotations: 
           rank: 4
-        description: ''
+        description: Context of the drug administration
         range: DrugType
       routeOfAdministration: 
         annotations: 
@@ -230,6 +237,7 @@ classes:
         description: "For instance, NCIT subhierarchy: Route of Administration (Code C38114)"
         inlined: true
         range: OntologyClass
+        recommended: true
     description: treatment with an agent, such as a drug
 default_prefix: medical_action
 description: Automatic translation of phenopackets protobuf to LinkML.
@@ -259,19 +267,19 @@ enums:
       UNKNOWN_STATUS: 
         annotations: 
           rank: 0
-        description: ''
+        description: The status of the regimen is unknown
       STARTED: 
         annotations: 
           rank: 1
-        description: ''
+        description: The regimen was started
       COMPLETED: 
         annotations: 
           rank: 2
-        description: ''
+        description: The regimen was completed
       DISCONTINUED: 
         annotations: 
           rank: 3
-        description: ''
+        description: The regimen was discontinued but not completed
 id: https://w3id.org/linkml/phenopackets/medical_action
 imports: 
   - linkml:types
