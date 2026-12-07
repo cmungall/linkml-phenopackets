@@ -17,12 +17,27 @@ from tests import INPUT_EXAMPLES_PATH, INPUT_PATH, OUTPUT_EXAMPLES_PATH
 import unittest
 
 # The phenopackets that release 2.0.0 of phenopacket-schema tests its own Python
-# bindings with (src/test/python in https://github.com/phenopackets/phenopacket-schema)
+# bindings with (src/test/python in https://github.com/phenopackets/phenopacket-schema).
+# They lack fields that the documentation of the release requires: for each example,
+# the objects that lack fields, and the fields that they lack.
 RELEASE_EXAMPLES_PATH = INPUT_PATH / "phenopacket-schema-2.0.0" / "examples"
-RELEASE_EXAMPLES = [
-    "covid19",
-    "mcahs1",
-]
+RELEASE_EXAMPLES = {
+    "covid19": {
+        "/medicalActions/1/treatment/doseIntervals/0": ["scheduleFrequency"],
+        "/medicalActions/1/treatment/doseIntervals/1": ["scheduleFrequency"],
+        "/medicalActions/4/treatment/doseIntervals/0": ["scheduleFrequency"],
+        "/medicalActions/5/treatment/doseIntervals/0": ["quantity", "scheduleFrequency"],
+    },
+    "mcahs1": {
+        "/interpretations/0/diagnosis/genomicInterpretations/0/variantInterpretation/variationDescriptor": ["id"],
+    },
+}
+# A value for each of these fields, with which the examples are complete
+MISSING_VALUES = {
+    "id": "variant-id",
+    "quantity": {"unit": {"id": "UO:0000022", "label": "milligram"}, "value": 400.0},
+    "scheduleFrequency": {"id": "NCIT:C64576", "label": "Once"},
+}
 
 PHENOPACKET_EXAMPLES = [
     "AVED",
@@ -125,12 +140,25 @@ class TestExamples(unittest.TestCase):
             )
 
     def test_release_examples(self):
-        """The phenopackets of the release are valid as they are."""
-        for ex in RELEASE_EXAMPLES:
+        """The phenopackets of the release lack required fields, and are valid apart from that."""
+        for ex, lacking in RELEASE_EXAMPLES.items():
             path = RELEASE_EXAMPLES_PATH / f"{ex}.json"
             with open(path) as stream:
-                self.assertEqual([], self.validation_messages(json.load(stream), "Phenopacket"), ex)
-            phenopacket = json_loader.load(str(path), target_class=Phenopacket)
+                instance = json.load(stream)
+            # neither the schema nor the Python classes accept them as they are
+            self.assertNotEqual([], self.validation_messages(instance, "Phenopacket"), ex)
+            with self.assertRaisesRegex(ValueError, "must be supplied"):
+                json_loader.load(str(path), target_class=Phenopacket)
+            for pointer, fields in lacking.items():
+                incomplete = instance
+                for key in pointer.strip("/").split("/"):
+                    incomplete = incomplete[int(key) if key.isdigit() else key]
+                for field in fields:
+                    self.assertNotIn(field, incomplete, f"{ex}: {pointer}")
+                    incomplete[field] = MISSING_VALUES[field]
+            # with these fields, they are valid
+            self.assertEqual([], self.validation_messages(instance, "Phenopacket"), ex)
+            phenopacket = json_loader.loads(json.dumps(instance), target_class=Phenopacket)
             self.assertEqual("2.0", phenopacket.metaData.phenopacketSchemaVersion)
 
     def test_maps(self):

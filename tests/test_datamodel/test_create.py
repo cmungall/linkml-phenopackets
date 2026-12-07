@@ -70,9 +70,28 @@ class TestCreate(unittest.TestCase):
             dumped["members"][0]["haplotype"]["members"][0],
         )
 
+    def test_required(self):
+        """An object cannot be created without the fields that are required."""
+        with self.assertRaisesRegex(ValueError, "label must be supplied"):
+            OntologyClass(id="HP:0001945")
+        # an enum is not required: protobuf leaves it out when it has its default value
+        self.assertIsNone(VitalStatus().status)
+
     def test_create(self):
-        r = Resource(id="ex:x", name="y")
-        metadata = MetaData(resources=[])
+        r = Resource(
+            id="hp",
+            name="human phenotype ontology",
+            url="http://purl.obolibrary.org/obo/hp.owl",
+            version="2022-04-15",
+            namespacePrefix="HP",
+            iriPrefix="http://purl.obolibrary.org/obo/HP_",
+        )
+        metadata = MetaData(
+            created="2022-04-17T10:35:00Z",
+            createdBy="biocurator",
+            phenopacketSchemaVersion="2.0",
+            resources=[r],
+        )
         subject = Individual(
             id="ex:P123542", vitalStatus=VitalStatus(status="DECEASED")
         )

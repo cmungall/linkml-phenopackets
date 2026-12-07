@@ -107,6 +107,7 @@ interpretations:
         acmgPathogenicityClassification: PATHOGENIC
         therapeuticActionability: ACTIONABLE
         variationDescriptor:
+          id: variant-id
           variation:
             copyNumber:
               allele:

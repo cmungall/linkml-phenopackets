@@ -49,6 +49,22 @@ They also document how protobuf is translated to LinkML:
     stays in the description as well
 
   The comments of ``google/protobuf/*.proto`` are descriptions as they are.
+
+The second reference is ``documentation.json`` in the same directory: the tables
+of the documentation pages of the release, as read by docutils (see
+``util/doc_inventory.py``). A page describes an element in a section that is
+named after it, with a table of its fields or values. The schema takes from the
+pages what the protobuf files do not say:
+
+* a field is required when its row has a multiplicity of ``1..1`` or ``1..*``, or
+  says ``REQUIRED``. An enum or a boolean is not required: protobuf leaves it out
+  of JSON when it has its default value, and the command line tool of the
+  phenopacket-tools validator writes it back before it checks a file.
+  ``MetaData.resources`` is not required either: that validator does not require it
+* a field is recommended when its row says ``RECOMMENDED``
+* a field or an enum value whose comment leaves the description empty has the
+  description of its row, without the requirement level. A message has the first
+  paragraph of its section. A link in that text is in ``see_also``
 """
 import json
 import re
@@ -112,6 +128,23 @@ KEYWORDS = REQUIREMENT_LEVELS | {
 }
 
 
+# The requirement levels that a row of a documentation table can give
+PAGE_LEVELS = r"\s*\b(?:REQUIRED|RECOMMENDED)\b[.,!]?"
+
+# Rows of the documentation tables that name a field differently from the protobuf file
+PAGE_FIELDS = {
+    ("TherapeuticRegimen", "status"): "regimen_status",
+    ("VariantInterpretation", "variant"): "variation_descriptor",
+}
+
+# The pages give this field a multiplicity of 1..* without calling it REQUIRED, and
+# the validator of phenopacket-tools does not require it
+PAGE_OPTIONAL = {("MetaData", "resources")}
+
+# Sections with a table of fields for which the release has no message
+PAGES_WITHOUT_MESSAGE = {"Exposure", "Pharmaceutical treatment"}
+
+
 def normalize(text):
     """Collapse whitespace, which differs between protoc and the schema."""
     return " ".join((text or "").split())
@@ -136,6 +169,36 @@ def links(text):
 def module_name(proto_file):
     """phenopackets/schema/v2/core/base.proto => base"""
     return proto_file.split("/")[-1].replace(".proto", "")
+
+
+def page_text(table, row):
+    """What a row of a documentation table says about its field or value.
+
+    This is the last column. A csv-table gives a row more cells when the text has a comma.
+    """
+    column = next(i for i, name in enumerate(table["header"]) if name in ("Description", "Definition"))
+    return ", ".join(cell for cell in row["cells"][column:] if cell)
+
+
+def page_description(table, row, has_level=False):
+    """The description that a row gives, with the links in it.
+
+    The requirement level of a field is not a part of it, and a text that only
+    refers to the rest of the page ("see text") is not a description.
+    """
+    text = page_text(table, row)
+    if has_level:
+        text = re.sub(PAGE_LEVELS, "", text).strip()
+    if re.fullmatch(r"see text\.?", text, flags=re.IGNORECASE):
+        return {"text": "", "links": []}
+    return {"text": text, "links": row["links"]}
+
+
+def page_level(table, row):
+    """Whether a row of a table of fields says that the field is required, and recommended."""
+    multiplicity = row["cells"][table["header"].index("Multiplicity")]
+    levels = words(page_text(table, row))
+    return multiplicity.startswith("1..") or "REQUIRED" in levels, "RECOMMENDED" in levels
 
 
 def annotation(element, tag):
@@ -174,6 +237,17 @@ class TestProtobufConformance(unittest.TestCase):
                     class_name = cls.messages[parent]["name"] + class_name
                     parent = cls.messages[parent]["parent"]
             cls.class_names[name] = class_name
+        path = INPUT_PATH / f"phenopacket-schema-{release.group(1)}" / "documentation.json"
+        with open(path) as stream:
+            tables = json.load(stream)["tables"]
+        # the tables of the fields of a message and of the values of an enum, by the
+        # title of their section; the other tables list ontology terms
+        cls.pages = {}
+        for table in tables:
+            if table["header"] and table["header"][0] in ("Field", "Name"):
+                if table["section"] in cls.pages:
+                    raise AssertionError(f"more than one table describes {table['section']}")
+                cls.pages[table["section"]] = table
 
     def assertNoProblems(self, problems):
         self.assertEqual([], problems, "\n" + "\n".join(problems))
@@ -342,7 +416,7 @@ class TestProtobufConformance(unittest.TestCase):
         )
         self.assertNoProblems(problems)
 
-    def check_documentation(self, where, element, comments, problems, is_block=False):
+    def check_documentation(self, where, element, comments, problems, is_block=False, page=None):
         """Compare an element with the comments that protoc attaches to it.
 
         The comment above an element (or else the one behind it) is its
@@ -353,6 +427,9 @@ class TestProtobufConformance(unittest.TestCase):
         The documentation is the description, unless parts of it are in other
         slots. The description and those parts then add up to the documentation:
         nothing is added, and nothing but the keywords is lost.
+
+        When that leaves no description, the description is what the documentation
+        page says about the element (`page`: the text, and the links in it).
         """
         leading = normalize(comments["leading"])
         trailing = normalize(comments["trailing"])
@@ -383,7 +460,23 @@ class TestProtobufConformance(unittest.TestCase):
             for text in [example.value, example.description, *as_dict(example.object or {}).values()]
             if text is not None
         ]
-        parts = [*remarks, *mappings, *element.see_also, *element.aliases, *examples]
+        see_also = list(element.see_also)
+        parts = [*remarks, *mappings, *see_also, *element.aliases, *examples]
+        if page is not None:
+            # the words of the comment that are in no other slot are its description
+            rest = Counter(words(documentation)) - Counter(word for text in parts for word in words(text))
+            if not set(rest) - KEYWORDS:
+                if words(description) != words(page["text"]):
+                    problems.append(f"{where}: description {description!r}, the page says {page['text']!r}")
+                page_links = [link for link in page["links"] if "://" in link]
+                for link in page_links:
+                    if link not in see_also:
+                        problems.append(f"{where}: link {link!r} of the page is not in see_also")
+                # what follows is about the comment, which the description is not taken from
+                description = ""
+                from_page = set(page_links) - links(documentation)
+                see_also = [link for link in see_also if link not in from_page]
+                parts = [*remarks, *mappings, *see_also, *element.aliases, *examples]
         if not parts and not REQUIREMENT_LEVELS & set(words(documentation)):
             if description != documentation:
                 problems.append(f"{where}: description {description!r}, expected {documentation!r}")
@@ -392,7 +485,7 @@ class TestProtobufConformance(unittest.TestCase):
         # nothing is added
         if not in_order(words(description), words(documentation)):
             problems.append(f"{where}: description {description!r} is not taken from {documentation!r}")
-        for link in element.see_also:
+        for link in see_also:
             # the whole link, as it is written: FHIR has #Condition.onset_x_ for onset[x]
             if link not in links(documentation):
                 problems.append(f"{where}: link {link!r} is not in {documentation!r}")
@@ -423,20 +516,87 @@ class TestProtobufConformance(unittest.TestCase):
             if len(exact) > 1 or len(narrow) == 1 or (exact and narrow):
                 problems.append(f"{where}: exact mappings {exact}, narrow mappings {narrow}")
 
+    def page_rows(self, section, kind):
+        """The table of the fields ("Field") or values ("Name") of an element, and its rows by name."""
+        table = self.pages.get(section)
+        if table is None or table["header"][0] != kind:
+            return None, {}
+        return table, {PAGE_FIELDS.get((section, row["cells"][0]), row["cells"][0]): row for row in table["rows"]}
+
+    def test_pages(self):
+        """Every table of fields or values in the documentation is that of a message or an enum."""
+        problems = []
+        messages = {class_name: self.messages[name] for name, class_name in self.class_names.items()}
+        enums = {enum["name"]: enum for enum in self.enums.values()}
+        for section, table in self.pages.items():
+            if section in PAGES_WITHOUT_MESSAGE:
+                if section in messages:
+                    problems.append(f"{section}: is a message of the release")
+                continue
+            if table["header"][0] == "Field":
+                if section not in messages:
+                    problems.append(f"{table['page']}: no message {section}")
+                    continue
+                message = messages[section]
+                # a row is a field, or a oneof, which is a rule
+                known = {f["name"] for f in message["fields"]} | {o["name"] for o in message["oneofs"]}
+            else:
+                if section not in enums:
+                    problems.append(f"{table['page']}: no enum {section}")
+                    continue
+                known = {value["name"] for value in enums[section]["values"]}
+            _, rows = self.page_rows(section, table["header"][0])
+            if set(rows) - known:
+                problems.append(f"{table['page']}: {section} has no {sorted(set(rows) - known)}")
+        # the exceptions are about rows that the tables have
+        for section, name in [*PAGE_FIELDS, *PAGE_OPTIONAL]:
+            table = self.pages.get(section, {"rows": []})
+            row = [row for row in table["rows"] if row["cells"][0] == name]
+            if not row:
+                problems.append(f"{section}.{name}: is not a row of a table of the documentation")
+            elif (section, name) in PAGE_OPTIONAL and not page_level(table, row[0])[0]:
+                problems.append(f"{section}.{name}: the documentation does not require it")
+        problems.extend(
+            f"{section}: has no table in the documentation" for section in PAGES_WITHOUT_MESSAGE - set(self.pages)
+        )
+        self.assertNoProblems(problems)
+
     def test_documentation(self):
-        """Comments in the protobuf files are the documentation of the schema."""
+        """Comments in the protobuf files are the documentation of the schema.
+
+        The documentation pages add the requirement levels, and the descriptions
+        that the comments do not give.
+        """
         problems = []
         for name, message in self.messages.items():
             class_name = self.class_names[name]
             definition = self.classes[class_name]
-            self.check_documentation(class_name, definition, message["comments"], problems, is_block=True)
+            table, rows = self.page_rows(class_name, "Field")
+            introduction = None
+            if table:
+                # the first paragraph of the section of the message
+                introduction = (table["introduction"] or [{"text": "", "links": []}])[0]
+            self.check_documentation(
+                class_name, definition, message["comments"], problems, is_block=True, page=introduction
+            )
             for field in message["fields"]:
                 where = f"{class_name}.{field['json_name']}"
                 slot = self.sv.induced_slot(field["json_name"], class_name)
-                self.check_documentation(where, slot, field["comments"], problems)
+                row = rows.get(field["name"])
+                page = page_description(table, row, has_level=True) if row else None
+                self.check_documentation(where, slot, field["comments"], problems, page=page)
                 documentation = field["comments"]["leading"] or field["comments"]["trailing"]
-                if bool(slot.required) != ("REQUIRED" in documentation):
+                required, recommended = "REQUIRED" in documentation, False
+                if row:
+                    on_page, recommended = page_level(table, row)
+                    # protobuf leaves an enum or a boolean out of JSON when it has its default value
+                    has_default = field["kind"] == "enum" or field["type"] == "bool"
+                    if on_page and not has_default and (class_name, field["name"]) not in PAGE_OPTIONAL:
+                        required = True
+                if bool(slot.required) != required:
                     problems.append(f"{where}: required is {slot.required}")
+                if bool(slot.recommended) != (recommended and not required):
+                    problems.append(f"{where}: recommended is {slot.recommended}")
             rules = {annotation(rule, "oneof"): rule for rule in definition.rules}
             for oneof in message["oneofs"]:
                 where = f"{class_name} oneof {oneof['name']}"
@@ -447,10 +607,13 @@ class TestProtobufConformance(unittest.TestCase):
         for enum in self.enums.values():
             definition = all_enums[enum["name"]]
             self.check_documentation(enum["name"], definition, enum["comments"], problems, is_block=True)
+            table, rows = self.page_rows(enum["name"], "Name")
             for value in enum["values"]:
                 where = f"{enum['name']}.{value['name']}"
                 pv = definition.permissible_values[value["name"]]
-                self.check_documentation(where, pv, value["comments"], problems)
+                row = rows.get(value["name"])
+                page = page_description(table, row) if row else None
+                self.check_documentation(where, pv, value["comments"], problems, page=page)
         self.assertNoProblems(problems)
 
     def test_examples(self):
