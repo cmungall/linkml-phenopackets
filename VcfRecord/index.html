@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-vcfrecord">Class: VcfRecord</h1>
+<p><em>This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/VcfRecord">phenopackets:VcfRecord</a></p>
 <div class="mermaid">erDiagram
@@ -287,56 +293,56 @@ VcfRecord {
 <tbody>
 <tr>
 <td><a href="../alt/">alt</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>Alternate base.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../chrom/">chrom</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>Chromosome or contig identifier.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../filter/">filter</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>Filter status: PASS if this position has passed all filters.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../genomeAssembly/">genomeAssembly</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>Identifier for the genome assembly used to call the allele.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>Identifier: Semicolon-separated list of unique identifiers where available. If this is a dbSNP variant thers number(s) should be used.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../info/">info</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>Additional information: Semicolon-separated series of additional information fields</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../pos/">pos</a></td>
-<td>0..1 <br/> <a href="../Integer/">Integer</a></td>
-<td></td>
+<td>1 <br/> <a href="../Integer/">Integer</a></td>
+<td>The reference position, with the 1st base having position 1.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../qual/">qual</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>Quality: Phred-scaled quality score for the assertion made in ALT.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../ref/">ref</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>Reference base.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -360,6 +366,10 @@ VcfRecord {
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://samtools.github.io/hts-specs/VCFv4.3.pdf">https://samtools.github.io/hts-specs/VCFv4.3.pdf</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -389,8 +399,13 @@ VcfRecord {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: VcfRecord
-description: ''
+description: This element is used to describe variants using the Variant Call Format,
+  which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based
+  variant calling. It is an appropriate option to use for variants reported according
+  to their chromosomal location as derived from a VCF file.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://samtools.github.io/hts-specs/VCFv4.3.pdf
 attributes:
   alt:
     name: alt
@@ -398,31 +413,33 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: Alternate base.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VcfRecord
     range: string
+    required: true
   chrom:
     name: chrom
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Chromosome or contig identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VcfRecord
     range: string
+    required: true
   filter:
     name: filter
     annotations:
       rank:
         tag: rank
         value: 8
-    description: ''
+    description: 'Filter status: PASS if this position has passed all filters.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -434,12 +451,13 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: Identifier for the genome assembly used to call the allele.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VcfRecord
     range: string
+    required: true
   id:
     name: id
     annotations:
@@ -449,7 +467,8 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: 'Identifier: Semicolon-separated list of unique identifiers where
+      available. If this is a dbSNP variant thers number(s) should be used.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - Cohort
@@ -470,7 +489,8 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: 'Additional information: Semicolon-separated series of additional
+      information fields'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -482,19 +502,20 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: The reference position, with the 1st base having position 1.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VcfRecord
     range: integer
+    required: true
   qual:
     name: qual
     annotations:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: 'Quality: Phred-scaled quality score for the assertion made in ALT.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -506,20 +527,26 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: Reference base.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VcfRecord
     range: string
+    required: true
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: VcfRecord
-description: ''
+description: This element is used to describe variants using the Variant Call Format,
+  which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based
+  variant calling. It is an appropriate option to use for variants reported according
+  to their chromosomal location as derived from a VCF file.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://samtools.github.io/hts-specs/VCFv4.3.pdf
 attributes:
   alt:
     name: alt
@@ -527,33 +554,35 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: Alternate base.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
     domain_of:
     - VcfRecord
     range: string
+    required: true
   chrom:
     name: chrom
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Chromosome or contig identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
     domain_of:
     - VcfRecord
     range: string
+    required: true
   filter:
     name: filter
     annotations:
       rank:
         tag: rank
         value: 8
-    description: ''
+    description: 'Filter status: PASS if this position has passed all filters.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
@@ -566,13 +595,14 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: Identifier for the genome assembly used to call the allele.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
     domain_of:
     - VcfRecord
     range: string
+    required: true
   id:
     name: id
     annotations:
@@ -582,7 +612,8 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: 'Identifier: Semicolon-separated list of unique identifiers where
+      available. If this is a dbSNP variant thers number(s) should be used.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: VcfRecord
     domain_of:
@@ -604,7 +635,8 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: 'Additional information: Semicolon-separated series of additional
+      information fields'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
@@ -617,20 +649,21 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: The reference position, with the 1st base having position 1.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
     domain_of:
     - VcfRecord
     range: integer
+    required: true
   qual:
     name: qual
     annotations:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: 'Quality: Phred-scaled quality score for the assertion made in ALT.'
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
@@ -643,13 +676,14 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: Reference base.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VcfRecord
     domain_of:
     - VcfRecord
     range: string
+    required: true
 
 </code></pre>
 </details>

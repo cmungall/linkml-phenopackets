@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../VariationDescriptor/">VariationDescriptor</a></td>
-<td></td>
+<td>Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation of variation concepts provided by VRS.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -525,11 +532,26 @@
 <td><a href="../VariationDescriptor/">VariationDescriptor</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recommended</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -599,6 +621,7 @@ owner: VariationDescriptor
 domain_of:
 - VariationDescriptor
 range: OntologyClass
+recommended: true
 inlined: true
 
 </code></pre>

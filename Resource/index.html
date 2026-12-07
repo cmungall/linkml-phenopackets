@@ -290,37 +290,37 @@ Resource {
 <tbody>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../iriPrefix/">iriPrefix</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../name/">name</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>e.g. The Human Phenotype Ontology for OBO Ontologies, the value of this string SHOULD be the same as the title field on http://obofoundry.org however, this field is purely for information purposes and software should not encode any assumptions</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../namespacePrefix/">namespacePrefix</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../url/">url</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>For OBO ontologies, this should always be the PURL</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../version/">version</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>for OBO ontologies, this should be the versionIRI</td>
 <td>direct</td>
 </tr>
@@ -423,6 +423,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   iriPrefix:
     name: iriPrefix
     annotations:
@@ -443,6 +444,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   name:
     name: name
     annotations:
@@ -458,6 +460,7 @@ attributes:
     - Extension
     - Resource
     range: string
+    required: true
   namespacePrefix:
     name: namespacePrefix
     annotations:
@@ -476,6 +479,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   url:
     name: url
     annotations:
@@ -491,6 +495,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   version:
     name: version
     annotations:
@@ -503,6 +508,7 @@ attributes:
     - Expression
     - Resource
     range: string
+    required: true
 
 </code></pre>
 </details>
@@ -551,6 +557,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   iriPrefix:
     name: iriPrefix
     annotations:
@@ -572,6 +579,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   name:
     name: name
     annotations:
@@ -588,6 +596,7 @@ attributes:
     - Extension
     - Resource
     range: string
+    required: true
   namespacePrefix:
     name: namespacePrefix
     annotations:
@@ -607,6 +616,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   url:
     name: url
     annotations:
@@ -623,6 +633,7 @@ attributes:
     domain_of:
     - Resource
     range: string
+    required: true
   version:
     name: version
     annotations:
@@ -636,6 +647,7 @@ attributes:
     - Expression
     - Resource
     range: string
+    required: true
 
 </code></pre>
 </details>

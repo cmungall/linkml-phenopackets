@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../MetaData/">MetaData</a></td>
-<td></td>
+<td>This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -525,11 +532,26 @@
 <td><a href="../MetaData/">MetaData</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -598,6 +620,7 @@ owner: MetaData
 domain_of:
 - MetaData
 range: string
+required: true
 
 </code></pre>
 

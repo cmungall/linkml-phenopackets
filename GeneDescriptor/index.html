@@ -260,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-genedescriptor">Class: GeneDescriptor</h1>
+<p><em>This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene Descriptors can be used to transmit the information that the gene is thought to play a causative role in the disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy reasons or because it is unknown.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/GeneDescriptor">phenopackets:GeneDescriptor</a></p>
 <div class="mermaid">erDiagram
@@ -307,13 +308,13 @@ GeneDescriptor {
 </tr>
 <tr>
 <td><a href="../symbol/">symbol</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>The primary gene symbol. Takes the place of the label field in a generic descriptor</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../valueId/">valueId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor</td>
 <td>direct</td>
 </tr>
@@ -383,7 +384,11 @@ GeneDescriptor {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: GeneDescriptor
-description: ''
+description: This element represents an identifier for a gene, using the Gene Descriptor
+  from the VRSATILE Framework. Gene Descriptors can be used to transmit the information
+  that the gene is thought to play a causative role in the disease phenotypes being
+  described in cases where the exact variant cannot be transmitted, either for privacy
+  reasons or because it is unknown.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor
@@ -446,6 +451,7 @@ attributes:
     domain_of:
     - GeneDescriptor
     range: string
+    required: true
   valueId:
     name: valueId
     annotations:
@@ -463,6 +469,7 @@ attributes:
     domain_of:
     - GeneDescriptor
     range: string
+    required: true
   xrefs:
     name: xrefs
     annotations:
@@ -483,7 +490,11 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: GeneDescriptor
-description: ''
+description: This element represents an identifier for a gene, using the Gene Descriptor
+  from the VRSATILE Framework. Gene Descriptors can be used to transmit the information
+  that the gene is thought to play a causative role in the disease phenotypes being
+  described in cases where the exact variant cannot be transmitted, either for privacy
+  reasons or because it is unknown.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor
@@ -550,6 +561,7 @@ attributes:
     domain_of:
     - GeneDescriptor
     range: string
+    required: true
   valueId:
     name: valueId
     annotations:
@@ -568,6 +580,7 @@ attributes:
     domain_of:
     - GeneDescriptor
     range: string
+    required: true
   xrefs:
     name: xrefs
     annotations:

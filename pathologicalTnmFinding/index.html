@@ -492,6 +492,7 @@
 
 
 <h1 id="slot-pathologicaltnmfinding">Slot: pathologicalTnmFinding</h1>
+<p><em>Pathological TNM findings, if applicable.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/pathologicalTnmFinding">phenopackets:pathologicalTnmFinding</a></p>
 <!-- no inheritance hierarchy -->
@@ -544,6 +545,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Recommended</td>
+<td>Yes</td>
+</tr>
 <tr>
 <td>Multivalued</td>
 <td>Yes</td>
@@ -616,7 +621,7 @@ annotations:
   rank:
     tag: rank
     value: 15
-description: ''
+description: Pathological TNM findings, if applicable.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 narrow_mappings:
 - ARGO:specimen.pathological_t_category
@@ -627,6 +632,7 @@ owner: Biosample
 domain_of:
 - Biosample
 range: OntologyClass
+recommended: true
 multivalued: true
 inlined: true
 inlined_as_list: true

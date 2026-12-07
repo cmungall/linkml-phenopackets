@@ -274,11 +274,11 @@ TypedQuantity {
 
 }
 
-Quantity ||--|o OntologyClass : "unit"
 Quantity ||--|o ReferenceRange : "referenceRange"
-ReferenceRange ||--|o OntologyClass : "unit"
-TypedQuantity ||--|o OntologyClass : "type"
-TypedQuantity ||--|o Quantity : "quantity"
+Quantity ||--|| OntologyClass : "unit"
+ReferenceRange ||--|| OntologyClass : "unit"
+TypedQuantity ||--|| OntologyClass : "type"
+TypedQuantity ||--|| Quantity : "quantity"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -295,13 +295,13 @@ TypedQuantity ||--|o Quantity : "quantity"
 <tbody>
 <tr>
 <td><a href="../quantity/">quantity</a></td>
-<td>0..1 <br/> <a href="../Quantity/">Quantity</a></td>
+<td>1 <br/> <a href="../Quantity/">Quantity</a></td>
 <td>e.g. mm Hg</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../type/">type</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>e.g. diastolic, systolic</td>
 <td>direct</td>
 </tr>
@@ -373,6 +373,7 @@ attributes:
     - Value
     - DoseInterval
     range: Quantity
+    required: true
   type:
     name: type
     annotations:
@@ -386,6 +387,7 @@ attributes:
     - TypedQuantity
     - PhenotypicFeature
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>
@@ -412,6 +414,7 @@ attributes:
     - Value
     - DoseInterval
     range: Quantity
+    required: true
   type:
     name: type
     annotations:
@@ -426,6 +429,7 @@ attributes:
     - TypedQuantity
     - PhenotypicFeature
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>

@@ -305,7 +305,7 @@ VariationDescriptor {
 
 GenomicInterpretation ||--|o GeneDescriptor : "gene"
 GenomicInterpretation ||--|o VariantInterpretation : "variantInterpretation"
-VariantInterpretation ||--|o VariationDescriptor : "variationDescriptor"
+VariantInterpretation ||--|| VariationDescriptor : "variationDescriptor"
 VariationDescriptor ||--|o GeneDescriptor : "geneContext"
 VariationDescriptor ||--|o OntologyClass : "allelicState, structuralType"
 VariationDescriptor ||--|o Variation : "variation"
@@ -335,12 +335,12 @@ VariationDescriptor ||--}o Extension : "extensions"
 <tr>
 <td><a href="../interpretationStatus/">interpretationStatus</a></td>
 <td>0..1 <br/> <a href="../InterpretationStatus/">InterpretationStatus</a></td>
-<td></td>
+<td>status of the interpretation.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../subjectOrBiosampleId/">subjectOrBiosampleId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>identifier for the subject of the interpretation. This MUST be the individual id or a biosample id of the enclosing phenopacket.</td>
 <td>direct</td>
 </tr>
@@ -450,7 +450,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: status of the interpretation.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -469,6 +469,7 @@ attributes:
     domain_of:
     - GenomicInterpretation
     range: string
+    required: true
   variantInterpretation:
     name: variantInterpretation
     annotations:
@@ -532,7 +533,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: status of the interpretation.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: GenomicInterpretation
@@ -553,6 +554,7 @@ attributes:
     domain_of:
     - GenomicInterpretation
     range: string
+    required: true
   variantInterpretation:
     name: variantInterpretation
     annotations:

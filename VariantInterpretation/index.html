@@ -307,7 +307,7 @@ VcfRecord {
     string ref  
 }
 
-VariantInterpretation ||--|o VariationDescriptor : "variationDescriptor"
+VariantInterpretation ||--|| VariationDescriptor : "variationDescriptor"
 Variation ||--|o Allele : "allele"
 Variation ||--|o CopyNumber : "copyNumber"
 Variation ||--|o Haplotype : "haplotype"
@@ -336,19 +336,19 @@ VariationDescriptor ||--}o Extension : "extensions"
 <tr>
 <td><a href="../acmgPathogenicityClassification/">acmgPathogenicityClassification</a></td>
 <td>0..1 <br/> <a href="../AcmgPathogenicityClassification/">AcmgPathogenicityClassification</a></td>
-<td></td>
+<td>one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../therapeuticActionability/">therapeuticActionability</a></td>
 <td>0..1 <br/> <a href="../TherapeuticActionability/">TherapeuticActionability</a></td>
-<td></td>
+<td>The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../variationDescriptor/">variationDescriptor</a></td>
-<td>0..1 <br/> <a href="../VariationDescriptor/">VariationDescriptor</a></td>
-<td></td>
+<td>1 <br/> <a href="../VariationDescriptor/">VariationDescriptor</a></td>
+<td>a genetic/genomic variant</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -410,7 +410,8 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The
+      default is NOT_PROVIDED
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -422,7 +423,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -434,12 +435,13 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: a genetic/genomic variant
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - VariantInterpretation
     range: VariationDescriptor
+    required: true
 
 </code></pre>
 </details>
@@ -455,7 +457,8 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The
+      default is NOT_PROVIDED
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VariantInterpretation
@@ -468,7 +471,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VariantInterpretation
@@ -481,13 +484,14 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: a genetic/genomic variant
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VariantInterpretation
     domain_of:
     - VariantInterpretation
     range: VariationDescriptor
+    required: true
 
 </code></pre>
 </details>

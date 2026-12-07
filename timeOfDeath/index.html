@@ -485,6 +485,7 @@
 
 
 <h1 id="slot-timeofdeath">Slot: timeOfDeath</h1>
+<p><em>Should be left blank if patient not known to be deceased</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/timeOfDeath">phenopackets:timeOfDeath</a></p>
 <!-- no inheritance hierarchy -->
@@ -500,7 +501,7 @@
 <tbody>
 <tr>
 <td><a href="../VitalStatus/">VitalStatus</a></td>
-<td></td>
+<td>This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -590,7 +591,7 @@ annotations:
   rank:
     tag: rank
     value: 2
-description: ''
+description: Should be left blank if patient not known to be deceased
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: VitalStatus

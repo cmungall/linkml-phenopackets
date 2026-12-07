@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -485,6 +492,7 @@
 
 
 <h1 id="slot-maternalid">Slot: maternalId</h1>
+<p><em>application specific identifier.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/maternalId">phenopackets:maternalId</a></p>
 <!-- no inheritance hierarchy -->
@@ -500,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Person/">Person</a></td>
-<td></td>
+<td>The <code>Person</code> class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -524,11 +532,26 @@
 <td><a href="../Person/">Person</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -590,13 +613,14 @@ annotations:
   rank:
     tag: rank
     value: 4
-description: ''
+description: application specific identifier.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Person
 domain_of:
 - Person
 range: string
+required: true
 
 </code></pre>
 

@@ -473,17 +473,17 @@
 <tr>
 <td>UNKNOWN_ACTIONABILITY</td>
 <td>None</td>
-<td></td>
+<td>There is not enough information at this time to support any therapeutic actionability for this variant</td>
 </tr>
 <tr>
 <td>NOT_ACTIONABLE</td>
 <td>None</td>
-<td></td>
+<td>This variant has no therapeutic actionability.</td>
 </tr>
 <tr>
 <td>ACTIONABLE</td>
 <td>None</td>
-<td></td>
+<td>This variant is known to be therapeutically actionable.</td>
 </tr>
 </tbody>
 </table>
@@ -498,7 +498,7 @@
 <tbody>
 <tr>
 <td><a href="../therapeuticActionability/">therapeuticActionability</a></td>
-<td></td>
+<td>The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY</td>
 </tr>
 </tbody>
 </table>
@@ -517,21 +517,22 @@ rank: 1000
 permissible_values:
   UNKNOWN_ACTIONABILITY:
     text: UNKNOWN_ACTIONABILITY
-    description: ''
+    description: There is not enough information at this time to support any therapeutic
+      actionability for this variant
     annotations:
       rank:
         tag: rank
         value: 0
   NOT_ACTIONABLE:
     text: NOT_ACTIONABLE
-    description: ''
+    description: This variant has no therapeutic actionability.
     annotations:
       rank:
         tag: rank
         value: 1
   ACTIONABLE:
     text: ACTIONABLE
-    description: ''
+    description: This variant is known to be therapeutically actionable.
     annotations:
       rank:
         tag: rank

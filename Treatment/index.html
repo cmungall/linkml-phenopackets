@@ -277,13 +277,14 @@ Treatment {
     DrugType drugType  
 }
 
-DoseInterval ||--|o OntologyClass : "scheduleFrequency"
-DoseInterval ||--|o Quantity : "quantity"
-DoseInterval ||--|o TimeInterval : "interval"
-Quantity ||--|o OntologyClass : "unit"
+DoseInterval ||--|| OntologyClass : "scheduleFrequency"
+DoseInterval ||--|| Quantity : "quantity"
+DoseInterval ||--|| TimeInterval : "interval"
 Quantity ||--|o ReferenceRange : "referenceRange"
-Treatment ||--|o OntologyClass : "agent, routeOfAdministration"
+Quantity ||--|| OntologyClass : "unit"
+Treatment ||--|o OntologyClass : "routeOfAdministration"
 Treatment ||--|o Quantity : "cumulativeDose"
+Treatment ||--|| OntologyClass : "agent"
 Treatment ||--}o DoseInterval : "doseIntervals"
 
 </div>
@@ -301,31 +302,31 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tbody>
 <tr>
 <td><a href="../agent/">agent</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>for instance, DrugCentral, RxNorm Drugbank concept</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../cumulativeDose/">cumulativeDose</a></td>
 <td>0..1 <br/> <a href="../Quantity/">Quantity</a></td>
-<td></td>
+<td>The cumulative dose administered during the period of the treatment.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../doseIntervals/">doseIntervals</a></td>
-<td>* <br/> <a href="../DoseInterval/">DoseInterval</a></td>
-<td></td>
+<td>* <em>recommended</em> <br/> <a href="../DoseInterval/">DoseInterval</a></td>
+<td>dosages.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../drugType/">drugType</a></td>
 <td>0..1 <br/> <a href="../DrugType/">DrugType</a></td>
-<td></td>
+<td>Context of the drug administration</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../routeOfAdministration/">routeOfAdministration</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>For instance, NCIT subhierarchy: Route of Administration (Code C38114)</td>
 <td>direct</td>
 </tr>
@@ -394,6 +395,7 @@ attributes:
     domain_of:
     - Treatment
     range: OntologyClass
+    required: true
     inlined: true
   cumulativeDose:
     name: cumulativeDose
@@ -401,7 +403,7 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: The cumulative dose administered during the period of the treatment.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:chemotherapy.cumulative_drug_dosage
@@ -415,12 +417,13 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: dosages.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Treatment
     range: DoseInterval
+    recommended: true
     multivalued: true
     inlined_as_list: true
   drugType:
@@ -429,7 +432,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Context of the drug administration
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -447,6 +450,7 @@ attributes:
     domain_of:
     - Treatment
     range: OntologyClass
+    recommended: true
     inlined: true
 
 </code></pre>
@@ -470,6 +474,7 @@ attributes:
     domain_of:
     - Treatment
     range: OntologyClass
+    required: true
     inlined: true
   cumulativeDose:
     name: cumulativeDose
@@ -477,7 +482,7 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: The cumulative dose administered during the period of the treatment.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:chemotherapy.cumulative_drug_dosage
@@ -492,13 +497,14 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: dosages.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Treatment
     domain_of:
     - Treatment
     range: DoseInterval
+    recommended: true
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -508,7 +514,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Context of the drug administration
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Treatment
@@ -528,6 +534,7 @@ attributes:
     domain_of:
     - Treatment
     range: OntologyClass
+    recommended: true
     inlined: true
 
 </code></pre>

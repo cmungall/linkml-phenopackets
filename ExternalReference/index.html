@@ -260,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-externalreference">Class: ExternalReference</h1>
+<p><em>This element encodes information about an external reference. One typical use case for this elements is to provide a reference to a published article by showing its PubMed identifier as a part of an Evidence element.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/ExternalReference">phenopackets:ExternalReference</a></p>
 <div class="mermaid">erDiagram
@@ -292,13 +293,13 @@ ExternalReference {
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../String/">String</a></td>
 <td>e.g. ISBN, PMID:123456, DOI:...,</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../reference/">reference</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../String/">String</a></td>
 <td>A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the <code>id</code> field</td>
 <td>direct</td>
 </tr>
@@ -372,7 +373,9 @@ ExternalReference {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: ExternalReference
-description: ''
+description: This element encodes information about an external reference. One typical
+  use case for this elements is to provide a reference to a published article by showing
+  its PubMed identifier as a part of an Evidence element.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/references.html
@@ -424,6 +427,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    recommended: true
   reference:
     name: reference
     annotations:
@@ -439,13 +443,16 @@ attributes:
     - Evidence
     - ExternalReference
     range: string
+    recommended: true
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: ExternalReference
-description: ''
+description: This element encodes information about an external reference. One typical
+  use case for this elements is to provide a reference to a published article by showing
+  its PubMed identifier as a part of an Evidence element.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/references.html
@@ -499,6 +506,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    recommended: true
   reference:
     name: reference
     annotations:
@@ -515,6 +523,7 @@ attributes:
     - Evidence
     - ExternalReference
     range: string
+    recommended: true
 
 </code></pre>
 </details>

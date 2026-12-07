@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -485,6 +492,7 @@
 
 
 <h1 id="slot-low">Slot: low</h1>
+<p><em>lower range of normal.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/low">phenopackets:low</a></p>
 <!-- no inheritance hierarchy -->
@@ -500,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../ReferenceRange/">ReferenceRange</a></td>
-<td></td>
+<td>This elements is provided to support the Measurement element, which can be used to report a numerical value such as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000 platelets per microliter.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -524,11 +532,26 @@
 <td><a href="../ReferenceRange/">ReferenceRange</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -590,13 +613,14 @@ annotations:
   rank:
     tag: rank
     value: 2
-description: ''
+description: lower range of normal.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: ReferenceRange
 domain_of:
 - ReferenceRange
 range: double
+required: true
 
 </code></pre>
 

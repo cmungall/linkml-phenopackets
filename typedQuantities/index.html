@@ -508,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../ComplexValue/">ComplexValue</a></td>
-<td></td>
+<td>This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -545,6 +545,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
 <tr>
 <td>Multivalued</td>
 <td>Yes</td>
@@ -621,6 +625,7 @@ owner: ComplexValue
 domain_of:
 - ComplexValue
 range: TypedQuantity
+required: true
 multivalued: true
 inlined: true
 inlined_as_list: true

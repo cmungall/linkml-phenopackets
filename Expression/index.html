@@ -260,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-expression">Class: Expression</h1>
+<p><em>The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for representing an object. Common examples of expressions for the description of molecular variation include the HGVS and ISCN nomenclatures.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Expression">phenopackets:Expression</a></p>
 <div class="mermaid">erDiagram
@@ -286,20 +287,20 @@ Expression {
 <tbody>
 <tr>
 <td><a href="../syntax/">syntax</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>A name for the expression syntax.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../value/">value</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>The concept expression as a string.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../version/">version</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>An optional version of the expression syntax.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -356,7 +357,9 @@ Expression {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Expression
-description: ''
+description: The Expression class is designed to enable descriptions based on a specified
+  nomenclature or syntax for representing an object. Common examples of expressions
+  for the description of molecular variation include the HGVS and ISCN nomenclatures.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression
@@ -367,19 +370,20 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: A name for the expression syntax.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Expression
     range: string
+    required: true
   value:
     name: value
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The concept expression as a string.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - DictionaryEntry
@@ -391,13 +395,14 @@ attributes:
     - Expression
     - Extension
     range: string
+    required: true
   version:
     name: version
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: An optional version of the expression syntax.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -410,7 +415,9 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Expression
-description: ''
+description: The Expression class is designed to enable descriptions based on a specified
+  nomenclature or syntax for representing an object. Common examples of expressions
+  for the description of molecular variation include the HGVS and ISCN nomenclatures.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression
@@ -421,20 +428,21 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: A name for the expression syntax.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Expression
     domain_of:
     - Expression
     range: string
+    required: true
   value:
     name: value
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The concept expression as a string.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Expression
     domain_of:
@@ -447,13 +455,14 @@ attributes:
     - Expression
     - Extension
     range: string
+    required: true
   version:
     name: version
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: An optional version of the expression syntax.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Expression

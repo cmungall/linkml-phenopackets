@@ -473,27 +473,27 @@
 <tr>
 <td>UNKNOWN_STATUS</td>
 <td>None</td>
-<td></td>
+<td>No information is available about the status</td>
 </tr>
 <tr>
 <td>REJECTED</td>
 <td>None</td>
-<td></td>
+<td>The variant or gene reported here is interpreted <em>not</em> to be related to the diagnosis</td>
 </tr>
 <tr>
 <td>CANDIDATE</td>
 <td>None</td>
-<td></td>
+<td>The variant or gene reported here is interpreted to <em>possibly</em> be related to the diagnosis</td>
 </tr>
 <tr>
 <td>CONTRIBUTORY</td>
 <td>None</td>
-<td></td>
+<td>The variant or gene reported here is interpreted to be related to the diagnosis</td>
 </tr>
 <tr>
 <td>CAUSATIVE</td>
 <td>None</td>
-<td></td>
+<td>The variant or gene reported here is interpreted to be causative of the diagnosis</td>
 </tr>
 </tbody>
 </table>
@@ -508,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../interpretationStatus/">interpretationStatus</a></td>
-<td></td>
+<td>status of the interpretation.</td>
 </tr>
 </tbody>
 </table>
@@ -527,35 +527,39 @@ rank: 1000
 permissible_values:
   UNKNOWN_STATUS:
     text: UNKNOWN_STATUS
-    description: ''
+    description: No information is available about the status
     annotations:
       rank:
         tag: rank
         value: 0
   REJECTED:
     text: REJECTED
-    description: ''
+    description: The variant or gene reported here is interpreted *not* to be related
+      to the diagnosis
     annotations:
       rank:
         tag: rank
         value: 1
   CANDIDATE:
     text: CANDIDATE
-    description: ''
+    description: The variant or gene reported here is interpreted to *possibly* be
+      related to the diagnosis
     annotations:
       rank:
         tag: rank
         value: 2
   CONTRIBUTORY:
     text: CONTRIBUTORY
-    description: ''
+    description: The variant or gene reported here is interpreted to be related to
+      the diagnosis
     annotations:
       rank:
         tag: rank
         value: 3
   CAUSATIVE:
     text: CAUSATIVE
-    description: ''
+    description: The variant or gene reported here is interpreted to be causative
+      of the diagnosis
     annotations:
       rank:
         tag: rank

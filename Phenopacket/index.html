@@ -373,24 +373,25 @@ Biosample ||--}o File : "files"
 Biosample ||--}o Measurement : "measurements"
 Biosample ||--}o OntologyClass : "diagnosticMarkers, pathologicalTnmFinding"
 Biosample ||--}o PhenotypicFeature : "phenotypicFeatures"
-ComplexValue ||--}o TypedQuantity : "typedQuantities"
-Diagnosis ||--|o OntologyClass : "disease"
+ComplexValue ||--}| TypedQuantity : "typedQuantities"
+Diagnosis ||--|| OntologyClass : "disease"
 Diagnosis ||--}o GenomicInterpretation : "genomicInterpretations"
-Disease ||--|o OntologyClass : "laterality, primarySite, term"
+Disease ||--|o OntologyClass : "laterality, primarySite"
 Disease ||--|o TimeElement : "onset, resolution"
+Disease ||--|| OntologyClass : "term"
 Disease ||--}o OntologyClass : "clinicalTnmFinding, diseaseStage"
 Evidence ||--|o ExternalReference : "reference"
-Evidence ||--|o OntologyClass : "evidenceCode"
+Evidence ||--|| OntologyClass : "evidenceCode"
 File ||--}o DictionaryEntry : "fileAttributes, individualToFileIdentifiers"
 Individual ||--|o OntologyClass : "gender, taxonomy"
 Individual ||--|o TimeElement : "timeAtLastEncounter"
 Individual ||--|o VitalStatus : "vitalStatus"
 Interpretation ||--|o Diagnosis : "diagnosis"
 Measurement ||--|o ComplexValue : "complexValue"
-Measurement ||--|o OntologyClass : "assay"
 Measurement ||--|o Procedure : "procedure"
 Measurement ||--|o TimeElement : "timeObserved"
 Measurement ||--|o Value : "value"
+Measurement ||--|| OntologyClass : "assay"
 MedicalAction ||--|o OntologyClass : "responseToTreatment, treatmentIntent, treatmentTarget, treatmentTerminationReason"
 MedicalAction ||--|o Procedure : "procedure"
 MedicalAction ||--|o RadiationTherapy : "radiationTherapy"
@@ -409,12 +410,14 @@ Phenopacket ||--}o Interpretation : "interpretations"
 Phenopacket ||--}o Measurement : "measurements"
 Phenopacket ||--}o MedicalAction : "medicalActions"
 Phenopacket ||--}o PhenotypicFeature : "phenotypicFeatures"
-PhenotypicFeature ||--|o OntologyClass : "severity, type"
+PhenotypicFeature ||--|o OntologyClass : "severity"
 PhenotypicFeature ||--|o TimeElement : "onset, resolution"
+PhenotypicFeature ||--|| OntologyClass : "type"
 PhenotypicFeature ||--}o Evidence : "evidence"
 PhenotypicFeature ||--}o OntologyClass : "modifiers"
-Procedure ||--|o OntologyClass : "bodySite, code"
+Procedure ||--|o OntologyClass : "bodySite"
 Procedure ||--|o TimeElement : "performed"
+Procedure ||--|| OntologyClass : "code"
 RadiationTherapy ||--|| OntologyClass : "bodySite, modality"
 TherapeuticRegimen ||--|o ExternalReference : "externalReference"
 TherapeuticRegimen ||--|o OntologyClass : "ontologyClass"
@@ -424,8 +427,9 @@ TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
 TimeElement ||--|o OntologyClass : "ontologyClass"
 TimeElement ||--|o TimeInterval : "interval"
-Treatment ||--|o OntologyClass : "agent, routeOfAdministration"
+Treatment ||--|o OntologyClass : "routeOfAdministration"
 Treatment ||--|o Quantity : "cumulativeDose"
+Treatment ||--|| OntologyClass : "agent"
 Treatment ||--}o DoseInterval : "doseIntervals"
 Value ||--|o OntologyClass : "ontologyClass"
 Value ||--|o Quantity : "quantity"
@@ -480,14 +484,14 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>An identifier specific for this phenopacket.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../interpretations/">interpretations</a></td>
 <td>* <br/> <a href="../Interpretation/">Interpretation</a></td>
-<td></td>
+<td>Interpretations related to this phenopacket</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -499,7 +503,7 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../medicalActions/">medicalActions</a></td>
 <td>* <br/> <a href="../MedicalAction/">MedicalAction</a></td>
-<td></td>
+<td>Medical actions performed</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -510,13 +514,13 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 </tr>
 <tr>
 <td><a href="../phenotypicFeatures/">phenotypicFeatures</a></td>
-<td>* <br/> <a href="../PhenotypicFeature/">PhenotypicFeature</a></td>
+<td>* <em>recommended</em> <br/> <a href="../PhenotypicFeature/">PhenotypicFeature</a></td>
 <td>Phenotypic features relating to the subject of the phenopacket</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../subject/">subject</a></td>
-<td>0..1 <br/> <a href="../Individual/">Individual</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../Individual/">Individual</a></td>
 <td>The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient</td>
 <td>direct</td>
 </tr>
@@ -660,13 +664,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   interpretations:
     name: interpretations
     annotations:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: Interpretations related to this phenopacket
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -695,7 +700,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: Medical actions performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -732,6 +737,7 @@ attributes:
     - Phenopacket
     - Biosample
     range: PhenotypicFeature
+    recommended: true
     multivalued: true
     inlined_as_list: true
   subject:
@@ -747,6 +753,7 @@ attributes:
     domain_of:
     - Phenopacket
     range: Individual
+    recommended: true
     inlined: true
 tree_root: true
 
@@ -840,13 +847,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   interpretations:
     name: interpretations
     annotations:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: Interpretations related to this phenopacket
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Phenopacket
@@ -879,7 +887,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: Medical actions performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Phenopacket
@@ -920,6 +928,7 @@ attributes:
     - Phenopacket
     - Biosample
     range: PhenotypicFeature
+    recommended: true
     multivalued: true
     inlined: true
     inlined_as_list: true
@@ -937,6 +946,7 @@ attributes:
     domain_of:
     - Phenopacket
     range: Individual
+    recommended: true
     inlined: true
 tree_root: true
 

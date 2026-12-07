@@ -312,19 +312,20 @@ Treatment {
     DrugType drugType  
 }
 
-DoseInterval ||--|o OntologyClass : "scheduleFrequency"
-DoseInterval ||--|o Quantity : "quantity"
-DoseInterval ||--|o TimeInterval : "interval"
+DoseInterval ||--|| OntologyClass : "scheduleFrequency"
+DoseInterval ||--|| Quantity : "quantity"
+DoseInterval ||--|| TimeInterval : "interval"
 MedicalAction ||--|o OntologyClass : "responseToTreatment, treatmentIntent, treatmentTarget, treatmentTerminationReason"
 MedicalAction ||--|o Procedure : "procedure"
 MedicalAction ||--|o RadiationTherapy : "radiationTherapy"
 MedicalAction ||--|o TherapeuticRegimen : "therapeuticRegimen"
 MedicalAction ||--|o Treatment : "treatment"
 MedicalAction ||--}o OntologyClass : "adverseEvents"
-Procedure ||--|o OntologyClass : "bodySite, code"
+Procedure ||--|o OntologyClass : "bodySite"
 Procedure ||--|o TimeElement : "performed"
-Quantity ||--|o OntologyClass : "unit"
+Procedure ||--|| OntologyClass : "code"
 Quantity ||--|o ReferenceRange : "referenceRange"
+Quantity ||--|| OntologyClass : "unit"
 RadiationTherapy ||--|| OntologyClass : "bodySite, modality"
 TherapeuticRegimen ||--|o ExternalReference : "externalReference"
 TherapeuticRegimen ||--|o OntologyClass : "ontologyClass"
@@ -334,8 +335,9 @@ TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
 TimeElement ||--|o OntologyClass : "ontologyClass"
 TimeElement ||--|o TimeInterval : "interval"
-Treatment ||--|o OntologyClass : "agent, routeOfAdministration"
+Treatment ||--|o OntologyClass : "routeOfAdministration"
 Treatment ||--|o Quantity : "cumulativeDose"
+Treatment ||--|| OntologyClass : "agent"
 Treatment ||--}o DoseInterval : "doseIntervals"
 
 </div>
@@ -354,7 +356,7 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../adverseEvents/">adverseEvents</a></td>
 <td>* <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>Any adverse effects experienced by the patient attributed to the treatment</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -372,7 +374,7 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../responseToTreatment/">responseToTreatment</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>How the patient responded to the treatment</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -402,7 +404,7 @@ Treatment ||--}o DoseInterval : "doseIntervals"
 <tr>
 <td><a href="../treatmentTerminationReason/">treatmentTerminationReason</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>The reason that the treatment was stopped.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -490,7 +492,8 @@ attributes:
       rank:
         tag: rank
         value: 8
-    description: ''
+    description: Any adverse effects experienced by the patient attributed to the
+      treatment
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.adverse_events
@@ -531,7 +534,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: How the patient responded to the treatment
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.response_to_treatment
@@ -600,7 +603,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: The reason that the treatment was stopped.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_outcome
@@ -651,7 +654,8 @@ attributes:
       rank:
         tag: rank
         value: 8
-    description: ''
+    description: Any adverse effects experienced by the patient attributed to the
+      treatment
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.adverse_events
@@ -696,7 +700,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: How the patient responded to the treatment
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.response_to_treatment
@@ -770,7 +774,7 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: ''
+    description: The reason that the treatment was stopped.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:treatment.treatment_outcome

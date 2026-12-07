@@ -260,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-extension">Class: Extension</h1>
+<p><em>The Extension class provides a means to extend descriptions with other attributes unique to a content provider. These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated exchange of message attributes when needed.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Extension">phenopackets:Extension</a></p>
 <div class="mermaid">erDiagram
@@ -285,14 +286,14 @@ Extension {
 <tbody>
 <tr>
 <td><a href="../name/">name</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>A name for the Extension.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../value/">value</a></td>
-<td>* <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1..* <br/> <a href="../String/">String</a></td>
+<td>Any primitive or structured object.</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -349,7 +350,10 @@ Extension {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Extension
-description: ''
+description: The Extension class provides a means to extend descriptions with other
+  attributes unique to a content provider. These extensions are not expected to be
+  natively understood by all users, but may be used for pre-negotiated exchange of
+  message attributes when needed.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension
@@ -360,20 +364,21 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: A name for the Extension.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Extension
     - Resource
     range: string
+    required: true
   value:
     name: value
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Any primitive or structured object.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - DictionaryEntry
@@ -385,6 +390,7 @@ attributes:
     - Expression
     - Extension
     range: string
+    required: true
     multivalued: true
 
 </code></pre>
@@ -392,7 +398,10 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Extension
-description: ''
+description: The Extension class provides a means to extend descriptions with other
+  attributes unique to a content provider. These extensions are not expected to be
+  natively understood by all users, but may be used for pre-negotiated exchange of
+  message attributes when needed.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension
@@ -403,7 +412,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: A name for the Extension.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Extension
@@ -411,13 +420,14 @@ attributes:
     - Extension
     - Resource
     range: string
+    required: true
   value:
     name: value
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Any primitive or structured object.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Extension
     domain_of:
@@ -430,6 +440,7 @@ attributes:
     - Expression
     - Extension
     range: string
+    required: true
     multivalued: true
 
 </code></pre>

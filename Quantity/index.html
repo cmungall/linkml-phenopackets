@@ -207,6 +207,11 @@
   </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#see-also">
+    See Also
+  </a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#identifier-and-mapping-information">
     Identifier and Mapping Information
   </a>
@@ -255,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-quantity">Class: Quantity</h1>
+<p><em>This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Quantity">phenopackets:Quantity</a></p>
 <div class="mermaid">erDiagram
@@ -270,9 +276,9 @@ ReferenceRange {
     double low  
 }
 
-Quantity ||--|o OntologyClass : "unit"
 Quantity ||--|o ReferenceRange : "referenceRange"
-ReferenceRange ||--|o OntologyClass : "unit"
+Quantity ||--|| OntologyClass : "unit"
+ReferenceRange ||--|| OntologyClass : "unit"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -295,13 +301,13 @@ ReferenceRange ||--|o OntologyClass : "unit"
 </tr>
 <tr>
 <td><a href="../unit/">unit</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../value/">value</a></td>
-<td>0..1 <br/> <a href="../Double/">Double</a></td>
+<td>1 <br/> <a href="../Double/">Double</a></td>
 <td>the  value of the quantity in the units  e.g. 2.0 mg</td>
 <td>direct</td>
 </tr>
@@ -344,6 +350,12 @@ ReferenceRange ||--|o OntologyClass : "unit"
 </tr>
 </tbody>
 </table>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li><a href="https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&amp;viewMode=All&amp;siblings=false">https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&amp;viewMode=All&amp;siblings=false</a></li>
+<li><a href="https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&amp;viewMode=All&amp;siblings=false">https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&amp;viewMode=All&amp;siblings=false</a></li>
+<li><a href="https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&amp;viewMode=All&amp;siblings=false">https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&amp;viewMode=All&amp;siblings=false</a></li>
+</ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
 <ul>
@@ -373,8 +385,14 @@ ReferenceRange ||--|o OntologyClass : "unit"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Quantity
-description: ''
+description: This element is meant to denote quantities of items such as medications.
+  The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram,
+  or Unit. The value should be expressed as a number.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&amp;viewMode=All&amp;siblings=false
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&amp;viewMode=All&amp;siblings=false
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&amp;viewMode=All&amp;siblings=false
 attributes:
   referenceRange:
     name: referenceRange
@@ -404,6 +422,7 @@ attributes:
     - Quantity
     - ReferenceRange
     range: OntologyClass
+    required: true
     inlined: true
   value:
     name: value
@@ -423,14 +442,21 @@ attributes:
     - Expression
     - Extension
     range: double
+    required: true
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Quantity
-description: ''
+description: This element is meant to denote quantities of items such as medications.
+  The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram,
+  or Unit. The value should be expressed as a number.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
+see_also:
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&amp;viewMode=All&amp;siblings=false
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&amp;viewMode=All&amp;siblings=false
+- https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&amp;viewMode=All&amp;siblings=false
 attributes:
   referenceRange:
     name: referenceRange
@@ -462,6 +488,7 @@ attributes:
     - Quantity
     - ReferenceRange
     range: OntologyClass
+    required: true
     inlined: true
   value:
     name: value
@@ -482,6 +509,7 @@ attributes:
     - Expression
     - Extension
     range: double
+    required: true
 
 </code></pre>
 </details>

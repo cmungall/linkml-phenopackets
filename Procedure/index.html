@@ -289,9 +289,10 @@ TimeInterval {
     string start  
 }
 
-AgeRange ||--|o Age : "end, start"
-Procedure ||--|o OntologyClass : "bodySite, code"
+AgeRange ||--|| Age : "end, start"
+Procedure ||--|o OntologyClass : "bodySite"
 Procedure ||--|o TimeElement : "performed"
+Procedure ||--|| OntologyClass : "code"
 TimeElement ||--|o Age : "age"
 TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
@@ -314,13 +315,13 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../bodySite/">bodySite</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>specific body site where the procedure was performed</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../code/">code</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>clinical procedure performed.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -417,7 +418,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: specific body site where the procedure was performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Procedure.bodySite
@@ -433,7 +434,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: clinical procedure performed.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Procedure.code
@@ -441,6 +442,7 @@ attributes:
     domain_of:
     - Procedure
     range: OntologyClass
+    required: true
     inlined: true
   performed:
     name: performed
@@ -479,7 +481,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: specific body site where the procedure was performed
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Procedure.bodySite
@@ -496,7 +498,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: clinical procedure performed.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Procedure.code
@@ -505,6 +507,7 @@ attributes:
     domain_of:
     - Procedure
     range: OntologyClass
+    required: true
     inlined: true
   performed:
     name: performed

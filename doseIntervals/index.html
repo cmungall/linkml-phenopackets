@@ -492,6 +492,7 @@
 
 
 <h1 id="slot-doseintervals">Slot: doseIntervals</h1>
+<p><em>dosages.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/doseIntervals">phenopackets:doseIntervals</a></p>
 <!-- no inheritance hierarchy -->
@@ -544,6 +545,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Recommended</td>
+<td>Yes</td>
+</tr>
 <tr>
 <td>Multivalued</td>
 <td>Yes</td>
@@ -612,13 +617,14 @@ annotations:
   rank:
     tag: rank
     value: 3
-description: ''
+description: dosages.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Treatment
 domain_of:
 - Treatment
 range: DoseInterval
+recommended: true
 multivalued: true
 inlined: true
 inlined_as_list: true

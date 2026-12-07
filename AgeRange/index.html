@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-agerange">Class: AgeRange</h1>
+<p><em>The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/AgeRange">phenopackets:AgeRange</a></p>
 <div class="mermaid">erDiagram
@@ -265,7 +266,7 @@ AgeRange {
 
 }
 
-AgeRange ||--|o Age : "end, start"
+AgeRange ||--|| Age : "end, start"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -282,14 +283,14 @@ AgeRange ||--|o Age : "end, start"
 <tbody>
 <tr>
 <td><a href="../end/">end</a></td>
-<td>0..1 <br/> <a href="../Age/">Age</a></td>
-<td></td>
+<td>1 <br/> <a href="../Age/">Age</a></td>
+<td>An Age message</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../start/">start</a></td>
-<td>0..1 <br/> <a href="../Age/">Age</a></td>
-<td></td>
+<td>1 <br/> <a href="../Age/">Age</a></td>
+<td>An Age message</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -342,7 +343,10 @@ AgeRange ||--|o Age : "end, start"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: AgeRange
-description: ''
+description: The AgeRange element is intended to be used when the age of a subject
+  is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations
+  in order to protect the privacy of study participants, whose age is then represented
+  by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   end:
@@ -351,7 +355,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: An Age message
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -360,13 +364,14 @@ attributes:
     - CytobandInterval
     - SimpleInterval
     range: Age
+    required: true
   start:
     name: start
     annotations:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: An Age message
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -375,13 +380,17 @@ attributes:
     - CytobandInterval
     - SimpleInterval
     range: Age
+    required: true
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: AgeRange
-description: ''
+description: The AgeRange element is intended to be used when the age of a subject
+  is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations
+  in order to protect the privacy of study participants, whose age is then represented
+  by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   end:
@@ -390,7 +399,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: An Age message
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: AgeRange
@@ -400,13 +409,14 @@ attributes:
     - CytobandInterval
     - SimpleInterval
     range: Age
+    required: true
   start:
     name: start
     annotations:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: An Age message
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: AgeRange
@@ -416,6 +426,7 @@ attributes:
     - CytobandInterval
     - SimpleInterval
     range: Age
+    required: true
 
 </code></pre>
 </details>

@@ -298,11 +298,12 @@ TimeInterval {
     string start  
 }
 
-AgeRange ||--|o Age : "end, start"
+AgeRange ||--|| Age : "end, start"
 Evidence ||--|o ExternalReference : "reference"
-Evidence ||--|o OntologyClass : "evidenceCode"
-PhenotypicFeature ||--|o OntologyClass : "severity, type"
+Evidence ||--|| OntologyClass : "evidenceCode"
+PhenotypicFeature ||--|o OntologyClass : "severity"
 PhenotypicFeature ||--|o TimeElement : "onset, resolution"
+PhenotypicFeature ||--|| OntologyClass : "type"
 PhenotypicFeature ||--}o Evidence : "evidence"
 PhenotypicFeature ||--}o OntologyClass : "modifiers"
 TimeElement ||--|o Age : "age"
@@ -332,7 +333,7 @@ TimeElement ||--|o TimeInterval : "interval"
 </tr>
 <tr>
 <td><a href="../evidence/">evidence</a></td>
-<td>* <br/> <a href="../Evidence/">Evidence</a></td>
+<td>* <em>recommended</em> <br/> <a href="../Evidence/">Evidence</a></td>
 <td>Evidences for how the phenotype was determined.</td>
 <td>direct</td>
 </tr>
@@ -357,7 +358,7 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../resolution/">resolution</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td></td>
+<td>Age or time at which the feature resolved or abated.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -368,7 +369,7 @@ TimeElement ||--|o TimeInterval : "interval"
 </tr>
 <tr>
 <td><a href="../type/">type</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>The primary ontology class which describes the phenotype.</td>
 <td>direct</td>
 </tr>
@@ -479,6 +480,7 @@ attributes:
     domain_of:
     - PhenotypicFeature
     range: Evidence
+    recommended: true
     multivalued: true
   excluded:
     name: excluded
@@ -538,7 +540,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: Age or time at which the feature resolved or abated.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -582,6 +584,7 @@ attributes:
     - TypedQuantity
     - PhenotypicFeature
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>
@@ -633,6 +636,7 @@ attributes:
     domain_of:
     - PhenotypicFeature
     range: Evidence
+    recommended: true
     multivalued: true
   excluded:
     name: excluded
@@ -696,7 +700,7 @@ attributes:
       rank:
         tag: rank
         value: 7
-    description: ''
+    description: Age or time at which the feature resolved or abated.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: PhenotypicFeature
@@ -743,6 +747,7 @@ attributes:
     - TypedQuantity
     - PhenotypicFeature
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>

@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-interpretation">Class: Interpretation</h1>
+<p><em>This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic laboratory.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Interpretation">phenopackets:Interpretation</a></p>
 <div class="mermaid">erDiagram
@@ -275,7 +276,7 @@ OntologyClass {
     string label  
 }
 
-Diagnosis ||--|o OntologyClass : "disease"
+Diagnosis ||--|| OntologyClass : "disease"
 Diagnosis ||--}o GenomicInterpretation : "genomicInterpretations"
 GenomicInterpretation ||--|o GeneDescriptor : "gene"
 GenomicInterpretation ||--|o VariantInterpretation : "variantInterpretation"
@@ -302,20 +303,20 @@ Interpretation ||--|o Diagnosis : "diagnosis"
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>id of the interpretation</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../progressStatus/">progressStatus</a></td>
 <td>0..1 <br/> <a href="../ProgressStatus/">ProgressStatus</a></td>
-<td></td>
+<td>The current resolution status.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../summary/">summary</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>Additional data about this interpretation</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -368,7 +369,8 @@ Interpretation ||--|o Diagnosis : "diagnosis"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Interpretation
-description: ''
+description: This message intends to represent the interpretation of a genomic analysis,
+  such as the report from a diagnostic laboratory.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   diagnosis:
@@ -407,13 +409,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   progressStatus:
     name: progressStatus
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The current resolution status.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -425,7 +428,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Additional data about this interpretation
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -437,7 +440,8 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Interpretation
-description: ''
+description: This message intends to represent the interpretation of a genomic analysis,
+  such as the report from a diagnostic laboratory.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   diagnosis:
@@ -478,13 +482,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   progressStatus:
     name: progressStatus
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: The current resolution status.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Interpretation
@@ -497,7 +502,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Additional data about this interpretation
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Interpretation

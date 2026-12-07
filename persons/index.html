@@ -492,6 +492,7 @@
 
 
 <h1 id="slot-persons">Slot: persons</h1>
+<p><em>list of family members in this pedigree.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/persons">phenopackets:persons</a></p>
 <!-- no inheritance hierarchy -->
@@ -507,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Pedigree/">Pedigree</a></td>
-<td></td>
+<td>This element is used to represent a pedigree to describe the family relationships of each sample along with their gender and phenotype (affected status). The information in this element is for use by programs for analysis of a multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a Mendelian disease.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -544,6 +545,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
 <tr>
 <td>Multivalued</td>
 <td>Yes</td>
@@ -612,13 +617,14 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: ''
+description: list of family members in this pedigree.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: Pedigree
 domain_of:
 - Pedigree
 range: Person
+required: true
 multivalued: true
 inlined: true
 inlined_as_list: true

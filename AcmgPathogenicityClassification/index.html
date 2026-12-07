@@ -473,32 +473,32 @@
 <tr>
 <td>NOT_PROVIDED</td>
 <td>None</td>
-<td></td>
+<td>The variant has not been subject to classification</td>
 </tr>
 <tr>
 <td>BENIGN</td>
 <td>None</td>
-<td></td>
+<td>This variant does not cause disease</td>
 </tr>
 <tr>
 <td>LIKELY_BENIGN</td>
 <td>None</td>
-<td></td>
+<td>This variant is not expected to have a major effect on disease. However, the scientific evidence is currently insufficient to prove this conclusively</td>
 </tr>
 <tr>
 <td>UNCERTAIN_SIGNIFICANCE</td>
 <td>None</td>
-<td></td>
+<td>There is not enough information at this time to support a more definitive classification of this variant</td>
 </tr>
 <tr>
 <td>LIKELY_PATHOGENIC</td>
 <td>None</td>
-<td></td>
+<td>There is a high likelihood (greater than 90% certainty) that this variant is disease-causing</td>
 </tr>
 <tr>
 <td>PATHOGENIC</td>
 <td>None</td>
-<td></td>
+<td>This variant directly contributes to the development of disease</td>
 </tr>
 </tbody>
 </table>
@@ -513,7 +513,7 @@
 <tbody>
 <tr>
 <td><a href="../acmgPathogenicityClassification/">acmgPathogenicityClassification</a></td>
-<td></td>
+<td>one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED</td>
 </tr>
 </tbody>
 </table>
@@ -532,42 +532,45 @@ rank: 1000
 permissible_values:
   NOT_PROVIDED:
     text: NOT_PROVIDED
-    description: ''
+    description: The variant has not been subject to classification
     annotations:
       rank:
         tag: rank
         value: 0
   BENIGN:
     text: BENIGN
-    description: ''
+    description: This variant does not cause disease
     annotations:
       rank:
         tag: rank
         value: 1
   LIKELY_BENIGN:
     text: LIKELY_BENIGN
-    description: ''
+    description: This variant is not expected to have a major effect on disease. However,
+      the scientific evidence is currently insufficient to prove this conclusively
     annotations:
       rank:
         tag: rank
         value: 2
   UNCERTAIN_SIGNIFICANCE:
     text: UNCERTAIN_SIGNIFICANCE
-    description: ''
+    description: There is not enough information at this time to support a more definitive
+      classification of this variant
     annotations:
       rank:
         tag: rank
         value: 3
   LIKELY_PATHOGENIC:
     text: LIKELY_PATHOGENIC
-    description: ''
+    description: There is a high likelihood (greater than 90% certainty) that this
+      variant is disease-causing
     annotations:
       rank:
         tag: rank
         value: 4
   PATHOGENIC:
     text: PATHOGENIC
-    description: ''
+    description: This variant directly contributes to the development of disease
     annotations:
       rank:
         tag: rank

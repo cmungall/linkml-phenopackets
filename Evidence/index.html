@@ -260,6 +260,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-evidence">Class: Evidence</h1>
+<p><em>This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We recommend the use of terms from the Evidence &amp; Conclusion Ontology (ECO)</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Evidence">phenopackets:Evidence</a></p>
 <div class="mermaid">erDiagram
@@ -277,7 +278,7 @@ OntologyClass {
 }
 
 Evidence ||--|o ExternalReference : "reference"
-Evidence ||--|o OntologyClass : "evidenceCode"
+Evidence ||--|| OntologyClass : "evidenceCode"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -294,14 +295,14 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <tbody>
 <tr>
 <td><a href="../evidenceCode/">evidenceCode</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>The encoded evidence type using, for example the Evidence &amp; Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../reference/">reference</a></td>
 <td>0..1 <br/> <a href="../ExternalReference/">ExternalReference</a></td>
-<td></td>
+<td>Representation of the source of the evidence</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -328,6 +329,7 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <h2 id="see-also">See Also</h2>
 <ul>
 <li><a href="https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence">https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence</a></li>
+<li><a href="http://purl.obolibrary.org/obo/eco.owl">http://purl.obolibrary.org/obo/eco.owl</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -362,10 +364,13 @@ Evidence ||--|o OntologyClass : "evidenceCode"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Evidence
-description: ''
+description: This element intends to represent the evidence for an assertion such
+  as an observation of a PhenotypicFeature. We recommend the use of terms from the
+  Evidence &amp; Conclusion Ontology (ECO)
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
+- http://purl.obolibrary.org/obo/eco.owl
 exact_mappings:
 - FHIR:Condition.evidence
 attributes:
@@ -386,6 +391,7 @@ attributes:
     domain_of:
     - Evidence
     range: OntologyClass
+    required: true
     inlined: true
   reference:
     name: reference
@@ -393,7 +399,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Representation of the source of the evidence
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Condition.evidence.detail
@@ -409,10 +415,13 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Evidence
-description: ''
+description: This element intends to represent the evidence for an assertion such
+  as an observation of a PhenotypicFeature. We recommend the use of terms from the
+  Evidence &amp; Conclusion Ontology (ECO)
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
+- http://purl.obolibrary.org/obo/eco.owl
 exact_mappings:
 - FHIR:Condition.evidence
 attributes:
@@ -434,6 +443,7 @@ attributes:
     domain_of:
     - Evidence
     range: OntologyClass
+    required: true
     inlined: true
   reference:
     name: reference
@@ -441,7 +451,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Representation of the source of the evidence
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - FHIR:Condition.evidence.detail

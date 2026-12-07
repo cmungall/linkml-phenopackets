@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -485,6 +492,7 @@
 
 
 <h1 id="slot-code">Slot: code</h1>
+<p><em>clinical procedure performed.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/code">phenopackets:code</a></p>
 <!-- no inheritance hierarchy -->
@@ -524,11 +532,26 @@
 <td><a href="../Procedure/">Procedure</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -594,7 +617,7 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: ''
+description: clinical procedure performed.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 exact_mappings:
 - FHIR:Procedure.code
@@ -603,6 +626,7 @@ owner: Procedure
 domain_of:
 - Procedure
 range: OntologyClass
+required: true
 inlined: true
 
 </code></pre>

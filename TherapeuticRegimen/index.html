@@ -301,7 +301,7 @@ TimeInterval {
     string start  
 }
 
-AgeRange ||--|o Age : "end, start"
+AgeRange ||--|| Age : "end, start"
 TherapeuticRegimen ||--|o ExternalReference : "externalReference"
 TherapeuticRegimen ||--|o OntologyClass : "ontologyClass"
 TherapeuticRegimen ||--|o TimeElement : "endTime, startTime"
@@ -326,7 +326,7 @@ TimeElement ||--|o TimeInterval : "interval"
 <tbody>
 <tr>
 <td><a href="../endTime/">endTime</a></td>
-<td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../TimeElement/">TimeElement</a></td>
 <td>end time can be empty which would indicate ongoing</td>
 <td>direct</td>
 </tr>
@@ -345,12 +345,12 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../regimenStatus/">regimenStatus</a></td>
 <td>0..1 <br/> <a href="../RegimenStatus/">RegimenStatus</a></td>
-<td></td>
+<td>Current status of the regimen for the enclosing MedicalAction on the Individual.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../startTime/">startTime</a></td>
-<td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../TimeElement/">TimeElement</a></td>
 <td>possibly undefined;</td>
 <td>direct</td>
 </tr>
@@ -439,6 +439,7 @@ attributes:
     domain_of:
     - TherapeuticRegimen
     range: TimeElement
+    recommended: true
     inlined: true
   externalReference:
     name: externalReference
@@ -473,7 +474,8 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: Current status of the regimen for the enclosing MedicalAction on
+      the Individual.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -491,6 +493,7 @@ attributes:
     domain_of:
     - TherapeuticRegimen
     range: TimeElement
+    recommended: true
     inlined: true
 rules:
 - postconditions:
@@ -531,6 +534,7 @@ attributes:
     domain_of:
     - TherapeuticRegimen
     range: TimeElement
+    recommended: true
     inlined: true
   externalReference:
     name: externalReference
@@ -567,7 +571,8 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: Current status of the regimen for the enclosing MedicalAction on
+      the Individual.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TherapeuticRegimen
@@ -587,6 +592,7 @@ attributes:
     domain_of:
     - TherapeuticRegimen
     range: TimeElement
+    recommended: true
     inlined: true
 rules:
 - postconditions:

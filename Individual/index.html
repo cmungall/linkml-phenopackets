@@ -332,7 +332,7 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>An identifier for the individual. This must be unique within the record.</td>
 <td>direct</td>
 </tr>
@@ -351,18 +351,18 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../taxonomy/">taxonomy</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level</td>
+<td>NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timeAtLastEncounter/">timeAtLastEncounter</a></td>
-<td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../TimeElement/">TimeElement</a></td>
 <td>An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../vitalStatus/">vitalStatus</a></td>
-<td>0..1 <br/> <a href="../VitalStatus/">VitalStatus</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../VitalStatus/">VitalStatus</a></td>
 <td>Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected.</td>
 <td>direct</td>
 </tr>
@@ -512,6 +512,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   karyotypicSex:
     name: karyotypicSex
     annotations:
@@ -548,16 +549,10 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier NCBITaxon For resources where there may
-      be more than one organism being studied it is advisable to indicate the taxonomic
-      identifier of that organism, to its most specific level
-    examples:
-    - value: NCBITaxon:9606
-      object:
-        id: NCBITaxon:9606
-    - value: NCBITaxon:1337
-      object:
-        id: NCBITaxon:1337
+    description: NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337
+      For resources where there may be more than one organism being studied it is
+      advisable to indicate the taxonomic identifier of that organism, to its most
+      specific level
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - Biosample
@@ -580,6 +575,7 @@ attributes:
     domain_of:
     - Individual
     range: TimeElement
+    recommended: true
     inlined: true
   vitalStatus:
     name: vitalStatus
@@ -597,6 +593,7 @@ attributes:
     domain_of:
     - Individual
     range: VitalStatus
+    recommended: true
 
 </code></pre>
 </details>
@@ -691,6 +688,7 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   karyotypicSex:
     name: karyotypicSex
     annotations:
@@ -729,16 +727,10 @@ attributes:
       rank:
         tag: rank
         value: 9
-    description: NCBI taxonomic identifier NCBITaxon For resources where there may
-      be more than one organism being studied it is advisable to indicate the taxonomic
-      identifier of that organism, to its most specific level
-    examples:
-    - value: NCBITaxon:9606
-      object:
-        id: NCBITaxon:9606
-    - value: NCBITaxon:1337
-      object:
-        id: NCBITaxon:1337
+    description: NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337
+      For resources where there may be more than one organism being studied it is
+      advisable to indicate the taxonomic identifier of that organism, to its most
+      specific level
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Individual
     domain_of:
@@ -763,6 +755,7 @@ attributes:
     domain_of:
     - Individual
     range: TimeElement
+    recommended: true
     inlined: true
   vitalStatus:
     name: vitalStatus
@@ -781,6 +774,7 @@ attributes:
     domain_of:
     - Individual
     range: VitalStatus
+    recommended: true
 
 </code></pre>
 </details>

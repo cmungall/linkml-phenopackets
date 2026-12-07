@@ -599,6 +599,8 @@ from linkml_phenopackets.pydantic.model import *
     phenotypicFeatures=[pf1],
     metaData=MetaData(
         created=&quot;2021-01-01&quot;,
+        createdBy=&quot;a curator&quot;,
+        phenopacketSchemaVersion=&quot;2.0&quot;,
     )
 )
 </code></pre>
@@ -638,9 +640,9 @@ from linkml_phenopackets.pydantic.model import *
   "medicalActions": null,
   "metaData": {
     "created": "2021-01-01",
-    "createdBy": null,
+    "createdBy": "a curator",
     "externalReferences": null,
-    "phenopacketSchemaVersion": null,
+    "phenopacketSchemaVersion": "2.0",
     "resources": null,
     "submittedBy": null,
     "updates": null

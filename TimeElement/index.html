@@ -268,6 +268,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-timeelement">Class: TimeElement</h1>
+<p><em>This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting with version 2, other elements will be required to use a TimeElement rather than any of the more specific elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the phenotypic feature. Version 2 will replace this with a <code>TimeElement</code>. This will mean that all references to time and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the hospital.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/TimeElement">phenopackets:TimeElement</a></p>
 <div class="mermaid">erDiagram
@@ -293,7 +294,7 @@ TimeInterval {
     string start  
 }
 
-AgeRange ||--|o Age : "end, start"
+AgeRange ||--|| Age : "end, start"
 TimeElement ||--|o Age : "age"
 TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
@@ -316,37 +317,37 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../age/">age</a></td>
 <td>0..1 <br/> <a href="../Age/">Age</a></td>
-<td></td>
+<td>represents age as a ISO8601 duration (e.g., P40Y10M05D).</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../ageRange/">ageRange</a></td>
 <td>0..1 <br/> <a href="../AgeRange/">AgeRange</a></td>
-<td></td>
+<td>indicates that the individual's age lies within a given range</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../gestationalAge/">gestationalAge</a></td>
 <td>0..1 <br/> <a href="../GestationalAge/">GestationalAge</a></td>
-<td></td>
+<td>measure of the age of a pregnancy</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../interval/">interval</a></td>
 <td>0..1 <br/> <a href="../TimeInterval/">TimeInterval</a></td>
-<td></td>
+<td>indicates an interval of time</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../ontologyClass/">ontologyClass</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>indicates the age of the individual as an ontology class</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timestamp/">timestamp</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>indicates a specific time</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -479,7 +480,15 @@ TimeElement ||--|o TimeInterval : "interval"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: TimeElement
-description: ''
+description: This element intends to bundle all of the various ways of denoting time
+  or age in phenopackets schema. Starting with version 2, other elements will be required
+  to use a TimeElement rather than any of the more specific elements. For instance,
+  the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset
+  of the phenotypic feature. Version 2 will replace this with a `TimeElement`. This
+  will mean that all references to time and age throughout the phenopacket standard
+  are uniform. That this change was needed became obvious when trying to model an
+  acute phenotypic abnormality such as an episode of fever occurring one day before
+  admission to the hospital.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   age:
@@ -488,7 +497,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: represents age as a ISO8601 duration (e.g., P40Y10M05D).
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -500,7 +509,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: indicates that the individual's age lies within a given range
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -512,7 +521,7 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: measure of the age of a pregnancy
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -524,7 +533,7 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: indicates an interval of time
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -539,7 +548,7 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: indicates the age of the individual as an ontology class
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -554,7 +563,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: indicates a specific time
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -598,7 +607,15 @@ rules:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: TimeElement
-description: ''
+description: This element intends to bundle all of the various ways of denoting time
+  or age in phenopackets schema. Starting with version 2, other elements will be required
+  to use a TimeElement rather than any of the more specific elements. For instance,
+  the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset
+  of the phenotypic feature. Version 2 will replace this with a `TimeElement`. This
+  will mean that all references to time and age throughout the phenopacket standard
+  are uniform. That this change was needed became obvious when trying to model an
+  acute phenotypic abnormality such as an episode of fever occurring one day before
+  admission to the hospital.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   age:
@@ -607,7 +624,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: represents age as a ISO8601 duration (e.g., P40Y10M05D).
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement
@@ -620,7 +637,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: indicates that the individual's age lies within a given range
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement
@@ -633,7 +650,7 @@ attributes:
       rank:
         tag: rank
         value: 6
-    description: ''
+    description: measure of the age of a pregnancy
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement
@@ -646,7 +663,7 @@ attributes:
       rank:
         tag: rank
         value: 5
-    description: ''
+    description: indicates an interval of time
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement
@@ -662,7 +679,7 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: indicates the age of the individual as an ontology class
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement
@@ -678,7 +695,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: indicates a specific time
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: TimeElement

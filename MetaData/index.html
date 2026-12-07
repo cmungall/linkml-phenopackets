@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-metadata">Class: MetaData</h1>
+<p><em>This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/MetaData">phenopackets:MetaData</a></p>
 <div class="mermaid">erDiagram
@@ -302,13 +303,13 @@ MetaData ||--}o Update : "updates"
 <tbody>
 <tr>
 <td><a href="../created/">created</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>ISO8601 UTC timestamp for when this phenopacket was created in ISO "2018-03-01T00:00:00Z"</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../createdBy/">createdBy</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>some kind of identifier for the contributor/ program</td>
 <td>direct</td>
 </tr>
@@ -320,7 +321,7 @@ MetaData ||--}o Update : "updates"
 </tr>
 <tr>
 <td><a href="../phenopacketSchemaVersion/">phenopacketSchemaVersion</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>phenopacket-schema-version used to create this phenopacket</td>
 <td>direct</td>
 </tr>
@@ -404,7 +405,9 @@ MetaData ||--}o Update : "updates"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: MetaData
-description: ''
+description: This element contains structured definitions of the resources and ontologies
+  used within the phenopacket. It is considered to be a required element of a valid
+  Phenopacket and application Q/C software should check this.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   created:
@@ -420,6 +423,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   createdBy:
     name: createdBy
     annotations:
@@ -434,6 +438,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   externalReferences:
     name: externalReferences
     annotations:
@@ -463,6 +468,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   resources:
     name: resources
     annotations:
@@ -510,7 +516,9 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: MetaData
-description: ''
+description: This element contains structured definitions of the resources and ontologies
+  used within the phenopacket. It is considered to be a required element of a valid
+  Phenopacket and application Q/C software should check this.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   created:
@@ -527,6 +535,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   createdBy:
     name: createdBy
     annotations:
@@ -542,6 +551,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   externalReferences:
     name: externalReferences
     annotations:
@@ -574,6 +584,7 @@ attributes:
     domain_of:
     - MetaData
     range: string
+    required: true
   resources:
     name: resources
     annotations:

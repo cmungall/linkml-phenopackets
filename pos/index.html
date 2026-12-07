@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -485,6 +492,7 @@
 
 
 <h1 id="slot-pos">Slot: pos</h1>
+<p><em>The reference position, with the 1st base having position 1.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/pos">phenopackets:pos</a></p>
 <!-- no inheritance hierarchy -->
@@ -500,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../VcfRecord/">VcfRecord</a></td>
-<td></td>
+<td>This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -524,11 +532,26 @@
 <td><a href="../VcfRecord/">VcfRecord</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -590,13 +613,14 @@ annotations:
   rank:
     tag: rank
     value: 3
-description: ''
+description: The reference position, with the 1st base having position 1.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: VcfRecord
 domain_of:
 - VcfRecord
 range: integer
+required: true
 
 </code></pre>
 

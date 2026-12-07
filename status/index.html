@@ -485,6 +485,7 @@
 
 
 <h1 id="slot-status">Slot: status</h1>
+<p><em>one of UNKNOWN_STATUS, ALIVE, DECEASED.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/status">phenopackets:status</a></p>
 <!-- no inheritance hierarchy -->
@@ -500,7 +501,7 @@
 <tbody>
 <tr>
 <td><a href="../VitalStatus/">VitalStatus</a></td>
-<td></td>
+<td>This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -590,7 +591,7 @@ annotations:
   rank:
     tag: rank
     value: 1
-description: ''
+description: one of UNKNOWN_STATUS, ALIVE, DECEASED.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 rank: 1000
 owner: VitalStatus

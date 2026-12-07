@@ -474,17 +474,17 @@
 <tr>
 <td>UNKNOWN_STATUS</td>
 <td>None</td>
-<td></td>
+<td>Not assessed or not available.</td>
 </tr>
 <tr>
 <td>ALIVE</td>
 <td>None</td>
-<td></td>
+<td>Alive. Maps to NCIT:C37987</td>
 </tr>
 <tr>
 <td>DECEASED</td>
 <td>None</td>
-<td></td>
+<td>Dead. Maps to NCIT:C28554</td>
 </tr>
 </tbody>
 </table>
@@ -499,7 +499,7 @@
 <tbody>
 <tr>
 <td><a href="../status/">status</a></td>
-<td></td>
+<td>one of UNKNOWN_STATUS, ALIVE, DECEASED.</td>
 </tr>
 </tbody>
 </table>
@@ -518,25 +518,29 @@ rank: 1000
 permissible_values:
   UNKNOWN_STATUS:
     text: UNKNOWN_STATUS
-    description: ''
+    description: Not assessed or not available.
     annotations:
       rank:
         tag: rank
         value: 0
   ALIVE:
     text: ALIVE
-    description: ''
+    description: Alive. Maps to NCIT:C37987
     annotations:
       rank:
         tag: rank
         value: 1
+    see_also:
+    - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C37987
   DECEASED:
     text: DECEASED
-    description: ''
+    description: Dead. Maps to NCIT:C28554
     annotations:
       rank:
         tag: rank
         value: 2
+    see_also:
+    - https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28554
 
 </code></pre>
 

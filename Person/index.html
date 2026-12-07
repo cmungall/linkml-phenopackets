@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-person">Class: Person</h1>
+<p><em>The <code>Person</code> class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Person">phenopackets:Person</a></p>
 <div class="mermaid">erDiagram
@@ -290,26 +291,26 @@ Person {
 </tr>
 <tr>
 <td><a href="../familyId/">familyId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>application specific identifier.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../individualId/">individualId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>application specific identifier.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../maternalId/">maternalId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>application specific identifier.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../paternalId/">paternalId</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>application specific identifier.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -368,7 +369,8 @@ Person {
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Person
-description: ''
+description: The `Person` class represents a row from the PED file indicating the
+  biological parents of the individual, their sex and their AffectedStatus.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   affectedStatus:
@@ -389,48 +391,52 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Person
     range: string
+    required: true
   individualId:
     name: individualId
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - Biosample
     - Person
     range: string
+    required: true
   maternalId:
     name: maternalId
     annotations:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Person
     range: string
+    required: true
   paternalId:
     name: paternalId
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - Person
     range: string
+    required: true
   sex:
     name: sex
     annotations:
@@ -449,7 +455,8 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Person
-description: ''
+description: The `Person` class represents a row from the PED file indicating the
+  biological parents of the individual, their sex and their AffectedStatus.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   affectedStatus:
@@ -471,52 +478,56 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Person
     domain_of:
     - Person
     range: string
+    required: true
   individualId:
     name: individualId
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Person
     domain_of:
     - Biosample
     - Person
     range: string
+    required: true
   maternalId:
     name: maternalId
     annotations:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Person
     domain_of:
     - Person
     range: string
+    required: true
   paternalId:
     name: paternalId
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: application specific identifier.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Person
     domain_of:
     - Person
     range: string
+    required: true
   sex:
     name: sex
     annotations:

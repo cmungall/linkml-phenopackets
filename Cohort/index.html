@@ -329,9 +329,10 @@ Biosample ||--}o OntologyClass : "diagnosticMarkers, pathologicalTnmFinding"
 Biosample ||--}o PhenotypicFeature : "phenotypicFeatures"
 Cohort ||--|| MetaData : "metaData"
 Cohort ||--}o File : "files"
-Cohort ||--}o Phenopacket : "members"
-Disease ||--|o OntologyClass : "laterality, primarySite, term"
+Cohort ||--}| Phenopacket : "members"
+Disease ||--|o OntologyClass : "laterality, primarySite"
 Disease ||--|o TimeElement : "onset, resolution"
+Disease ||--|| OntologyClass : "term"
 Disease ||--}o OntologyClass : "clinicalTnmFinding, diseaseStage"
 File ||--}o DictionaryEntry : "fileAttributes, individualToFileIdentifiers"
 Individual ||--|o OntologyClass : "gender, taxonomy"
@@ -339,10 +340,10 @@ Individual ||--|o TimeElement : "timeAtLastEncounter"
 Individual ||--|o VitalStatus : "vitalStatus"
 Interpretation ||--|o Diagnosis : "diagnosis"
 Measurement ||--|o ComplexValue : "complexValue"
-Measurement ||--|o OntologyClass : "assay"
 Measurement ||--|o Procedure : "procedure"
 Measurement ||--|o TimeElement : "timeObserved"
 Measurement ||--|o Value : "value"
+Measurement ||--|| OntologyClass : "assay"
 MedicalAction ||--|o OntologyClass : "responseToTreatment, treatmentIntent, treatmentTarget, treatmentTerminationReason"
 MedicalAction ||--|o Procedure : "procedure"
 MedicalAction ||--|o RadiationTherapy : "radiationTherapy"
@@ -361,8 +362,9 @@ Phenopacket ||--}o Interpretation : "interpretations"
 Phenopacket ||--}o Measurement : "measurements"
 Phenopacket ||--}o MedicalAction : "medicalActions"
 Phenopacket ||--}o PhenotypicFeature : "phenotypicFeatures"
-PhenotypicFeature ||--|o OntologyClass : "severity, type"
+PhenotypicFeature ||--|o OntologyClass : "severity"
 PhenotypicFeature ||--|o TimeElement : "onset, resolution"
+PhenotypicFeature ||--|| OntologyClass : "type"
 PhenotypicFeature ||--}o Evidence : "evidence"
 PhenotypicFeature ||--}o OntologyClass : "modifiers"
 
@@ -382,7 +384,7 @@ PhenotypicFeature ||--}o OntologyClass : "modifiers"
 <tr>
 <td><a href="../description/">description</a></td>
 <td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>text description of the cohort</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -393,14 +395,14 @@ PhenotypicFeature ||--}o OntologyClass : "modifiers"
 </tr>
 <tr>
 <td><a href="../id/">id</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
-<td></td>
+<td>1 <br/> <a href="../String/">String</a></td>
+<td>An arbitrary identifier for the cohort.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../members/">members</a></td>
-<td>* <br/> <a href="../Phenopacket/">Phenopacket</a></td>
-<td></td>
+<td>1..* <br/> <a href="../Phenopacket/">Phenopacket</a></td>
+<td>Phenopackets that represent members of the cohort.</td>
 <td>direct</td>
 </tr>
 <tr>
@@ -449,7 +451,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: text description of the cohort
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -488,7 +490,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: An arbitrary identifier for the cohort.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -504,13 +506,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   members:
     name: members
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: Phenopackets that represent members of the cohort.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -518,6 +521,7 @@ attributes:
     - Haplotype
     - VariationSet
     range: Phenopacket
+    required: true
     multivalued: true
     inlined_as_list: true
   metaData:
@@ -552,7 +556,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: text description of the cohort
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Cohort
@@ -594,7 +598,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: An arbitrary identifier for the cohort.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Cohort
@@ -611,13 +615,14 @@ attributes:
     - Individual
     - Resource
     range: string
+    required: true
   members:
     name: members
     annotations:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: Phenopackets that represent members of the cohort.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: Cohort
@@ -626,6 +631,7 @@ attributes:
     - Haplotype
     - VariationSet
     range: Phenopacket
+    required: true
     multivalued: true
     inlined: true
     inlined_as_list: true

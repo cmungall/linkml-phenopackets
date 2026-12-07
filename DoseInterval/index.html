@@ -278,12 +278,12 @@ TimeInterval {
     string start  
 }
 
-DoseInterval ||--|o OntologyClass : "scheduleFrequency"
-DoseInterval ||--|o Quantity : "quantity"
-DoseInterval ||--|o TimeInterval : "interval"
-Quantity ||--|o OntologyClass : "unit"
+DoseInterval ||--|| OntologyClass : "scheduleFrequency"
+DoseInterval ||--|| Quantity : "quantity"
+DoseInterval ||--|| TimeInterval : "interval"
 Quantity ||--|o ReferenceRange : "referenceRange"
-ReferenceRange ||--|o OntologyClass : "unit"
+Quantity ||--|| OntologyClass : "unit"
+ReferenceRange ||--|| OntologyClass : "unit"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -300,20 +300,20 @@ ReferenceRange ||--|o OntologyClass : "unit"
 <tbody>
 <tr>
 <td><a href="../interval/">interval</a></td>
-<td>0..1 <br/> <a href="../TimeInterval/">TimeInterval</a></td>
-<td></td>
+<td>1 <br/> <a href="../TimeInterval/">TimeInterval</a></td>
+<td>The specific interval over which the dosage was administered in the indicated quantity.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../quantity/">quantity</a></td>
-<td>0..1 <br/> <a href="../Quantity/">Quantity</a></td>
-<td></td>
+<td>1 <br/> <a href="../Quantity/">Quantity</a></td>
+<td>Amount administered in one dose.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../scheduleFrequency/">scheduleFrequency</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>how often doses are administered per day (or other indicated duration).</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -375,13 +375,15 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: The specific interval over which the dosage was administered in the
+      indicated quantity.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - TimeElement
     - ChromosomeLocation
     - DoseInterval
     range: TimeInterval
+    required: true
     inlined: true
   quantity:
     name: quantity
@@ -389,25 +391,27 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: Amount administered in one dose.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - TypedQuantity
     - Value
     - DoseInterval
     range: Quantity
+    required: true
   scheduleFrequency:
     name: scheduleFrequency
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: how often doses are administered per day (or other indicated duration).
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
     - DoseInterval
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>
@@ -424,7 +428,8 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: The specific interval over which the dosage was administered in the
+      indicated quantity.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: DoseInterval
     domain_of:
@@ -432,6 +437,7 @@ attributes:
     - ChromosomeLocation
     - DoseInterval
     range: TimeInterval
+    required: true
     inlined: true
   quantity:
     name: quantity
@@ -439,7 +445,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: Amount administered in one dose.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: DoseInterval
     domain_of:
@@ -447,19 +453,21 @@ attributes:
     - Value
     - DoseInterval
     range: Quantity
+    required: true
   scheduleFrequency:
     name: scheduleFrequency
     annotations:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: how often doses are administered per day (or other indicated duration).
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: DoseInterval
     domain_of:
     - DoseInterval
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>

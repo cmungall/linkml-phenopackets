@@ -273,6 +273,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-measurement">Class: Measurement</h1>
+<p><em>The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Measurement">phenopackets:Measurement</a></p>
 <div class="mermaid">erDiagram
@@ -316,24 +317,25 @@ Value {
 
 }
 
-AgeRange ||--|o Age : "end, start"
-ComplexValue ||--}o TypedQuantity : "typedQuantities"
+AgeRange ||--|| Age : "end, start"
+ComplexValue ||--}| TypedQuantity : "typedQuantities"
 Measurement ||--|o ComplexValue : "complexValue"
-Measurement ||--|o OntologyClass : "assay"
 Measurement ||--|o Procedure : "procedure"
 Measurement ||--|o TimeElement : "timeObserved"
 Measurement ||--|o Value : "value"
-Procedure ||--|o OntologyClass : "bodySite, code"
+Measurement ||--|| OntologyClass : "assay"
+Procedure ||--|o OntologyClass : "bodySite"
 Procedure ||--|o TimeElement : "performed"
-Quantity ||--|o OntologyClass : "unit"
+Procedure ||--|| OntologyClass : "code"
 Quantity ||--|o ReferenceRange : "referenceRange"
+Quantity ||--|| OntologyClass : "unit"
 TimeElement ||--|o Age : "age"
 TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
 TimeElement ||--|o OntologyClass : "ontologyClass"
 TimeElement ||--|o TimeInterval : "interval"
-TypedQuantity ||--|o OntologyClass : "type"
-TypedQuantity ||--|o Quantity : "quantity"
+TypedQuantity ||--|| OntologyClass : "type"
+TypedQuantity ||--|| Quantity : "quantity"
 Value ||--|o OntologyClass : "ontologyClass"
 Value ||--|o Quantity : "quantity"
 
@@ -352,7 +354,7 @@ Value ||--|o Quantity : "quantity"
 <tbody>
 <tr>
 <td><a href="../assay/">assay</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>An ontology class which describes the assay used to produce the measurement.</td>
 <td>direct</td>
 </tr>
@@ -376,7 +378,7 @@ Value ||--|o Quantity : "quantity"
 </tr>
 <tr>
 <td><a href="../timeObserved/">timeObserved</a></td>
-<td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
+<td>0..1 <em>recommended</em> <br/> <a href="../TimeElement/">TimeElement</a></td>
 <td>The time at which the measurement was made</td>
 <td>direct</td>
 </tr>
@@ -470,7 +472,8 @@ Value ||--|o Quantity : "quantity"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Measurement
-description: ''
+description: The measurement element is used to record individual measurements. It
+  can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/observation.html
@@ -502,6 +505,7 @@ attributes:
     domain_of:
     - Measurement
     range: OntologyClass
+    required: true
     inlined: true
   complexValue:
     name: complexValue
@@ -562,6 +566,7 @@ attributes:
     domain_of:
     - Measurement
     range: TimeElement
+    recommended: true
     inlined: true
   value:
     name: value
@@ -610,7 +615,8 @@ rules:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Measurement
-description: ''
+description: The measurement element is used to record individual measurements. It
+  can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 see_also:
 - https://www.hl7.org/fhir/observation.html
@@ -643,6 +649,7 @@ attributes:
     domain_of:
     - Measurement
     range: OntologyClass
+    required: true
     inlined: true
   complexValue:
     name: complexValue
@@ -707,6 +714,7 @@ attributes:
     domain_of:
     - Measurement
     range: TimeElement
+    recommended: true
     inlined: true
   value:
     name: value

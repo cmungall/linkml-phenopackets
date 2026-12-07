@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -501,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../Diagnosis/">Diagnosis</a></td>
-<td></td>
+<td>The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the <strong>resolution_status</strong> is <strong>UNSOLVED</strong> then there is no diagnosis.</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -525,11 +532,26 @@
 <td><a href="../Diagnosis/">Diagnosis</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -599,6 +621,7 @@ owner: Diagnosis
 domain_of:
 - Diagnosis
 range: OntologyClass
+required: true
 inlined: true
 
 </code></pre>

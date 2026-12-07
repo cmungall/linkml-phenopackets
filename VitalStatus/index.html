@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-vitalstatus">Class: VitalStatus</h1>
+<p><em>This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/VitalStatus">phenopackets:VitalStatus</a></p>
 <div class="mermaid">erDiagram
@@ -284,7 +285,7 @@ VitalStatus {
     integer survivalTimeInDays  
 }
 
-AgeRange ||--|o Age : "end, start"
+AgeRange ||--|| Age : "end, start"
 TimeElement ||--|o Age : "age"
 TimeElement ||--|o AgeRange : "ageRange"
 TimeElement ||--|o GestationalAge : "gestationalAge"
@@ -309,25 +310,25 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <tr>
 <td><a href="../causeOfDeath/">causeOfDeath</a></td>
 <td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td></td>
+<td>Should be left blank if patient not known to be deceased</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../status/">status</a></td>
 <td>0..1 <br/> <a href="../Status/">Status</a></td>
-<td></td>
+<td>one of UNKNOWN_STATUS, ALIVE, DECEASED.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../survivalTimeInDays/">survivalTimeInDays</a></td>
 <td>0..1 <br/> <a href="../Integer/">Integer</a></td>
-<td></td>
+<td>Number of days the patient was alive after their primary diagnosis</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../timeOfDeath/">timeOfDeath</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td></td>
+<td>Should be left blank if patient not known to be deceased</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -380,7 +381,8 @@ VitalStatus ||--|o TimeElement : "timeOfDeath"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: VitalStatus
-description: ''
+description: This element can be used to report whether the individual is living or
+  dead at the timepoint when the phenopacket was created (or if the status is unknown).
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   causeOfDeath:
@@ -389,7 +391,7 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: Should be left blank if patient not known to be deceased
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.cause_of_death
@@ -404,7 +406,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: one of UNKNOWN_STATUS, ALIVE, DECEASED.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -416,7 +418,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Number of days the patient was alive after their primary diagnosis
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.survival_time
@@ -430,7 +432,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Should be left blank if patient not known to be deceased
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     domain_of:
@@ -443,7 +445,8 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: VitalStatus
-description: ''
+description: This element can be used to report whether the individual is living or
+  dead at the timepoint when the phenopacket was created (or if the status is unknown).
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   causeOfDeath:
@@ -452,7 +455,7 @@ attributes:
       rank:
         tag: rank
         value: 3
-    description: ''
+    description: Should be left blank if patient not known to be deceased
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.cause_of_death
@@ -468,7 +471,7 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: ''
+    description: one of UNKNOWN_STATUS, ALIVE, DECEASED.
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VitalStatus
@@ -481,7 +484,7 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: Number of days the patient was alive after their primary diagnosis
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:donor.survival_time
@@ -496,7 +499,7 @@ attributes:
       rank:
         tag: rank
         value: 2
-    description: ''
+    description: Should be left blank if patient not known to be deceased
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     rank: 1000
     owner: VitalStatus

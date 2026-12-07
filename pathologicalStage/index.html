@@ -418,6 +418,13 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#slot-characteristics" class="md-nav__link">
+    Slot Characteristics
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -485,6 +492,7 @@
 
 
 <h1 id="slot-pathologicalstage">Slot: pathologicalStage</h1>
+<p><em>Pathological stage, if applicable.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/pathologicalStage">phenopackets:pathologicalStage</a></p>
 <!-- no inheritance hierarchy -->
@@ -524,11 +532,26 @@
 <td><a href="../Biosample/">Biosample</a></td>
 </tr>
 <tr>
-<td>### Slot Characteristics</td>
+<td>### Cardinality and Requirements</td>
 <td></td>
 </tr>
 </tbody>
 </table>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recommended</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="slot-characteristics">Slot Characteristics</h3>
 <table>
 <thead>
 <tr>
@@ -594,7 +617,7 @@ annotations:
   rank:
     tag: rank
     value: 14
-description: ''
+description: Pathological stage, if applicable.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 narrow_mappings:
 - ARGO:specimen.pathological_tumour_staging_system
@@ -604,6 +627,7 @@ owner: Biosample
 domain_of:
 - Biosample
 range: OntologyClass
+recommended: true
 inlined: true
 
 </code></pre>

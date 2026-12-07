@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-file">Class: File</h1>
+<p><em>This message is used for information about a file.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/File">phenopackets:File</a></p>
 <div class="mermaid">erDiagram
@@ -289,13 +290,13 @@ File ||--}o DictionaryEntry : "fileAttributes, individualToFileIdentifiers"
 </tr>
 <tr>
 <td><a href="../individualToFileIdentifiers/">individualToFileIdentifiers</a></td>
-<td>* <br/> <a href="../DictionaryEntry/">DictionaryEntry</a></td>
+<td>* <em>recommended</em> <br/> <a href="../DictionaryEntry/">DictionaryEntry</a></td>
 <td>A map of identifiers mapping an individual to a sample in the file. The key values must correspond to the Individual::id for the individuals in the message, the values must map to the samples in the file.</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../uri/">uri</a></td>
-<td>0..1 <br/> <a href="../String/">String</a></td>
+<td>1 <br/> <a href="../String/">String</a></td>
 <td>URI for the file</td>
 <td>direct</td>
 </tr>
@@ -367,7 +368,7 @@ File ||--}o DictionaryEntry : "fileAttributes, individualToFileIdentifiers"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: File
-description: ''
+description: This message is used for information about a file.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   fileAttributes:
@@ -400,6 +401,7 @@ attributes:
     domain_of:
     - File
     range: DictionaryEntry
+    recommended: true
     multivalued: true
     inlined: true
   uri:
@@ -417,13 +419,14 @@ attributes:
     domain_of:
     - File
     range: string
+    required: true
 
 </code></pre>
 </details>
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: File
-description: ''
+description: This message is used for information about a file.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   fileAttributes:
@@ -458,6 +461,7 @@ attributes:
     domain_of:
     - File
     range: DictionaryEntry
+    recommended: true
     multivalued: true
     inlined: true
   uri:
@@ -476,6 +480,7 @@ attributes:
     domain_of:
     - File
     range: string
+    required: true
 
 </code></pre>
 </details>

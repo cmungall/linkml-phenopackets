@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-complexvalue">Class: ComplexValue</h1>
+<p><em>This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/ComplexValue">phenopackets:ComplexValue</a></p>
 <div class="mermaid">erDiagram
@@ -272,11 +273,11 @@ TypedQuantity {
 
 }
 
-ComplexValue ||--}o TypedQuantity : "typedQuantities"
-Quantity ||--|o OntologyClass : "unit"
+ComplexValue ||--}| TypedQuantity : "typedQuantities"
 Quantity ||--|o ReferenceRange : "referenceRange"
-TypedQuantity ||--|o OntologyClass : "type"
-TypedQuantity ||--|o Quantity : "quantity"
+Quantity ||--|| OntologyClass : "unit"
+TypedQuantity ||--|| OntologyClass : "type"
+TypedQuantity ||--|| Quantity : "quantity"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -293,7 +294,7 @@ TypedQuantity ||--|o Quantity : "quantity"
 <tbody>
 <tr>
 <td><a href="../typedQuantities/">typedQuantities</a></td>
-<td>* <br/> <a href="../TypedQuantity/">TypedQuantity</a></td>
+<td>1..* <br/> <a href="../TypedQuantity/">TypedQuantity</a></td>
 <td>The quantities required to fully describe the complex value. For example the systolic and diastolic blood pressure quantities</td>
 <td>direct</td>
 </tr>
@@ -347,7 +348,8 @@ TypedQuantity ||--|o Quantity : "quantity"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: ComplexValue
-description: ''
+description: This element is intended for complex measurements, such as blood pressure
+  where more than one component quantity is required to describe the measurement.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   typedQuantities:
@@ -363,6 +365,7 @@ attributes:
     domain_of:
     - ComplexValue
     range: TypedQuantity
+    required: true
     multivalued: true
     inlined_as_list: true
 
@@ -371,7 +374,8 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: ComplexValue
-description: ''
+description: This element is intended for complex measurements, such as blood pressure
+  where more than one component quantity is required to describe the measurement.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   typedQuantities:
@@ -388,6 +392,7 @@ attributes:
     domain_of:
     - ComplexValue
     range: TypedQuantity
+    required: true
     multivalued: true
     inlined: true
     inlined_as_list: true

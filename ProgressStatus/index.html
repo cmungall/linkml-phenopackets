@@ -473,27 +473,27 @@
 <tr>
 <td>UNKNOWN_PROGRESS</td>
 <td>None</td>
-<td></td>
+<td>No information is available about the diagnosis</td>
 </tr>
 <tr>
 <td>IN_PROGRESS</td>
 <td>None</td>
-<td></td>
+<td>No diagnosis has been found to date but additional differential diagnostic work is in progress.</td>
 </tr>
 <tr>
 <td>COMPLETED</td>
 <td>None</td>
-<td></td>
+<td>The work on the interpretation is complete.</td>
 </tr>
 <tr>
 <td>SOLVED</td>
 <td>None</td>
-<td></td>
+<td>The interpretation is complete and also considered to be a definitive diagnosis</td>
 </tr>
 <tr>
 <td>UNSOLVED</td>
 <td>None</td>
-<td></td>
+<td>The interpretation is complete but no definitive diagnosis was found</td>
 </tr>
 </tbody>
 </table>
@@ -508,7 +508,7 @@
 <tbody>
 <tr>
 <td><a href="../progressStatus/">progressStatus</a></td>
-<td></td>
+<td>The current resolution status.</td>
 </tr>
 </tbody>
 </table>
@@ -527,35 +527,37 @@ rank: 1000
 permissible_values:
   UNKNOWN_PROGRESS:
     text: UNKNOWN_PROGRESS
-    description: ''
+    description: No information is available about the diagnosis
     annotations:
       rank:
         tag: rank
         value: 0
   IN_PROGRESS:
     text: IN_PROGRESS
-    description: ''
+    description: No diagnosis has been found to date but additional differential diagnostic
+      work is in progress.
     annotations:
       rank:
         tag: rank
         value: 1
   COMPLETED:
     text: COMPLETED
-    description: ''
+    description: The work on the interpretation is complete.
     annotations:
       rank:
         tag: rank
         value: 2
   SOLVED:
     text: SOLVED
-    description: ''
+    description: The interpretation is complete and also considered to be a definitive
+      diagnosis
     annotations:
       rank:
         tag: rank
         value: 3
   UNSOLVED:
     text: UNSOLVED
-    description: ''
+    description: The interpretation is complete but no definitive diagnosis was found
     annotations:
       rank:
         tag: rank

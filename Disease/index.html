@@ -284,9 +284,10 @@ TimeInterval {
     string start  
 }
 
-AgeRange ||--|o Age : "end, start"
-Disease ||--|o OntologyClass : "laterality, primarySite, term"
+AgeRange ||--|| Age : "end, start"
+Disease ||--|o OntologyClass : "laterality, primarySite"
 Disease ||--|o TimeElement : "onset, resolution"
+Disease ||--|| OntologyClass : "term"
 Disease ||--}o OntologyClass : "clinicalTnmFinding, diseaseStage"
 TimeElement ||--|o Age : "age"
 TimeElement ||--|o AgeRange : "ageRange"
@@ -346,13 +347,13 @@ TimeElement ||--|o TimeInterval : "interval"
 <tr>
 <td><a href="../resolution/">resolution</a></td>
 <td>0..1 <br/> <a href="../TimeElement/">TimeElement</a></td>
-<td></td>
+<td>an element representing the age of resolution (abatement) of the disease</td>
 <td>direct</td>
 </tr>
 <tr>
 <td><a href="../term/">term</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
-<td>The identifier of this disease</td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent)</td>
 <td>direct</td>
 </tr>
 </tbody>
@@ -521,7 +522,8 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: an element representing the age of resolution (abatement) of the
+      disease
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     domain_of:
     - PhenotypicFeature
@@ -534,22 +536,8 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: The identifier of this disease
-    comments:
-    - note these are all equivalent
-    examples:
-    - value: MONDO:0007043
-      object:
-        id: MONDO:0007043
-    - value: OMIM:101600
-      object:
-        id: OMIM:101600
-    - value: Orphanet:710
-      object:
-        id: Orphanet:710
-    - value: DOID:14705
-      object:
-        id: DOID:14705
+    description: The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710,
+      DOID:14705 (note these are all equivalent)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:primary_diagnosis.submitter_primary_diagnosis_id
@@ -557,6 +545,7 @@ attributes:
     domain_of:
     - Disease
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>
@@ -688,7 +677,8 @@ attributes:
       rank:
         tag: rank
         value: 4
-    description: ''
+    description: an element representing the age of resolution (abatement) of the
+      disease
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     owner: Disease
     domain_of:
@@ -702,22 +692,8 @@ attributes:
       rank:
         tag: rank
         value: 1
-    description: The identifier of this disease
-    comments:
-    - note these are all equivalent
-    examples:
-    - value: MONDO:0007043
-      object:
-        id: MONDO:0007043
-    - value: OMIM:101600
-      object:
-        id: OMIM:101600
-    - value: Orphanet:710
-      object:
-        id: Orphanet:710
-    - value: DOID:14705
-      object:
-        id: DOID:14705
+    description: The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710,
+      DOID:14705 (note these are all equivalent)
     from_schema: https://w3id.org/linkml/phenopackets/phenopackets
     exact_mappings:
     - ARGO:primary_diagnosis.submitter_primary_diagnosis_id
@@ -726,6 +702,7 @@ attributes:
     domain_of:
     - Disease
     range: OntologyClass
+    required: true
     inlined: true
 
 </code></pre>

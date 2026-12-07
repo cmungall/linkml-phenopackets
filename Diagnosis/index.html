@@ -255,6 +255,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"></path></svg>
 </a>
 <h1 id="class-diagnosis">Class: Diagnosis</h1>
+<p><em>The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the <strong>resolution_status</strong> is <strong>UNSOLVED</strong> then there is no diagnosis.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/linkml/phenopackets/phenopackets/Diagnosis">phenopackets:Diagnosis</a></p>
 <div class="mermaid">erDiagram
@@ -282,11 +283,11 @@ VariantInterpretation {
     TherapeuticActionability therapeuticActionability  
 }
 
-Diagnosis ||--|o OntologyClass : "disease"
+Diagnosis ||--|| OntologyClass : "disease"
 Diagnosis ||--}o GenomicInterpretation : "genomicInterpretations"
 GenomicInterpretation ||--|o GeneDescriptor : "gene"
 GenomicInterpretation ||--|o VariantInterpretation : "variantInterpretation"
-VariantInterpretation ||--|o VariationDescriptor : "variationDescriptor"
+VariantInterpretation ||--|| VariationDescriptor : "variationDescriptor"
 
 </div>
 <!-- no inheritance hierarchy -->
@@ -303,7 +304,7 @@ VariantInterpretation ||--|o VariationDescriptor : "variationDescriptor"
 <tbody>
 <tr>
 <td><a href="../disease/">disease</a></td>
-<td>0..1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
+<td>1 <br/> <a href="../OntologyClass/">OntologyClass</a></td>
 <td>The disease/condition assigned to the diagnosis.Details about this disease may be contained in the <code>diseases</code> field in the Phenopacket.</td>
 <td>direct</td>
 </tr>
@@ -363,7 +364,11 @@ VariantInterpretation ||--|o VariationDescriptor : "variationDescriptor"
 <h3 id="direct">Direct</h3>
 <details>
 <pre><code class="language-yaml">name: Diagnosis
-description: ''
+description: The diagnosis element is meant to refer to the disease that is inferred
+  to be present in the individual or family being analyzed. The diagnosis can be made
+  by means of an analysis of the phenotypic or the genomic findings or both. The element
+  is optional because if the **resolution_status** is **UNSOLVED** then there is no
+  diagnosis.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   disease:
@@ -379,6 +384,7 @@ attributes:
     domain_of:
     - Diagnosis
     range: OntologyClass
+    required: true
     inlined: true
   genomicInterpretations:
     name: genomicInterpretations
@@ -401,7 +407,11 @@ attributes:
 <h3 id="induced">Induced</h3>
 <details>
 <pre><code class="language-yaml">name: Diagnosis
-description: ''
+description: The diagnosis element is meant to refer to the disease that is inferred
+  to be present in the individual or family being analyzed. The diagnosis can be made
+  by means of an analysis of the phenotypic or the genomic findings or both. The element
+  is optional because if the **resolution_status** is **UNSOLVED** then there is no
+  diagnosis.
 from_schema: https://w3id.org/linkml/phenopackets/phenopackets
 attributes:
   disease:
@@ -418,6 +428,7 @@ attributes:
     domain_of:
     - Diagnosis
     range: OntologyClass
+    required: true
     inlined: true
   genomicInterpretations:
     name: genomicInterpretations
