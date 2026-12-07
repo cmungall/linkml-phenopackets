@@ -5,19 +5,21 @@ classes:
       syntax: 
         annotations: 
           rank: 1
-        description: ''
+        description: A name for the expression syntax.
         range: string
+        required: true
       value: 
         annotations: 
           rank: 2
-        description: ''
+        description: The concept expression as a string.
         range: string
+        required: true
       version: 
         annotations: 
           rank: 3
-        description: ''
+        description: An optional version of the expression syntax.
         range: string
-    description: ''
+    description: The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for representing an object. Common examples of expressions for the description of molecular variation include the HGVS and ISCN nomenclatures.
     see_also: 
       - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression
   Extension: 
@@ -25,15 +27,17 @@ classes:
       name: 
         annotations: 
           rank: 1
-        description: ''
+        description: A name for the Extension.
         range: string
+        required: true
       value: 
         annotations: 
           rank: 2
-        description: ''
+        description: Any primitive or structured object.
         multivalued: true
         range: string
-    description: ''
+        required: true
+    description: The Extension class provides a means to extend descriptions with other attributes unique to a content provider. These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated exchange of message attributes when needed.
     see_also: 
       - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension
   GeneDescriptor: 
@@ -60,6 +64,7 @@ classes:
           rank: 2
         description: The primary gene symbol. Takes the place of the label field in a generic descriptor
         range: string
+        required: true
       valueId: 
         annotations: 
           rank: 1
@@ -70,13 +75,14 @@ classes:
           - 
             value: MGI:2385071
         range: string
+        required: true
       xrefs: 
         annotations: 
           rank: 6
         description: Related concept IDs (e.g. gene ortholog IDs) may be placed in xrefs
         multivalued: true
         range: string
-    description: ''
+    description: This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene Descriptors can be used to transmit the information that the gene is thought to play a causative role in the disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy reasons or because it is unknown.
     see_also: 
       - https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor
   VariationDescriptor: 
@@ -87,6 +93,7 @@ classes:
         description: We RECOMMEND that the allelic_state of variant be described by terms from the Genotype Ontology (GENO). These SHOULD descend from concept GENO:0000875.
         inlined: true
         range: OntologyClass
+        recommended: true
       alternateLabels: 
         annotations: 
           rank: 9
@@ -96,7 +103,7 @@ classes:
       description: 
         annotations: 
           rank: 4
-        description: ''
+        description: A free-text description of the variation
         range: string
       expressions: 
         annotations: 
@@ -108,7 +115,7 @@ classes:
       extensions: 
         annotations: 
           rank: 10
-        description: ''
+        description: List of resource-specific Extensions needed to describe the variation
         inlined_as_list: true
         multivalued: true
         range: Extension
@@ -122,12 +129,13 @@ classes:
         annotations: 
           percent_encoded: true
           rank: 1
-        description: ''
+        description: Descriptor ID; MUST be unique within document.
         range: string
+        required: true
       label: 
         annotations: 
           rank: 3
-        description: ''
+        description: A primary label for the variation
         range: string
       moleculeContext: 
         annotations: 
@@ -143,7 +151,7 @@ classes:
       variation: 
         annotations: 
           rank: 2
-        description: ''
+        description: The VRS `Variation` object
         range: Variation
       vcfRecord: 
         annotations: 
@@ -161,56 +169,66 @@ classes:
         description: Allele registry, ClinVar, or other related IDs should be included as xrefs
         multivalued: true
         range: string
-    description: ''
+    description: Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation of variation concepts provided by VRS.
+    see_also: 
+      - https://vrsatile.readthedocs.io
+      - https://vrs.ga4gh.org
   VcfRecord: 
     attributes: 
       alt: 
         annotations: 
           rank: 6
-        description: ''
+        description: Alternate base.
         range: string
+        required: true
       chrom: 
         annotations: 
           rank: 2
-        description: ''
+        description: Chromosome or contig identifier.
         range: string
+        required: true
       filter: 
         annotations: 
           rank: 8
-        description: ''
+        description: "Filter status: PASS if this position has passed all filters."
         range: string
       genomeAssembly: 
         annotations: 
           rank: 1
-        description: ''
+        description: Identifier for the genome assembly used to call the allele.
         range: string
+        required: true
       id: 
         annotations: 
           percent_encoded: true
           rank: 4
-        description: ''
+        description: "Identifier: Semicolon-separated list of unique identifiers where available. If this is a dbSNP variant thers number(s) should be used."
         range: string
       info: 
         annotations: 
           rank: 9
-        description: ''
+        description: "Additional information: Semicolon-separated series of additional information fields"
         range: string
       pos: 
         annotations: 
           rank: 3
-        description: ''
+        description: The reference position, with the 1st base having position 1.
         range: integer
+        required: true
       qual: 
         annotations: 
           rank: 7
-        description: ''
+        description: "Quality: Phred-scaled quality score for the assertion made in ALT."
         range: string
       ref: 
         annotations: 
           rank: 5
-        description: ''
+        description: Reference base.
         range: string
-    description: ''
+        required: true
+    description: This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file.
+    see_also: 
+      - https://samtools.github.io/hts-specs/VCFv4.3.pdf
 default_prefix: vrsatile
 description: Automatic translation of phenopackets protobuf to LinkML.
 enums: 

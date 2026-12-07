@@ -7,6 +7,7 @@ classes:
           rank: 1
         description: ISO8601 UTC timestamp for when this phenopacket was created in ISO "2018-03-01T00:00:00Z"
         range: string
+        required: true
       createdBy: 
         annotations: 
           rank: 2
@@ -14,6 +15,7 @@ classes:
         exact_mappings: 
           - ARGO:sample_registration.program_id
         range: string
+        required: true
       externalReferences: 
         annotations: 
           rank: 7
@@ -26,6 +28,7 @@ classes:
           rank: 6
         description: phenopacket-schema-version used to create this phenopacket
         range: string
+        required: true
       resources: 
         annotations: 
           rank: 4
@@ -45,7 +48,7 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: Update
-    description: ''
+    description: This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this.
   Resource: 
     attributes: 
       id: 
@@ -63,6 +66,7 @@ classes:
           - 
             value: mondo
         range: string
+        required: true
         see_also: 
           - http://obofoundry.org
       iriPrefix: 
@@ -70,6 +74,7 @@ classes:
           rank: 6
         description: "Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828"
         range: string
+        required: true
         see_also: 
           - https://github.com/prefixcommons/curie-util
       name: 
@@ -77,6 +82,7 @@ classes:
           rank: 2
         description: e.g. The Human Phenotype Ontology for OBO Ontologies, the value of this string SHOULD be the same as the title field on http://obofoundry.org however, this field is purely for information purposes and software should not encode any assumptions
         range: string
+        required: true
       namespacePrefix: 
         annotations: 
           rank: 5
@@ -89,6 +95,7 @@ classes:
           - 
             value: ECO
         range: string
+        required: true
       url: 
         annotations: 
           rank: 3
@@ -99,11 +106,13 @@ classes:
           - 
             value: http://purl.obolibrary.org/obo/hp.obo
         range: string
+        required: true
       version: 
         annotations: 
           rank: 4
         description: for OBO ontologies, this should be the versionIRI
         range: string
+        required: true
     description: Description of an external resource used for referencing an object. For example the resource may be an ontology such as the HPO or SNOMED.
     exact_mappings: 
       - FHIR:CodeSystem

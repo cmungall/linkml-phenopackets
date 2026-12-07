@@ -5,11 +5,12 @@ classes:
       persons: 
         annotations: 
           rank: 1
-        description: ''
+        description: list of family members in this pedigree.
         inlined_as_list: true
         multivalued: true
         range: Person
-    description: ''
+        required: true
+    description: This element is used to represent a pedigree to describe the family relationships of each sample along with their gender and phenotype (affected status). The information in this element is for use by programs for analysis of a multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a Mendelian disease.
     see_also: 
       - https://software.broadinstitute.org/gatk/documentation/article?id=11016
   Person: 
@@ -22,29 +23,33 @@ classes:
       familyId: 
         annotations: 
           rank: 1
-        description: ''
+        description: application specific identifier.
         range: string
+        required: true
       individualId: 
         annotations: 
           rank: 2
-        description: ''
+        description: application specific identifier.
         range: string
+        required: true
       maternalId: 
         annotations: 
           rank: 4
-        description: ''
+        description: application specific identifier.
         range: string
+        required: true
       paternalId: 
         annotations: 
           rank: 3
-        description: ''
+        description: application specific identifier.
         range: string
+        required: true
       sex: 
         annotations: 
           rank: 5
         description: ''
         range: Sex
-    description: ''
+    description: The `Person` class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus.
 default_prefix: pedigree
 description: Automatic translation of phenopackets protobuf to LinkML.
 enums: 
@@ -54,15 +59,15 @@ enums:
       MISSING: 
         annotations: 
           rank: 0
-        description: ''
+        description: It is unknown if the individual has the affected phenotype
       UNAFFECTED: 
         annotations: 
           rank: 1
-        description: ''
+        description: The individual does not show the affected phenotype of the proband
       AFFECTED: 
         annotations: 
           rank: 2
-        description: ''
+        description: The individual has the affected phenotype of the proband
 id: https://w3id.org/linkml/phenopackets/pedigree
 imports: 
   - linkml:types

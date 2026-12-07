@@ -10,6 +10,7 @@ classes:
           - 
             value: P40Y10M05D
         range: string
+        required: true
     description: In FHIR this is represented as a UCUM measurement - http://unitsofmeasure.org/trac/
     see_also: 
       - http://build.fhir.org/datatypes
@@ -20,14 +21,16 @@ classes:
       end: 
         annotations: 
           rank: 2
-        description: ''
+        description: An Age message
         range: Age
+        required: true
       start: 
         annotations: 
           rank: 1
-        description: ''
+        description: An Age message
         range: Age
-    description: ''
+        required: true
+    description: The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.
   DictionaryEntry: 
     attributes: 
       key: 
@@ -52,21 +55,23 @@ classes:
           - FHIR:Condition.evidence.code
         inlined: true
         range: OntologyClass
+        required: true
         see_also: 
           - http://purl.obolibrary.org/obo/eco.owl
       reference: 
         annotations: 
           rank: 2
-        description: ''
+        description: Representation of the source of the evidence
         exact_mappings: 
           - FHIR:Condition.evidence.detail
         inlined: true
         range: ExternalReference
-    description: ''
+    description: This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We recommend the use of terms from the Evidence & Conclusion Ontology (ECO)
     exact_mappings: 
       - FHIR:Condition.evidence
     see_also: 
       - https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence
+      - http://purl.obolibrary.org/obo/eco.owl
   ExternalReference: 
     attributes: 
       description: 
@@ -84,6 +89,7 @@ classes:
         exact_mappings: 
           - FHIR:Reference.identifier
         range: string
+        recommended: true
       reference: 
         annotations: 
           rank: 2
@@ -91,7 +97,8 @@ classes:
         exact_mappings: 
           - FHIR:Reference.reference
         range: string
-    description: ''
+        recommended: true
+    description: This element encodes information about an external reference. One typical use case for this elements is to provide a reference to a published article by showing its PubMed identifier as a part of an Evidence element.
     exact_mappings: 
       - FHIR:Reference
     see_also: 
@@ -112,6 +119,7 @@ classes:
         inlined: true
         multivalued: true
         range: DictionaryEntry
+        recommended: true
       uri: 
         annotations: 
           rank: 1
@@ -122,20 +130,23 @@ classes:
           - 
             value: https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444
         range: string
-    description: ''
+        required: true
+    description: This message is used for information about a file.
   GestationalAge: 
     attributes: 
       days: 
         annotations: 
           rank: 2
-        description: ''
+        description: If available
         range: integer
+        recommended: true
       weeks: 
         annotations: 
           rank: 1
-        description: ''
+        description: Completed weeks of gestation according to the above definition.
         range: integer
-    description: ''
+        required: true
+    description: Gestational age (or menstrual age) is the time elapsed between the first day of the last normal menstrual period and the day of delivery. The first day of the last menstrual period occurs approximately 2 weeks before ovulation and approximately 3 weeks before implantation of the blastocyst. Because most women know when their last period began but not when ovulation occurred, this definition traditionally has been used when estimating the expected date of delivery. In contrast, chronological age (or postnatal age) is the time elapsed after birth.
   OntologyClass: 
     aliases: 
       - term
@@ -165,6 +176,7 @@ classes:
           - 
             value: Abnormality of cardiovascular system
         range: string
+        required: true
     description: A class (aka term, concept) in an ontology.
     exact_mappings: 
       - FHIR:CodeableConcept
@@ -178,7 +190,7 @@ classes:
       bodySite: 
         annotations: 
           rank: 2
-        description: ''
+        description: specific body site where the procedure was performed
         exact_mappings: 
           - FHIR:Procedure.bodySite
         inlined: true
@@ -186,11 +198,12 @@ classes:
       code: 
         annotations: 
           rank: 1
-        description: ''
+        description: clinical procedure performed.
         exact_mappings: 
           - FHIR:Procedure.code
         inlined: true
         range: OntologyClass
+        required: true
       performed: 
         annotations: 
           rank: 3
@@ -207,36 +220,36 @@ classes:
       age: 
         annotations: 
           rank: 1
-        description: ''
+        description: represents age as a ISO8601 duration (e.g., P40Y10M05D).
         range: Age
       ageRange: 
         annotations: 
           rank: 2
-        description: ''
+        description: indicates that the individual's age lies within a given range
         range: AgeRange
       gestationalAge: 
         annotations: 
           rank: 6
-        description: ''
+        description: measure of the age of a pregnancy
         range: GestationalAge
       interval: 
         annotations: 
           rank: 5
-        description: ''
+        description: indicates an interval of time
         inlined: true
         range: TimeInterval
       ontologyClass: 
         annotations: 
           rank: 3
-        description: ''
+        description: indicates the age of the individual as an ontology class
         inlined: true
         range: OntologyClass
       timestamp: 
         annotations: 
           rank: 4
-        description: ''
+        description: indicates a specific time
         range: string
-    description: ''
+    description: This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting with version 2, other elements will be required to use a TimeElement rather than any of the more specific elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the phenotypic feature. Version 2 will replace this with a `TimeElement`. This will mean that all references to time and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the hospital.
     rules: 
       - 
         annotations: 
@@ -272,14 +285,16 @@ classes:
       end: 
         annotations: 
           rank: 2
-        description: ''
+        description: end of interval.
         range: string
+        required: true
       start: 
         annotations: 
           rank: 1
-        description: ''
+        description: begin of interval.
         range: string
-    description: ''
+        required: true
+    description: An time interval is meant to denote an interval of time whose begin and end is defined by Timestamp.
 default_prefix: base
 description: Automatic translation of phenopackets protobuf to LinkML.
 enums: {}

@@ -5,7 +5,7 @@ classes:
       description: 
         annotations: 
           rank: 2
-        description: ''
+        description: text description of the cohort
         range: string
       files: 
         annotations: 
@@ -18,15 +18,17 @@ classes:
         annotations: 
           percent_encoded: true
           rank: 1
-        description: ''
+        description: An arbitrary identifier for the cohort.
         range: string
+        required: true
       members: 
         annotations: 
           rank: 3
-        description: ''
+        description: Phenopackets that represent members of the cohort.
         inlined_as_list: true
         multivalued: true
         range: Phenopacket
+        required: true
       metaData: 
         annotations: 
           rank: 5
@@ -55,6 +57,7 @@ classes:
           rank: 1
         description: An identifier specific for this family.
         range: string
+        required: true
       metaData: 
         annotations: 
           rank: 6
@@ -67,12 +70,14 @@ classes:
           rank: 4
         description: The pedigree defining the relations between the proband and their relatives. Pedigree.individual_id should map to the PhenoPacket.Individual.id
         range: Pedigree
+        required: true
       proband: 
         annotations: 
           rank: 2
         description: The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient
         inlined: true
         range: Phenopacket
+        required: true
       relatives: 
         annotations: 
           rank: 3
@@ -112,10 +117,11 @@ classes:
           rank: 1
         description: An identifier specific for this phenopacket.
         range: string
+        required: true
       interpretations: 
         annotations: 
           rank: 6
-        description: ''
+        description: Interpretations related to this phenopacket
         inlined_as_list: true
         multivalued: true
         range: Interpretation
@@ -129,7 +135,7 @@ classes:
       medicalActions: 
         annotations: 
           rank: 9
-        description: ''
+        description: Medical actions performed
         inlined_as_list: true
         multivalued: true
         range: MedicalAction
@@ -147,12 +153,14 @@ classes:
         inlined_as_list: true
         multivalued: true
         range: PhenotypicFeature
+        recommended: true
       subject: 
         annotations: 
           rank: 2
         description: The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient
         inlined: true
         range: Individual
+        recommended: true
     description: An anonymous phenotypic description of an individual or biosample with potential genes of interest and/or diagnoses.  This is a bundle of high-level concepts with no specifically defined relational concepts. It is expected that the resources sharing the phenopackets will define and enforce their own semantics and level of requirements for included fields.
     tree_root: true
 default_prefix: phenopackets

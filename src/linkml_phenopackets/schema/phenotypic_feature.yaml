@@ -15,6 +15,7 @@ classes:
         description: Evidences for how the phenotype was determined.
         multivalued: true
         range: Evidence
+        recommended: true
       excluded: 
         annotations: 
           rank: 3
@@ -40,7 +41,7 @@ classes:
       resolution: 
         annotations: 
           rank: 7
-        description: ''
+        description: Age or time at which the feature resolved or abated.
         inlined: true
         range: TimeElement
       severity: 
@@ -66,6 +67,7 @@ classes:
             value: HP:0001363
         inlined: true
         range: OntologyClass
+        required: true
     description: An individual phenotypic feature, observed as either present or absent (negated), with possible onset, modifiers and frequency
     related_mappings: 
       - FHIR:Condition
