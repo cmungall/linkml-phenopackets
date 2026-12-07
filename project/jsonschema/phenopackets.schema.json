@@ -63,42 +63,32 @@
                     "examples": [
                         "P40Y10M05D"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 }
             },
+            "required": [
+                "iso8601duration"
+            ],
             "title": "Age",
             "type": "object"
         },
         "AgeRange": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.",
             "properties": {
                 "end": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Age"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/Age",
+                    "description": "An Age message"
                 },
                 "start": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Age"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/Age",
+                    "description": "An Age message"
                 }
             },
+            "required": [
+                "end",
+                "start"
+            ],
             "title": "AgeRange",
             "type": "object"
         },
@@ -363,10 +353,7 @@
                 },
                 "id": {
                     "description": "The Biosample id This is unique in the context of the server instance.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "individualId": {
                     "description": "The id of the individual this biosample was derived from.",
@@ -387,7 +374,7 @@
                     "description": "This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)"
                 },
                 "measurements": {
-                    "description": "",
+                    "description": "List of measurements of the sample",
                     "items": {
                         "$ref": "#/$defs/Measurement"
                     },
@@ -405,10 +392,10 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Pathological stage, if applicable."
                 },
                 "pathologicalTnmFinding": {
-                    "description": "",
+                    "description": "Pathological TNM findings, if applicable.",
                     "items": {
                         "$ref": "#/$defs/OntologyClass"
                     },
@@ -491,12 +478,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "NCBI taxonomic identifier (NCBITaxon) of the sample",
-                    "examples": [
-                        {
-                            "id": "NCBITaxon:9606"
-                        }
-                    ]
+                    "description": "NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606"
                 },
                 "timeOfCollection": {
                     "anyOf": [
@@ -532,6 +514,9 @@
                     "description": "Is the specimen tissue from the primary tumor, a metastasis or a recurrence? Most likely a child term of NCIT:C7062 (Neoplasm by Special Category) NCIT:C3677 (Benign Neoplasm) NCIT:C84509 (Primary Malignant Neoplasm) NCIT:C95606 (Second Primary Malignant Neoplasm) NCIT:C3261 (Metastatic Neoplasm) NCIT:C4813 (Recurrent Malignant Neoplasm)"
                 }
             },
+            "required": [
+                "id"
+            ],
             "title": "Biosample",
             "type": "object"
         },
@@ -580,7 +565,7 @@
             "description": "A group of individuals related in some phenotypic or genotypic aspect.",
             "properties": {
                 "description": {
-                    "description": "",
+                    "description": "text description of the cohort",
                     "type": [
                         "string",
                         "null"
@@ -597,21 +582,15 @@
                     ]
                 },
                 "id": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "An arbitrary identifier for the cohort.",
+                    "type": "string"
                 },
                 "members": {
-                    "description": "",
+                    "description": "Phenopackets that represent members of the cohort.",
                     "items": {
                         "$ref": "#/$defs/Phenopacket"
                     },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
+                    "type": "array"
                 },
                 "metaData": {
                     "$ref": "#/$defs/MetaData",
@@ -619,6 +598,8 @@
                 }
             },
             "required": [
+                "id",
+                "members",
                 "metaData"
             ],
             "title": "Cohort",
@@ -626,19 +607,19 @@
         },
         "ComplexValue": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement.",
             "properties": {
                 "typedQuantities": {
                     "description": "The quantities required to fully describe the complex value. For example the systolic and diastolic blood pressure quantities",
                     "items": {
                         "$ref": "#/$defs/TypedQuantity"
                     },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
+                    "type": "array"
                 }
             },
+            "required": [
+                "typedQuantities"
+            ],
             "title": "ComplexValue",
             "type": "object"
         },
@@ -929,17 +910,10 @@
         },
         "Diagnosis": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the **resolution_status** is **UNSOLVED** then there is no diagnosis.",
             "properties": {
                 "disease": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "The disease/condition assigned to the diagnosis.Details about this disease may be contained in the `diseases` field in the Phenopacket."
                 },
                 "genomicInterpretations": {
@@ -953,6 +927,9 @@
                     ]
                 }
             },
+            "required": [
+                "disease"
+            ],
             "title": "Diagnosis",
             "type": "object"
         },
@@ -1071,34 +1048,16 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "an element representing the age of resolution (abatement) of the disease"
                 },
                 "term": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": "The identifier of this disease",
-                    "examples": [
-                        {
-                            "id": "MONDO:0007043"
-                        },
-                        {
-                            "id": "OMIM:101600"
-                        },
-                        {
-                            "id": "Orphanet:710"
-                        },
-                        {
-                            "id": "DOID:14705"
-                        }
-                    ]
+                    "$ref": "#/$defs/OntologyClass",
+                    "description": "The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent)"
                 }
             },
+            "required": [
+                "term"
+            ],
             "title": "Disease",
             "type": "object"
         },
@@ -1107,39 +1066,23 @@
             "description": "e.g. 50mg/ml 3 times daily for two weeks",
             "properties": {
                 "interval": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/TimeInterval"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/TimeInterval",
+                    "description": "The specific interval over which the dosage was administered in the indicated quantity."
                 },
                 "quantity": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Quantity"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/Quantity",
+                    "description": "Amount administered in one dose."
                 },
                 "scheduleFrequency": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/OntologyClass",
+                    "description": "how often doses are administered per day (or other indicated duration)."
                 }
             },
+            "required": [
+                "interval",
+                "quantity",
+                "scheduleFrequency"
+            ],
             "title": "DoseInterval",
             "type": "object"
         },
@@ -1156,17 +1099,10 @@
         },
         "Evidence": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We recommend the use of terms from the Evidence & Conclusion Ontology (ECO)",
             "properties": {
                 "evidenceCode": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)"
                 },
                 "reference": {
@@ -1178,69 +1114,68 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Representation of the source of the evidence"
                 }
             },
+            "required": [
+                "evidenceCode"
+            ],
             "title": "Evidence",
             "type": "object"
         },
         "Expression": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for representing an object. Common examples of expressions for the description of molecular variation include the HGVS and ISCN nomenclatures.",
             "properties": {
                 "syntax": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "A name for the expression syntax.",
+                    "type": "string"
                 },
                 "value": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "The concept expression as a string.",
+                    "type": "string"
                 },
                 "version": {
-                    "description": "",
+                    "description": "An optional version of the expression syntax.",
                     "type": [
                         "string",
                         "null"
                     ]
                 }
             },
+            "required": [
+                "syntax",
+                "value"
+            ],
             "title": "Expression",
             "type": "object"
         },
         "Extension": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The Extension class provides a means to extend descriptions with other attributes unique to a content provider. These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated exchange of message attributes when needed.",
             "properties": {
                 "name": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "A name for the Extension.",
+                    "type": "string"
                 },
                 "value": {
-                    "description": "",
+                    "description": "Any primitive or structured object.",
                     "items": {
                         "type": "string"
                     },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
+                    "type": "array"
                 }
             },
+            "required": [
+                "name",
+                "value"
+            ],
             "title": "Extension",
             "type": "object"
         },
         "ExternalReference": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element encodes information about an external reference. One typical use case for this elements is to provide a reference to a published article by showing its PubMed identifier as a part of an Evidence element.",
             "properties": {
                 "description": {
                     "description": "Human readable title or display string for the reference",
@@ -1290,35 +1225,18 @@
                 },
                 "id": {
                     "description": "An identifier specific for this family.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "metaData": {
                     "$ref": "#/$defs/MetaData",
                     "description": "Structured definitions of the resources and ontologies used within the phenopacket."
                 },
                 "pedigree": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Pedigree"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/Pedigree",
                     "description": "The pedigree defining the relations between the proband and their relatives. Pedigree.individual_id should map to the PhenoPacket.Individual.id"
                 },
                 "proband": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Phenopacket"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/Phenopacket",
                     "description": "The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient"
                 },
                 "relatives": {
@@ -1333,7 +1251,10 @@
                 }
             },
             "required": [
-                "metaData"
+                "id",
+                "metaData",
+                "pedigree",
+                "proband"
             ],
             "title": "Family",
             "type": "object"
@@ -1371,7 +1292,7 @@
         },
         "File": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This message is used for information about a file.",
             "properties": {
                 "fileAttributes": {
                     "additionalProperties": {
@@ -1421,12 +1342,12 @@
                         "file://data/genomes/file1.vcf.gz",
                         "https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 }
             },
+            "required": [
+                "uri"
+            ],
             "title": "File",
             "type": "object"
         },
@@ -1466,7 +1387,7 @@
         },
         "GeneDescriptor": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene Descriptors can be used to transmit the information that the gene is thought to play a causative role in the disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy reasons or because it is unknown.",
             "properties": {
                 "alternateIds": {
                     "description": "Alternate IDs (should be CURIE) for the same concept may be placed in alternate_ids",
@@ -1497,10 +1418,7 @@
                 },
                 "symbol": {
                     "description": "The primary gene symbol. Takes the place of the label field in a generic descriptor",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "valueId": {
                     "description": "The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor",
@@ -1508,10 +1426,7 @@
                         "HGNC:3477",
                         "MGI:2385071"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "xrefs": {
                     "description": "Related concept IDs (e.g. gene ortholog IDs) may be placed in xrefs",
@@ -1524,6 +1439,10 @@
                     ]
                 }
             },
+            "required": [
+                "symbol",
+                "valueId"
+            ],
             "title": "GeneDescriptor",
             "type": "object"
         },
@@ -1551,14 +1470,11 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "status of the interpretation."
                 },
                 "subjectOrBiosampleId": {
                     "description": "identifier for the subject of the interpretation. This MUST be the individual id or a biosample id of the enclosing phenopacket.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "variantInterpretation": {
                     "anyOf": [
@@ -1572,6 +1488,9 @@
                     "description": ""
                 }
             },
+            "required": [
+                "subjectOrBiosampleId"
+            ],
             "then": {
                 "oneOf": [
                     {
@@ -1597,23 +1516,23 @@
         },
         "GestationalAge": {
             "additionalProperties": false,
-            "description": "",
+            "description": "Gestational age (or menstrual age) is the time elapsed between the first day of the last normal menstrual period and the day of delivery. The first day of the last menstrual period occurs approximately 2 weeks before ovulation and approximately 3 weeks before implantation of the blastocyst. Because most women know when their last period began but not when ovulation occurred, this definition traditionally has been used when estimating the expected date of delivery. In contrast, chronological age (or postnatal age) is the time elapsed after birth.",
             "properties": {
                 "days": {
-                    "description": "",
+                    "description": "If available",
                     "type": [
                         "integer",
                         "null"
                     ]
                 },
                 "weeks": {
-                    "description": "",
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
+                    "description": "Completed weeks of gestation according to the above definition.",
+                    "type": "integer"
                 }
             },
+            "required": [
+                "weeks"
+            ],
             "title": "GestationalAge",
             "type": "object"
         },
@@ -1758,10 +1677,7 @@
                 },
                 "id": {
                     "description": "An identifier for the individual. This must be unique within the record.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "karyotypicSex": {
                     "anyOf": [
@@ -1794,15 +1710,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level",
-                    "examples": [
-                        {
-                            "id": "NCBITaxon:9606"
-                        },
-                        {
-                            "id": "NCBITaxon:1337"
-                        }
-                    ]
+                    "description": "NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level"
                 },
                 "timeAtLastEncounter": {
                     "anyOf": [
@@ -1827,12 +1735,15 @@
                     "description": "Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected."
                 }
             },
+            "required": [
+                "id"
+            ],
             "title": "Individual",
             "type": "object"
         },
         "Interpretation": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic laboratory.",
             "properties": {
                 "diagnosis": {
                     "anyOf": [
@@ -1847,10 +1758,7 @@
                 },
                 "id": {
                     "description": "id of the interpretation",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "progressStatus": {
                     "anyOf": [
@@ -1861,16 +1769,19 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "The current resolution status."
                 },
                 "summary": {
-                    "description": "",
+                    "description": "Additional data about this interpretation",
                     "type": [
                         "string",
                         "null"
                     ]
                 }
             },
+            "required": [
+                "id"
+            ],
             "title": "Interpretation",
             "type": "object"
         },
@@ -1987,17 +1898,10 @@
         },
         "Measurement": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.",
             "properties": {
                 "assay": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "An ontology class which describes the assay used to produce the measurement.",
                     "examples": [
                         {
@@ -2062,6 +1966,9 @@
                     "description": ""
                 }
             },
+            "required": [
+                "assay"
+            ],
             "then": {
                 "oneOf": [
                     {
@@ -2090,7 +1997,7 @@
             "description": "medication, procedure, other actions taken for clinical management",
             "properties": {
                 "adverseEvents": {
-                    "description": "",
+                    "description": "Any adverse effects experienced by the patient attributed to the treatment",
                     "items": {
                         "$ref": "#/$defs/OntologyClass"
                     },
@@ -2130,7 +2037,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "How the patient responded to the treatment"
                 },
                 "therapeuticRegimen": {
                     "anyOf": [
@@ -2185,7 +2092,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "The reason that the treatment was stopped."
                 }
             },
             "then": {
@@ -2245,21 +2152,15 @@
         },
         "MetaData": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this.",
             "properties": {
                 "created": {
                     "description": "ISO8601 UTC timestamp for when this phenopacket was created in ISO \"2018-03-01T00:00:00Z\"",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "createdBy": {
                     "description": "some kind of identifier for the contributor/ program",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "externalReferences": {
                     "description": "External identifiers for this message. These are considered different representation of the same record, not records which are in some other relation with the record at hand. For example this might be a PubMed reference to a study in which the individuals are reported.",
@@ -2273,10 +2174,7 @@
                 },
                 "phenopacketSchemaVersion": {
                     "description": "phenopacket-schema-version used to create this phenopacket",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "resources": {
                     "description": "a listing of the ontologies and resources referenced in the phenopacket",
@@ -2306,6 +2204,11 @@
                     ]
                 }
             },
+            "required": [
+                "created",
+                "createdBy",
+                "phenopacketSchemaVersion"
+            ],
             "title": "MetaData",
             "type": "object"
         },
@@ -2443,14 +2346,12 @@
                     "examples": [
                         "Abnormality of cardiovascular system"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 }
             },
             "required": [
-                "id"
+                "id",
+                "label"
             ],
             "title": "OntologyClass",
             "type": "object"
@@ -2479,25 +2380,25 @@
         },
         "Pedigree": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element is used to represent a pedigree to describe the family relationships of each sample along with their gender and phenotype (affected status). The information in this element is for use by programs for analysis of a multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a Mendelian disease.",
             "properties": {
                 "persons": {
-                    "description": "",
+                    "description": "list of family members in this pedigree.",
                     "items": {
                         "$ref": "#/$defs/Person"
                     },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
+                    "type": "array"
                 }
             },
+            "required": [
+                "persons"
+            ],
             "title": "Pedigree",
             "type": "object"
         },
         "Person": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The `Person` class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus.",
             "properties": {
                 "affectedStatus": {
                     "anyOf": [
@@ -2511,32 +2412,20 @@
                     "description": ""
                 },
                 "familyId": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "application specific identifier.",
+                    "type": "string"
                 },
                 "individualId": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "application specific identifier.",
+                    "type": "string"
                 },
                 "maternalId": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "application specific identifier.",
+                    "type": "string"
                 },
                 "paternalId": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "application specific identifier.",
+                    "type": "string"
                 },
                 "sex": {
                     "anyOf": [
@@ -2550,6 +2439,12 @@
                     "description": ""
                 }
             },
+            "required": [
+                "familyId",
+                "individualId",
+                "maternalId",
+                "paternalId"
+            ],
             "title": "Person",
             "type": "object"
         },
@@ -2589,13 +2484,10 @@
                 },
                 "id": {
                     "description": "An identifier specific for this phenopacket.",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "interpretations": {
-                    "description": "",
+                    "description": "Interpretations related to this phenopacket",
                     "items": {
                         "$ref": "#/$defs/Interpretation"
                     },
@@ -2615,7 +2507,7 @@
                     ]
                 },
                 "medicalActions": {
-                    "description": "",
+                    "description": "Medical actions performed",
                     "items": {
                         "$ref": "#/$defs/MedicalAction"
                     },
@@ -2651,6 +2543,7 @@
                 }
             },
             "required": [
+                "id",
                 "metaData"
             ],
             "title": "Phenopacket",
@@ -2714,7 +2607,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Age or time at which the feature resolved or abated."
                 },
                 "severity": {
                     "anyOf": [
@@ -2728,14 +2621,7 @@
                     "description": "Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities"
                 },
                 "type": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "The primary ontology class which describes the phenotype.",
                     "examples": [
                         {
@@ -2745,6 +2631,9 @@
                     ]
                 }
             },
+            "required": [
+                "type"
+            ],
             "title": "PhenotypicFeature",
             "type": "object"
         },
@@ -2761,18 +2650,11 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "specific body site where the procedure was performed"
                 },
                 "code": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/OntologyClass",
+                    "description": "clinical procedure performed."
                 },
                 "performed": {
                     "anyOf": [
@@ -2786,6 +2668,9 @@
                     "description": "When the procedure was performed."
                 }
             },
+            "required": [
+                "code"
+            ],
             "title": "Procedure",
             "type": "object"
         },
@@ -2803,7 +2688,7 @@
         },
         "Quantity": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number.",
             "properties": {
                 "referenceRange": {
                     "anyOf": [
@@ -2817,24 +2702,18 @@
                     "description": "Reference range for the quantity e.g. The normal range of platelets is 150,000 to 450,000 platelets/uL."
                 },
                 "unit": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo"
                 },
                 "value": {
                     "description": "the  value of the quantity in the units  e.g. 2.0 mg",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
+                    "type": "number"
                 }
             },
+            "required": [
+                "unit",
+                "value"
+            ],
             "title": "Quantity",
             "type": "object"
         },
@@ -2870,34 +2749,26 @@
         },
         "ReferenceRange": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This elements is provided to support the Measurement element, which can be used to report a numerical value such as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000 platelets per microliter.",
             "properties": {
                 "high": {
-                    "description": "",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
+                    "description": "upper range of normal.",
+                    "type": "number"
                 },
                 "low": {
-                    "description": "",
-                    "type": [
-                        "number",
-                        "null"
-                    ]
+                    "description": "lower range of normal.",
+                    "type": "number"
                 },
                 "unit": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/OntologyClass",
+                    "description": "Ontology term describing the unit."
                 }
             },
+            "required": [
+                "high",
+                "low",
+                "unit"
+            ],
             "title": "ReferenceRange",
             "type": "object"
         },
@@ -3041,24 +2912,15 @@
                         "mp",
                         "mondo"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "iriPrefix": {
                     "description": "Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "name": {
                     "description": "e.g. The Human Phenotype Ontology for OBO Ontologies, the value of this string SHOULD be the same as the title field on http://obofoundry.org however, this field is purely for information purposes and software should not encode any assumptions",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "namespacePrefix": {
                     "description": "The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI",
@@ -3067,10 +2929,7 @@
                         "MP",
                         "ECO"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "url": {
                     "description": "For OBO ontologies, this should always be the PURL",
@@ -3078,19 +2937,21 @@
                         "http://purl.obolibrary.org/obo/hp.owl",
                         "http://purl.obolibrary.org/obo/hp.obo"
                     ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 },
                 "version": {
                     "description": "for OBO ontologies, this should be the versionIRI",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "type": "string"
                 }
             },
+            "required": [
+                "id",
+                "iriPrefix",
+                "name",
+                "namespacePrefix",
+                "url",
+                "version"
+            ],
             "title": "Resource",
             "type": "object"
         },
@@ -3579,7 +3440,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Current status of the regimen for the enclosing MedicalAction on the Individual."
                 },
                 "startTime": {
                     "anyOf": [
@@ -3618,7 +3479,7 @@
         },
         "TimeElement": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting with version 2, other elements will be required to use a TimeElement rather than any of the more specific elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the phenotypic feature. Version 2 will replace this with a `TimeElement`. This will mean that all references to time and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the hospital.",
             "properties": {
                 "age": {
                     "anyOf": [
@@ -3629,7 +3490,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "represents age as a ISO8601 duration (e.g., P40Y10M05D)."
                 },
                 "ageRange": {
                     "anyOf": [
@@ -3640,7 +3501,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "indicates that the individual's age lies within a given range"
                 },
                 "gestationalAge": {
                     "anyOf": [
@@ -3651,7 +3512,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "measure of the age of a pregnancy"
                 },
                 "interval": {
                     "anyOf": [
@@ -3662,7 +3523,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "indicates an interval of time"
                 },
                 "ontologyClass": {
                     "anyOf": [
@@ -3673,10 +3534,10 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "indicates the age of the individual as an ontology class"
                 },
                 "timestamp": {
-                    "description": "",
+                    "description": "indicates a specific time",
                     "type": [
                         "string",
                         "null"
@@ -3740,23 +3601,21 @@
         },
         "TimeInterval": {
             "additionalProperties": false,
-            "description": "",
+            "description": "An time interval is meant to denote an interval of time whose begin and end is defined by Timestamp.",
             "properties": {
                 "end": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "end of interval.",
+                    "type": "string"
                 },
                 "start": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "begin of interval.",
+                    "type": "string"
                 }
             },
+            "required": [
+                "end",
+                "start"
+            ],
             "title": "TimeInterval",
             "type": "object"
         },
@@ -3787,14 +3646,7 @@
             "description": "treatment with an agent, such as a drug",
             "properties": {
                 "agent": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "for instance, DrugCentral, RxNorm Drugbank concept"
                 },
                 "cumulativeDose": {
@@ -3806,10 +3658,10 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "The cumulative dose administered during the period of the treatment."
                 },
                 "doseIntervals": {
-                    "description": "",
+                    "description": "dosages.",
                     "items": {
                         "$ref": "#/$defs/DoseInterval"
                     },
@@ -3827,7 +3679,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Context of the drug administration"
                 },
                 "routeOfAdministration": {
                     "anyOf": [
@@ -3841,6 +3693,9 @@
                     "description": "For instance, NCIT subhierarchy: Route of Administration (Code C38114)"
                 }
             },
+            "required": [
+                "agent"
+            ],
             "title": "Treatment",
             "type": "object"
         },
@@ -3849,28 +3704,18 @@
             "description": "For complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement",
             "properties": {
                 "quantity": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/Quantity"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/Quantity",
                     "description": "e.g. mm Hg"
                 },
                 "type": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/OntologyClass"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
+                    "$ref": "#/$defs/OntologyClass",
                     "description": "e.g. diastolic, systolic"
                 }
             },
+            "required": [
+                "quantity",
+                "type"
+            ],
             "title": "TypedQuantity",
             "type": "object"
         },
@@ -3999,7 +3844,7 @@
         },
         "Value": {
             "additionalProperties": false,
-            "description": "",
+            "description": "The value element is meant to be used as part of the Measurement element, and it represents the outcome of a measurment.",
             "properties": {
                 "ontologyClass": {
                     "anyOf": [
@@ -4060,7 +3905,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED"
                 },
                 "therapeuticActionability": {
                     "anyOf": [
@@ -4071,20 +3916,16 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY"
                 },
                 "variationDescriptor": {
-                    "anyOf": [
-                        {
-                            "$ref": "#/$defs/VariationDescriptor"
-                        },
-                        {
-                            "type": "null"
-                        }
-                    ],
-                    "description": ""
+                    "$ref": "#/$defs/VariationDescriptor",
+                    "description": "a genetic/genomic variant"
                 }
             },
+            "required": [
+                "variationDescriptor"
+            ],
             "title": "VariantInterpretation",
             "type": "object"
         },
@@ -4197,7 +4038,7 @@
         },
         "VariationDescriptor": {
             "additionalProperties": false,
-            "description": "",
+            "description": "Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation of variation concepts provided by VRS.",
             "properties": {
                 "allelicState": {
                     "anyOf": [
@@ -4221,7 +4062,7 @@
                     ]
                 },
                 "description": {
-                    "description": "",
+                    "description": "A free-text description of the variation",
                     "type": [
                         "string",
                         "null"
@@ -4238,7 +4079,7 @@
                     ]
                 },
                 "extensions": {
-                    "description": "",
+                    "description": "List of resource-specific Extensions needed to describe the variation",
                     "items": {
                         "$ref": "#/$defs/Extension"
                     },
@@ -4259,14 +4100,11 @@
                     "description": "A specific gene context that applies to this variant."
                 },
                 "id": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "Descriptor ID; MUST be unique within document.",
+                    "type": "string"
                 },
                 "label": {
-                    "description": "",
+                    "description": "A primary label for the variation",
                     "type": [
                         "string",
                         "null"
@@ -4303,7 +4141,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "The VRS `Variation` object"
                 },
                 "vcfRecord": {
                     "anyOf": [
@@ -4334,6 +4172,9 @@
                     ]
                 }
             },
+            "required": [
+                "id"
+            ],
             "title": "VariationDescriptor",
             "type": "object"
         },
@@ -4486,78 +4327,70 @@
         },
         "VcfRecord": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file.",
             "properties": {
                 "alt": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "Alternate base.",
+                    "type": "string"
                 },
                 "chrom": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "Chromosome or contig identifier.",
+                    "type": "string"
                 },
                 "filter": {
-                    "description": "",
+                    "description": "Filter status: PASS if this position has passed all filters.",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "genomeAssembly": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "Identifier for the genome assembly used to call the allele.",
+                    "type": "string"
                 },
                 "id": {
-                    "description": "",
+                    "description": "Identifier: Semicolon-separated list of unique identifiers where available. If this is a dbSNP variant thers number(s) should be used.",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "info": {
-                    "description": "",
+                    "description": "Additional information: Semicolon-separated series of additional information fields",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "pos": {
-                    "description": "",
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
+                    "description": "The reference position, with the 1st base having position 1.",
+                    "type": "integer"
                 },
                 "qual": {
-                    "description": "",
+                    "description": "Quality: Phred-scaled quality score for the assertion made in ALT.",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "ref": {
-                    "description": "",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
+                    "description": "Reference base.",
+                    "type": "string"
                 }
             },
+            "required": [
+                "alt",
+                "chrom",
+                "genomeAssembly",
+                "pos",
+                "ref"
+            ],
             "title": "VcfRecord",
             "type": "object"
         },
         "VitalStatus": {
             "additionalProperties": false,
-            "description": "",
+            "description": "This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).",
             "properties": {
                 "causeOfDeath": {
                     "anyOf": [
@@ -4568,7 +4401,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Should be left blank if patient not known to be deceased"
                 },
                 "status": {
                     "anyOf": [
@@ -4579,10 +4412,10 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "one of UNKNOWN_STATUS, ALIVE, DECEASED."
                 },
                 "survivalTimeInDays": {
-                    "description": "",
+                    "description": "Number of days the patient was alive after their primary diagnosis",
                     "type": [
                         "integer",
                         "null"
@@ -4597,7 +4430,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": ""
+                    "description": "Should be left blank if patient not known to be deceased"
                 }
             },
             "title": "VitalStatus",
@@ -4642,13 +4475,10 @@
         },
         "id": {
             "description": "An identifier specific for this phenopacket.",
-            "type": [
-                "string",
-                "null"
-            ]
+            "type": "string"
         },
         "interpretations": {
-            "description": "",
+            "description": "Interpretations related to this phenopacket",
             "items": {
                 "$ref": "#/$defs/Interpretation"
             },
@@ -4668,7 +4498,7 @@
             ]
         },
         "medicalActions": {
-            "description": "",
+            "description": "Medical actions performed",
             "items": {
                 "$ref": "#/$defs/MedicalAction"
             },
@@ -4704,6 +4534,7 @@
         }
     },
     "required": [
+        "id",
         "metaData"
     ],
     "title": "phenopackets",

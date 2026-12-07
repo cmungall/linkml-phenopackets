@@ -675,33 +675,90 @@ class MoleculeContext(str, Enum):
 
 class AcmgPathogenicityClassification(str, Enum):
     NOT_PROVIDED = "NOT_PROVIDED"
+    """
+    The variant has not been subject to classification
+    """
     BENIGN = "BENIGN"
+    """
+    This variant does not cause disease
+    """
     LIKELY_BENIGN = "LIKELY_BENIGN"
+    """
+    This variant is not expected to have a major effect on disease. However, the scientific evidence is currently insufficient to prove this conclusively
+    """
     UNCERTAIN_SIGNIFICANCE = "UNCERTAIN_SIGNIFICANCE"
+    """
+    There is not enough information at this time to support a more definitive classification of this variant
+    """
     LIKELY_PATHOGENIC = "LIKELY_PATHOGENIC"
+    """
+    There is a high likelihood (greater than 90% certainty) that this variant is disease-causing
+    """
     PATHOGENIC = "PATHOGENIC"
+    """
+    This variant directly contributes to the development of disease
+    """
 
 
 class InterpretationStatus(str, Enum):
     UNKNOWN_STATUS = "UNKNOWN_STATUS"
+    """
+    No information is available about the status
+    """
     REJECTED = "REJECTED"
+    """
+    The variant or gene reported here is interpreted *not* to be related to the diagnosis
+    """
     CANDIDATE = "CANDIDATE"
+    """
+    The variant or gene reported here is interpreted to *possibly* be related to the diagnosis
+    """
     CONTRIBUTORY = "CONTRIBUTORY"
+    """
+    The variant or gene reported here is interpreted to be related to the diagnosis
+    """
     CAUSATIVE = "CAUSATIVE"
+    """
+    The variant or gene reported here is interpreted to be causative of the diagnosis
+    """
 
 
 class ProgressStatus(str, Enum):
     UNKNOWN_PROGRESS = "UNKNOWN_PROGRESS"
+    """
+    No information is available about the diagnosis
+    """
     IN_PROGRESS = "IN_PROGRESS"
+    """
+    No diagnosis has been found to date but additional differential diagnostic work is in progress.
+    """
     COMPLETED = "COMPLETED"
+    """
+    The work on the interpretation is complete.
+    """
     SOLVED = "SOLVED"
+    """
+    The interpretation is complete and also considered to be a definitive diagnosis
+    """
     UNSOLVED = "UNSOLVED"
+    """
+    The interpretation is complete but no definitive diagnosis was found
+    """
 
 
 class TherapeuticActionability(str, Enum):
     UNKNOWN_ACTIONABILITY = "UNKNOWN_ACTIONABILITY"
+    """
+    There is not enough information at this time to support any therapeutic actionability for this variant
+    """
     NOT_ACTIONABLE = "NOT_ACTIONABLE"
+    """
+    This variant has no therapeutic actionability.
+    """
     ACTIONABLE = "ACTIONABLE"
+    """
+    This variant is known to be therapeutically actionable.
+    """
 
 
 class KaryotypicSex(str, Enum):
@@ -709,16 +766,49 @@ class KaryotypicSex(str, Enum):
     Karyotypic sex of the individual
     """
     UNKNOWN_KARYOTYPE = "UNKNOWN_KARYOTYPE"
+    """
+    Untyped or inconclusive karyotyping
+    """
     XX = "XX"
+    """
+    Female
+    """
     XY = "XY"
+    """
+    Male
+    """
     XO = "XO"
+    """
+    Single X chromosome only
+    """
     XXY = "XXY"
+    """
+    Two X and one Y chromosome
+    """
     XXX = "XXX"
+    """
+    Three X chromosomes
+    """
     XXYY = "XXYY"
+    """
+    Two X chromosomes and two Y chromosomes
+    """
     XXXY = "XXXY"
+    """
+    Three X chromosomes and one Y chromosome
+    """
     XXXX = "XXXX"
+    """
+    Four X chromosomes
+    """
     XYY = "XYY"
+    """
+    One X and two Y chromosomes
+    """
     OTHER_KARYOTYPE = "OTHER_KARYOTYPE"
+    """
+    None of the above types
+    """
 
 
 class Sex(str, Enum):
@@ -748,8 +838,17 @@ class Status(str, Enum):
     Default = false i.e. the individual is alive. MUST be true if
     """
     UNKNOWN_STATUS = "UNKNOWN_STATUS"
+    """
+    Not assessed or not available.
+    """
     ALIVE = "ALIVE"
+    """
+    Alive. Maps to NCIT:C37987
+    """
     DECEASED = "DECEASED"
+    """
+    Dead. Maps to NCIT:C28554
+    """
 
 
 class DrugType(str, Enum):
@@ -764,15 +863,36 @@ class DrugType(str, Enum):
 
 class RegimenStatus(str, Enum):
     UNKNOWN_STATUS = "UNKNOWN_STATUS"
+    """
+    The status of the regimen is unknown
+    """
     STARTED = "STARTED"
+    """
+    The regimen was started
+    """
     COMPLETED = "COMPLETED"
+    """
+    The regimen was completed
+    """
     DISCONTINUED = "DISCONTINUED"
+    """
+    The regimen was discontinued but not completed
+    """
 
 
 class AffectedStatus(str, Enum):
     MISSING = "MISSING"
+    """
+    It is unknown if the individual has the affected phenotype
+    """
     UNAFFECTED = "UNAFFECTED"
+    """
+    The individual does not show the affected phenotype of the proband
+    """
     AFFECTED = "AFFECTED"
+    """
+    The individual has the affected phenotype of the proband
+    """
 
 
 
@@ -785,20 +905,23 @@ class Age(ConfiguredBaseModel):
                       'http://build.fhir.org/condition-definitions.html#Condition.onset_x_',
                       'http://unitsofmeasure.org/trac/']})
 
-    iso8601duration: Optional[str] = Field(default=None, description="""The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    iso8601duration: str = Field(default=..., description="""The :ref:`ISO 8601<metadata_date_time>` age of this object as ISO8601 duration or time intervals.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Age'],
          'examples': [{'value': 'P40Y10M05D'}]} })
 
 
 class AgeRange(ConfiguredBaseModel):
+    """
+    The AgeRange element is intended to be used when the age of a subject is represented by a bin, e.g., 5-10 years. Bins such as this are used in some situations in order to protect the privacy of study participants, whose age is then represented by bins such as 45-49 years, 50-54 years, 55-59 years, and so on.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/base'})
 
-    end: Optional[Age] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    end: Age = Field(default=..., description="""An Age message""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['AgeRange',
                        'TimeInterval',
                        'CytobandInterval',
                        'SimpleInterval']} })
-    start: Optional[Age] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    start: Age = Field(default=..., description="""An Age message""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['AgeRange',
                        'TimeInterval',
                        'CytobandInterval',
@@ -825,20 +948,27 @@ class DictionaryEntry(ConfiguredBaseModel):
 
 
 class Evidence(ConfiguredBaseModel):
+    """
+    This element intends to represent the evidence for an assertion such as an observation of a PhenotypicFeature. We recommend the use of terms from the Evidence & Conclusion Ontology (ECO)
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['FHIR:Condition.evidence'],
          'from_schema': 'https://w3id.org/linkml/phenopackets/base',
-         'see_also': ['https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence']})
+         'see_also': ['https://www.hl7.org/fhir/condition-definitions.html#Condition.evidence',
+                      'http://purl.obolibrary.org/obo/eco.owl']})
 
-    evidenceCode: Optional[OntologyClass] = Field(default=None, description="""The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    evidenceCode: OntologyClass = Field(default=..., description="""The encoded evidence type using, for example the Evidence & Conclusion Ontology (ECO - http://purl.obolibrary.org/obo/eco.owl)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Evidence'],
          'exact_mappings': ['FHIR:Condition.evidence.code'],
          'see_also': ['http://purl.obolibrary.org/obo/eco.owl']} })
-    reference: Optional[ExternalReference] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    reference: Optional[ExternalReference] = Field(default=None, description="""Representation of the source of the evidence""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Evidence', 'ExternalReference'],
          'exact_mappings': ['FHIR:Condition.evidence.detail']} })
 
 
 class ExternalReference(ConfiguredBaseModel):
+    """
+    This element encodes information about an external reference. One typical use case for this elements is to provide a reference to a published article by showing its PubMed identifier as a part of an Evidence element.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['FHIR:Reference'],
          'from_schema': 'https://w3id.org/linkml/phenopackets/base',
          'see_also': ['https://www.hl7.org/fhir/references.html']})
@@ -865,29 +995,40 @@ class ExternalReference(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket'],
-         'exact_mappings': ['FHIR:Reference.identifier']} })
+         'exact_mappings': ['FHIR:Reference.identifier'],
+         'recommended': True} })
     reference: Optional[str] = Field(default=None, description="""A full or partial URL pointing to the external reference if no commonly resolvable identifier can be used in the `id` field""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Evidence', 'ExternalReference'],
-         'exact_mappings': ['FHIR:Reference.reference']} })
+         'exact_mappings': ['FHIR:Reference.reference'],
+         'recommended': True} })
 
 
 class File(ConfiguredBaseModel):
+    """
+    This message is used for information about a file.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/base'})
 
     fileAttributes: Optional[dict[str, Union[str, DictionaryEntry]]] = Field(default=None, description="""Map of attributes describing the file. For example the File format or genome assembly would be defied here. For genomic data files there MUST be a 'genomeAssembly' key.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}}, 'domain_of': ['File']} })
-    individualToFileIdentifiers: Optional[dict[str, Union[str, DictionaryEntry]]] = Field(default=None, description="""A map of identifiers mapping an individual to a sample in the file. The key values must correspond to the Individual::id for the individuals in the message, the values must map to the samples in the file.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}}, 'domain_of': ['File']} })
-    uri: Optional[str] = Field(default=None, description="""URI for the file""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    individualToFileIdentifiers: Optional[dict[str, Union[str, DictionaryEntry]]] = Field(default=None, description="""A map of identifiers mapping an individual to a sample in the file. The key values must correspond to the Individual::id for the individuals in the message, the values must map to the samples in the file.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+         'domain_of': ['File'],
+         'recommended': True} })
+    uri: str = Field(default=..., description="""URI for the file""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['File'],
          'examples': [{'value': 'file://data/genomes/file1.vcf.gz'},
                       {'value': 'https://opensnp.org/data/60.23andme-exome-vcf.231?1341012444'}]} })
 
 
 class GestationalAge(ConfiguredBaseModel):
+    """
+    Gestational age (or menstrual age) is the time elapsed between the first day of the last normal menstrual period and the day of delivery. The first day of the last menstrual period occurs approximately 2 weeks before ovulation and approximately 3 weeks before implantation of the blastocyst. Because most women know when their last period began but not when ovulation occurred, this definition traditionally has been used when estimating the expected date of delivery. In contrast, chronological age (or postnatal age) is the time elapsed after birth.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/base'})
 
-    days: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
-         'domain_of': ['GestationalAge']} })
-    weeks: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    days: Optional[int] = Field(default=None, description="""If available""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+         'domain_of': ['GestationalAge'],
+         'recommended': True} })
+    weeks: int = Field(default=..., description="""Completed weeks of gestation according to the above definition.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['GestationalAge']} })
 
 
@@ -917,7 +1058,7 @@ class OntologyClass(ConfiguredBaseModel):
          'examples': [{'value': 'HP:0100024'},
                       {'value': 'MP:0001284'},
                       {'value': 'UBERON:0001690'}]} })
-    label: Optional[str] = Field(default=None, description="""class label, aka name.""", json_schema_extra = { "linkml_meta": {'aliases': ['name'],
+    label: str = Field(default=..., description="""class label, aka name.""", json_schema_extra = { "linkml_meta": {'aliases': ['name'],
          'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['OntologyClass', 'VariationDescriptor'],
          'examples': [{'value': 'Abnormality of cardiovascular system'}]} })
@@ -931,10 +1072,10 @@ class Procedure(ConfiguredBaseModel):
          'from_schema': 'https://w3id.org/linkml/phenopackets/base',
          'see_also': ['https://www.hl7.org/fhir/procedure.html']})
 
-    bodySite: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    bodySite: Optional[OntologyClass] = Field(default=None, description="""specific body site where the procedure was performed""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Procedure', 'RadiationTherapy'],
          'exact_mappings': ['FHIR:Procedure.bodySite']} })
-    code: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    code: OntologyClass = Field(default=..., description="""clinical procedure performed.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Procedure'],
          'exact_mappings': ['FHIR:Procedure.code']} })
     performed: Optional[TimeElement] = Field(default=None, description="""When the procedure was performed.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
@@ -942,6 +1083,9 @@ class Procedure(ConfiguredBaseModel):
 
 
 class TimeElement(ConfiguredBaseModel):
+    """
+    This element intends to bundle all of the various ways of denoting time or age in phenopackets schema. Starting with version 2, other elements will be required to use a TimeElement rather than any of the more specific elements. For instance, the version 1.0 of PhenotypicFeature uses an OntologyClass for the age of onset of the phenotypic feature. Version 2 will replace this with a `TimeElement`. This will mean that all references to time and age throughout the phenopacket standard are uniform. That this change was needed became obvious when trying to model an acute phenotypic abnormality such as an episode of fever occurring one day before admission to the hospital.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/base',
          'rules': [{'annotations': {'oneof': {'tag': 'oneof', 'value': 'element'}},
                     'postconditions': {'exactly_one_of': [{'slot_conditions': {'gestationalAge': {'name': 'gestationalAge',
@@ -957,29 +1101,32 @@ class TimeElement(ConfiguredBaseModel):
                                                           {'slot_conditions': {'interval': {'name': 'interval',
                                                                                             'required': True}}}]}}]})
 
-    age: Optional[Age] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    age: Optional[Age] = Field(default=None, description="""represents age as a ISO8601 duration (e.g., P40Y10M05D).""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['TimeElement']} })
-    ageRange: Optional[AgeRange] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    ageRange: Optional[AgeRange] = Field(default=None, description="""indicates that the individual's age lies within a given range""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['TimeElement']} })
-    gestationalAge: Optional[GestationalAge] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
+    gestationalAge: Optional[GestationalAge] = Field(default=None, description="""measure of the age of a pregnancy""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['TimeElement']} })
-    interval: Optional[TimeInterval] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
+    interval: Optional[TimeInterval] = Field(default=None, description="""indicates an interval of time""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['TimeElement', 'ChromosomeLocation', 'DoseInterval']} })
-    ontologyClass: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    ontologyClass: Optional[OntologyClass] = Field(default=None, description="""indicates the age of the individual as an ontology class""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['TimeElement', 'Value', 'TherapeuticRegimen']} })
-    timestamp: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    timestamp: Optional[str] = Field(default=None, description="""indicates a specific time""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['TimeElement', 'Update']} })
 
 
 class TimeInterval(ConfiguredBaseModel):
+    """
+    An time interval is meant to denote an interval of time whose begin and end is defined by Timestamp.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/base'})
 
-    end: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    end: str = Field(default=..., description="""end of interval.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['AgeRange',
                        'TimeInterval',
                        'CytobandInterval',
                        'SimpleInterval']} })
-    start: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    start: str = Field(default=..., description="""begin of interval.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['AgeRange',
                        'TimeInterval',
                        'CytobandInterval',
@@ -987,13 +1134,19 @@ class TimeInterval(ConfiguredBaseModel):
 
 
 class ComplexValue(ConfiguredBaseModel):
+    """
+    This element is intended for complex measurements, such as blood pressure where more than one component quantity is required to describe the measurement.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement'})
 
-    typedQuantities: Optional[list[TypedQuantity]] = Field(default=None, description="""The quantities required to fully describe the complex value. For example the systolic and diastolic blood pressure quantities""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    typedQuantities: list[TypedQuantity] = Field(default=..., description="""The quantities required to fully describe the complex value. For example the systolic and diastolic blood pressure quantities""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ComplexValue']} })
 
 
 class Measurement(ConfiguredBaseModel):
+    """
+    The measurement element is used to record individual measurements. It can capture quantitative, ordinal (e.g., absent/present), or categorical measurements.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['FHIR:Observation'],
          'from_schema': 'https://w3id.org/linkml/phenopackets/measurement',
          'rules': [{'annotations': {'oneof': {'tag': 'oneof',
@@ -1014,7 +1167,7 @@ class Measurement(ConfiguredBaseModel):
                                                                                                 'required': True}}}]}}],
          'see_also': ['https://www.hl7.org/fhir/observation.html']})
 
-    assay: Optional[OntologyClass] = Field(default=None, description="""An ontology class which describes the assay used to produce the measurement.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    assay: OntologyClass = Field(default=..., description="""An ontology class which describes the assay used to produce the measurement.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Measurement'],
          'exact_mappings': ['FHIR:Observation.code'],
          'examples': [{'description': 'body temperature',
@@ -1040,7 +1193,8 @@ class Measurement(ConfiguredBaseModel):
     procedure: Optional[Procedure] = Field(default=None, description="""Clinical procedure performed on the subject in order to produce the measurement.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['Measurement', 'Biosample', 'MedicalAction']} })
     timeObserved: Optional[TimeElement] = Field(default=None, description="""The time at which the measurement was made""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
-         'domain_of': ['Measurement']} })
+         'domain_of': ['Measurement'],
+         'recommended': True} })
     value: Optional[Value] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['DictionaryEntry',
                        'Measurement',
@@ -1053,14 +1207,20 @@ class Measurement(ConfiguredBaseModel):
 
 
 class Quantity(ConfiguredBaseModel):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement'})
+    """
+    This element is meant to denote quantities of items such as medications. The unit of a dose can be expressed with NCIT terms such as Milligram, Microgram, or Unit. The value should be expressed as a number.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement',
+         'see_also': ['https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C28253&viewMode=All&siblings=false',
+                      'https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C48152&viewMode=All&siblings=false',
+                      'https://www.ebi.ac.uk/ols/ontologies/ncit/terms?iri=http%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FNCIT_C44278&viewMode=All&siblings=false']})
 
     referenceRange: Optional[ReferenceRange] = Field(default=None, description="""Reference range for the quantity e.g. The normal range of platelets is 150,000 to 450,000 platelets/uL.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['Quantity']} })
-    unit: Optional[OntologyClass] = Field(default=None, description="""For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    unit: OntologyClass = Field(default=..., description="""For instance, NCIT subhierarchy, Unit of Measure (Code C25709), https://www.ebi.ac.uk/ols/ontologies/uo""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Quantity', 'ReferenceRange'],
          'see_also': ['https://www.ebi.ac.uk/ols/ontologies/uo']} })
-    value: Optional[float] = Field(default=None, description="""the  value of the quantity in the units  e.g. 2.0 mg""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    value: float = Field(default=..., description="""the  value of the quantity in the units  e.g. 2.0 mg""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['DictionaryEntry',
                        'Measurement',
                        'Quantity',
@@ -1072,13 +1232,17 @@ class Quantity(ConfiguredBaseModel):
 
 
 class ReferenceRange(ConfiguredBaseModel):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement'})
+    """
+    This elements is provided to support the Measurement element, which can be used to report a numerical value such as LOINC:26515-7, Platelets [#/volume] in Blood. The normal range for circulating platelets is 150,000 to 450,000 platelets per microliter.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement',
+         'see_also': ['https://loinc.org/26515-7/']})
 
-    high: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    high: float = Field(default=..., description="""upper range of normal.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['ReferenceRange']} })
-    low: Optional[float] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    low: float = Field(default=..., description="""lower range of normal.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['ReferenceRange']} })
-    unit: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    unit: OntologyClass = Field(default=..., description="""Ontology term describing the unit.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Quantity', 'ReferenceRange']} })
 
 
@@ -1088,13 +1252,16 @@ class TypedQuantity(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement'})
 
-    quantity: Optional[Quantity] = Field(default=None, description="""e.g. mm Hg""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    quantity: Quantity = Field(default=..., description="""e.g. mm Hg""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['TypedQuantity', 'Value', 'DoseInterval']} })
-    type: Optional[OntologyClass] = Field(default=None, description="""e.g. diastolic, systolic""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    type: OntologyClass = Field(default=..., description="""e.g. diastolic, systolic""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['TypedQuantity', 'PhenotypicFeature']} })
 
 
 class Value(ConfiguredBaseModel):
+    """
+    The value element is meant to be used as part of the Measurement element, and it represents the outcome of a measurment.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/measurement',
          'rules': [{'annotations': {'oneof': {'tag': 'oneof', 'value': 'value'}},
                     'postconditions': {'exactly_one_of': [{'slot_conditions': {'quantity': {'name': 'quantity',
@@ -1129,7 +1296,8 @@ class PhenotypicFeature(ConfiguredBaseModel):
                        'VariationDescriptor',
                        'Cohort']} })
     evidence: Optional[list[Evidence]] = Field(default=None, description="""Evidences for how the phenotype was determined.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
-         'domain_of': ['PhenotypicFeature']} })
+         'domain_of': ['PhenotypicFeature'],
+         'recommended': True} })
     excluded: Optional[bool] = Field(default=None, description="""Flag to indicate whether the phenotype was observed or not. Default is 'false', in other words the phenotype was observed. Therefore it is only required in cases to indicate that the phenotype was looked for, but found to be absent. More formally, this modifier indicates the logical negation of the OntologyClass used in the 'type' field.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'comments': ['*CAUTION* It is imperative to check this field for correct '
                       'interpretation of the phenotype!'],
@@ -1139,12 +1307,12 @@ class PhenotypicFeature(ConfiguredBaseModel):
     onset: Optional[TimeElement] = Field(default=None, description="""the values of this will come from the HPO onset hierarchy i.e. subclasses of HP:0003674""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['PhenotypicFeature', 'Disease'],
          'exact_mappings': ['FHIR:Condition.onset']} })
-    resolution: Optional[TimeElement] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
+    resolution: Optional[TimeElement] = Field(default=None, description="""Age or time at which the feature resolved or abated.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
          'domain_of': ['PhenotypicFeature', 'Disease']} })
     severity: Optional[OntologyClass] = Field(default=None, description="""Severity of the condition e.g. subclasses of HP:0012824-Severity or SNOMED:272141005-Severities""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['PhenotypicFeature'],
          'exact_mappings': ['FHIR:Condition.severity']} })
-    type: Optional[OntologyClass] = Field(default=None, description="""The primary ontology class which describes the phenotype.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    type: OntologyClass = Field(default=..., description="""The primary ontology class which describes the phenotype.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['TypedQuantity', 'PhenotypicFeature'],
          'exact_mappings': ['FHIR:Condition.identifier'],
          'examples': [{'description': 'Craniosynostosis',
@@ -1179,13 +1347,15 @@ class Biosample(ConfiguredBaseModel):
                       {'description': 'Human Papillomavirus-18 Positive',
                        'object': {'id': 'NCIT:C131711',
                                   'label': 'Human Papillomavirus-18 Positive'},
-                       'value': 'NCIT:C131711'}]} })
+                       'value': 'NCIT:C131711'}],
+         'recommended': True} })
     files: Optional[list[File]] = Field(default=None, description="""Pointer to the relevant file(s) for the biosample. Files relating to the entire individual e.g. a germline exome/genome should be associated with the Phenopacket rather than the Biosample it was derived from.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 18}},
          'domain_of': ['Biosample', 'Cohort', 'Family', 'Phenopacket']} })
     histologicalDiagnosis: Optional[OntologyClass] = Field(default=None, description="""This is the pathologist’s diagnosis and may often represent a refinement of the clinical diagnosis given in the Patient/Clinical module. Should use the same terminology as diagnosis, but represent the pathologist’s findings. Normal samples would be tagged with the term \"NCIT:C38757\", \"Negative Finding\"""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 11}},
          'domain_of': ['Biosample'],
-         'exact_mappings': ['ARGO:specimen.tumour_histological_type']} })
-    id: Optional[str] = Field(default=None, description="""The Biosample id This is unique in the context of the server instance.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+         'exact_mappings': ['ARGO:specimen.tumour_histological_type'],
+         'recommended': True} })
+    id: str = Field(default=..., description="""The Biosample id This is unique in the context of the server instance.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -1201,29 +1371,35 @@ class Biosample(ConfiguredBaseModel):
          'exact_mappings': ['ARGO:specimen.submitter_specimen_id']} })
     individualId: Optional[str] = Field(default=None, description="""The id of the individual this biosample was derived from.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Biosample', 'Person'],
-         'exact_mappings': ['ARGO:specimen.submitter_donor_id']} })
+         'exact_mappings': ['ARGO:specimen.submitter_donor_id'],
+         'recommended': True} })
     materialSample: Optional[OntologyClass] = Field(default=None, description="""This element can be used to specify the status of the sample. For instance, a status may be used as a normal control, often in combination with another sample that is thought to contain a pathological finding. We recommend use of ontology terms such as: EFO:0009654 (reference sample) or EFO:0009655 (abnormal sample)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 19}},
          'domain_of': ['Biosample'],
-         'exact_mappings': ['ARGO:sample_registration.tumour_normal_designation']} })
-    measurements: Optional[list[Measurement]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
+         'exact_mappings': ['ARGO:sample_registration.tumour_normal_designation'],
+         'recommended': True} })
+    measurements: Optional[list[Measurement]] = Field(default=None, description="""List of measurements of the sample""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
          'domain_of': ['Biosample', 'Phenopacket']} })
-    pathologicalStage: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 14}},
+    pathologicalStage: Optional[OntologyClass] = Field(default=None, description="""Pathological stage, if applicable.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 14}},
          'domain_of': ['Biosample'],
          'narrow_mappings': ['ARGO:specimen.pathological_tumour_staging_system',
-                             'ARGO:specimen.pathological_stage_group']} })
-    pathologicalTnmFinding: Optional[list[OntologyClass]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 15}},
+                             'ARGO:specimen.pathological_stage_group'],
+         'recommended': True} })
+    pathologicalTnmFinding: Optional[list[OntologyClass]] = Field(default=None, description="""Pathological TNM findings, if applicable.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 15}},
          'domain_of': ['Biosample'],
          'narrow_mappings': ['ARGO:specimen.pathological_t_category',
                              'ARGO:specimen.pathological_n_category',
-                             'ARGO:specimen.pathological_m_category']} })
+                             'ARGO:specimen.pathological_m_category'],
+         'recommended': True} })
     phenotypicFeatures: Optional[list[PhenotypicFeature]] = Field(default=None, description="""Phenotypic characteristics of the BioSample, for example histological findings of a biopsy.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
-         'domain_of': ['Biosample', 'Phenopacket']} })
+         'domain_of': ['Biosample', 'Phenopacket'],
+         'recommended': True} })
     procedure: Optional[Procedure] = Field(default=None, description="""Clinical procedure performed on the subject in order to extract the biosample.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 17}},
          'comments': ['ARGO mapping specimen::specimen_anatomic_location - '
                       'Procedure::body_site',
                       'ARGO mapping specimen::specimen_acquisition_interval - '
                       'Procedure::time_performed'],
          'domain_of': ['Measurement', 'Biosample', 'MedicalAction'],
+         'recommended': True,
          'related_mappings': ['ARGO:specimen.specimen_anatomic_location',
                               'ARGO:specimen.specimen_acquisition_interval']} })
     sampleProcessing: Optional[OntologyClass] = Field(default=None, description="""Field to represent how the sample was processed.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 20}},
@@ -1240,17 +1416,18 @@ class Biosample(ConfiguredBaseModel):
          'domain_of': ['Biosample'],
          'exact_mappings': ['FHIR:Specimen.type',
                             'ARGO:sample_registration.specimen_tissue_source']} })
-    taxonomy: Optional[OntologyClass] = Field(default=None, description="""NCBI taxonomic identifier (NCBITaxon) of the sample""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
-         'domain_of': ['Biosample', 'Individual'],
-         'examples': [{'object': {'id': 'NCBITaxon:9606'}, 'value': 'NCBITaxon:9606'}]} })
+    taxonomy: Optional[OntologyClass] = Field(default=None, description="""NCBI taxonomic identifier (NCBITaxon) of the sample e.g. NCBITaxon:9606""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
+         'domain_of': ['Biosample', 'Individual']} })
     timeOfCollection: Optional[TimeElement] = Field(default=None, description="""An TimeElement describing either the age of the individual this biosample was derived from at the time of collection, or the time itself.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 10}},
          'domain_of': ['Biosample'],
+         'recommended': True,
          'see_also': ['http://build.fhir.org/datatypes']} })
     tumorGrade: Optional[OntologyClass] = Field(default=None, description="""Potentially a child term of NCIT:C28076 (Disease Grade Qualifier) or equivalent""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 13}},
          'domain_of': ['Biosample'],
          'see_also': ['https://www.cancer.gov/about-cancer/diagnosis-staging/prognosis/tumor-grade-fact-sheet']} })
     tumorProgression: Optional[OntologyClass] = Field(default=None, description="""Is the specimen tissue from the primary tumor, a metastasis or a recurrence? Most likely a child term of NCIT:C7062 (Neoplasm by Special Category) NCIT:C3677 (Benign Neoplasm) NCIT:C84509 (Primary Malignant Neoplasm) NCIT:C95606 (Second Primary Malignant Neoplasm) NCIT:C3261 (Metastatic Neoplasm) NCIT:C4813 (Recurrent Malignant Neoplasm)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 12}},
-         'domain_of': ['Biosample']} })
+         'domain_of': ['Biosample'],
+         'recommended': True} })
 
 
 class Disease(ConfiguredBaseModel):
@@ -1280,16 +1457,11 @@ class Disease(ConfiguredBaseModel):
          'exact_mappings': ['FHIR:Condition.onset',
                             'ARGO:primary_diagnosis.age_at_diagnosis']} })
     primarySite: Optional[OntologyClass] = Field(default=None, description="""The text term used to describe the primary site of disease, as categorized by the World Health Organization's (WHO) International Classification of Diseases for Oncology (ICD-O). This categorization groups cases into general""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}}, 'domain_of': ['Disease']} })
-    resolution: Optional[TimeElement] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    resolution: Optional[TimeElement] = Field(default=None, description="""an element representing the age of resolution (abatement) of the disease""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['PhenotypicFeature', 'Disease']} })
-    term: Optional[OntologyClass] = Field(default=None, description="""The identifier of this disease""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
-         'comments': ['note these are all equivalent'],
+    term: OntologyClass = Field(default=..., description="""The identifier of this disease e.g. MONDO:0007043, OMIM:101600, Orphanet:710, DOID:14705 (note these are all equivalent)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Disease'],
-         'exact_mappings': ['ARGO:primary_diagnosis.submitter_primary_diagnosis_id'],
-         'examples': [{'object': {'id': 'MONDO:0007043'}, 'value': 'MONDO:0007043'},
-                      {'object': {'id': 'OMIM:101600'}, 'value': 'OMIM:101600'},
-                      {'object': {'id': 'Orphanet:710'}, 'value': 'Orphanet:710'},
-                      {'object': {'id': 'DOID:14705'}, 'value': 'DOID:14705'}]} })
+         'exact_mappings': ['ARGO:primary_diagnosis.submitter_primary_diagnosis_id']} })
 
 
 class Any(ConfiguredBaseModel):
@@ -1888,12 +2060,15 @@ class VariationSetMember(ConfiguredBaseModel):
 
 
 class Expression(ConfiguredBaseModel):
+    """
+    The Expression class is designed to enable descriptions based on a specified nomenclature or syntax for representing an object. Common examples of expressions for the description of molecular variation include the HGVS and ISCN nomenclatures.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile',
          'see_also': ['https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#expression']})
 
-    syntax: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    syntax: str = Field(default=..., description="""A name for the expression syntax.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Expression']} })
-    value: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    value: str = Field(default=..., description="""The concept expression as a string.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['DictionaryEntry',
                        'Measurement',
                        'Quantity',
@@ -1902,17 +2077,20 @@ class Expression(ConfiguredBaseModel):
                        'Number',
                        'Expression',
                        'Extension']} })
-    version: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    version: Optional[str] = Field(default=None, description="""An optional version of the expression syntax.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['Expression', 'Resource']} })
 
 
 class Extension(ConfiguredBaseModel):
+    """
+    The Extension class provides a means to extend descriptions with other attributes unique to a content provider. These extensions are not expected to be natively understood by all users, but may be used for pre-negotiated exchange of message attributes when needed.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile',
          'see_also': ['https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#extension']})
 
-    name: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    name: str = Field(default=..., description="""A name for the Extension.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Extension', 'Resource']} })
-    value: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    value: list[str] = Field(default=..., description="""Any primitive or structured object.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['DictionaryEntry',
                        'Measurement',
                        'Quantity',
@@ -1924,6 +2102,9 @@ class Extension(ConfiguredBaseModel):
 
 
 class GeneDescriptor(ConfiguredBaseModel):
+    """
+    This element represents an identifier for a gene, using the Gene Descriptor from the VRSATILE Framework. Gene Descriptors can be used to transmit the information that the gene is thought to play a causative role in the disease phenotypes being described in cases where the exact variant cannot be transmitted, either for privacy reasons or because it is unknown.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile',
          'see_also': ['https://vrsatile.readthedocs.io/en/latest/value_object_descriptor/vod_index.html#gene-descriptor']})
 
@@ -1939,9 +2120,9 @@ class GeneDescriptor(ConfiguredBaseModel):
                        'GeneDescriptor',
                        'VariationDescriptor',
                        'Cohort']} })
-    symbol: Optional[str] = Field(default=None, description="""The primary gene symbol. Takes the place of the label field in a generic descriptor""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    symbol: str = Field(default=..., description="""The primary gene symbol. Takes the place of the label field in a generic descriptor""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['GeneDescriptor']} })
-    valueId: Optional[str] = Field(default=None, description="""The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    valueId: str = Field(default=..., description="""The official gene identifier as designated by the organism gene nomenclature committee This should be a CURIE linking the reference to a namespace where it can be retrieved. Mirrors the value_id field of a generic value object descriptor""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['GeneDescriptor'],
          'examples': [{'value': 'HGNC:3477'}, {'value': 'MGI:2385071'}]} })
     xrefs: Optional[list[str]] = Field(default=None, description="""Related concept IDs (e.g. gene ortholog IDs) may be placed in xrefs""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
@@ -1949,13 +2130,18 @@ class GeneDescriptor(ConfiguredBaseModel):
 
 
 class VariationDescriptor(ConfiguredBaseModel):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile'})
+    """
+    Variation Descriptors are part of the VRSATILE framework, a set of conventions extending the GA4GH Variation Representation Specification (VRS). Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts, and identifier cross-references alongside the precise computable representation of variation concepts provided by VRS.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile',
+         'see_also': ['https://vrsatile.readthedocs.io', 'https://vrs.ga4gh.org']})
 
     allelicState: Optional[OntologyClass] = Field(default=None, description="""We RECOMMEND that the allelic_state of variant be described by terms from the Genotype Ontology (GENO). These SHOULD descend from concept GENO:0000875.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 14}},
-         'domain_of': ['VariationDescriptor']} })
+         'domain_of': ['VariationDescriptor'],
+         'recommended': True} })
     alternateLabels: Optional[list[str]] = Field(default=None, description="""Common aliases for a variant, e.g. EGFR vIII, are alternate labels""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
          'domain_of': ['VariationDescriptor']} })
-    description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    description: Optional[str] = Field(default=None, description="""A free-text description of the variation""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['ExternalReference',
                        'Measurement',
                        'PhenotypicFeature',
@@ -1965,11 +2151,11 @@ class VariationDescriptor(ConfiguredBaseModel):
                        'Cohort']} })
     expressions: Optional[list[Expression]] = Field(default=None, description="""HGVS, SPDI, and gnomAD-style strings should be represented as Expressions""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['VariationDescriptor']} })
-    extensions: Optional[list[Extension]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 10}},
+    extensions: Optional[list[Extension]] = Field(default=None, description="""List of resource-specific Extensions needed to describe the variation""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 10}},
          'domain_of': ['VariationDescriptor']} })
     geneContext: Optional[GeneDescriptor] = Field(default=None, description="""A specific gene context that applies to this variant.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['VariationDescriptor']} })
-    id: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""Descriptor ID; MUST be unique within document.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -1982,13 +2168,13 @@ class VariationDescriptor(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket']} })
-    label: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    label: Optional[str] = Field(default=None, description="""A primary label for the variation""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['OntologyClass', 'VariationDescriptor']} })
     moleculeContext: Optional[MoleculeContext] = Field(default=None, description="""The molecular context of the vrs variation. Must be one of “genomic”, “transcript”, or “protein”. Defaults to \"unspecified_molecule_context\"""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 11}},
          'domain_of': ['VariationDescriptor']} })
     structuralType: Optional[OntologyClass] = Field(default=None, description="""The structural variant type associated with this variant, such as a substitution, deletion, or fusion. We RECOMMEND using a descendent term of SO:0001537.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 12}},
          'domain_of': ['VariationDescriptor']} })
-    variation: Optional[Variation] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    variation: Optional[Variation] = Field(default=None, description="""The VRS `Variation` object""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['VariationDescriptor']} })
     vcfRecord: Optional[VcfRecord] = Field(default=None, description="""A VCF Record of the variant. This SHOULD be a single allele, the VCF genotype (GT) field should be represented in the allelic_state""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
          'domain_of': ['VariationDescriptor']} })
@@ -1999,17 +2185,21 @@ class VariationDescriptor(ConfiguredBaseModel):
 
 
 class VcfRecord(ConfiguredBaseModel):
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile'})
+    """
+    This element is used to describe variants using the Variant Call Format, which is in near universal use for exome, genome, and other Next-Generation-Sequencing-based variant calling. It is an appropriate option to use for variants reported according to their chromosomal location as derived from a VCF file.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/vrsatile',
+         'see_also': ['https://samtools.github.io/hts-specs/VCFv4.3.pdf']})
 
-    alt: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
+    alt: str = Field(default=..., description="""Alternate base.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['VcfRecord']} })
-    chrom: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    chrom: str = Field(default=..., description="""Chromosome or contig identifier.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['VcfRecord']} })
-    filter: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
+    filter: Optional[str] = Field(default=None, description="""Filter status: PASS if this position has passed all filters.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
          'domain_of': ['VcfRecord']} })
-    genomeAssembly: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    genomeAssembly: str = Field(default=..., description="""Identifier for the genome assembly used to call the allele.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['VcfRecord']} })
-    id: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: Optional[str] = Field(default=None, description="""Identifier: Semicolon-separated list of unique identifiers where available. If this is a dbSNP variant thers number(s) should be used.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2022,20 +2212,23 @@ class VcfRecord(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket']} })
-    info: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
+    info: Optional[str] = Field(default=None, description="""Additional information: Semicolon-separated series of additional information fields""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
          'domain_of': ['VcfRecord']} })
-    pos: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    pos: int = Field(default=..., description="""The reference position, with the 1st base having position 1.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['VcfRecord']} })
-    qual: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
+    qual: Optional[str] = Field(default=None, description="""Quality: Phred-scaled quality score for the assertion made in ALT.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
          'domain_of': ['VcfRecord']} })
-    ref: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
+    ref: str = Field(default=..., description="""Reference base.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['VcfRecord']} })
 
 
 class Diagnosis(ConfiguredBaseModel):
+    """
+    The diagnosis element is meant to refer to the disease that is inferred to be present in the individual or family being analyzed. The diagnosis can be made by means of an analysis of the phenotypic or the genomic findings or both. The element is optional because if the **resolution_status** is **UNSOLVED** then there is no diagnosis.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/interpretation'})
 
-    disease: Optional[OntologyClass] = Field(default=None, description="""The disease/condition assigned to the diagnosis.Details about this disease may be contained in the `diseases` field in the Phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    disease: OntologyClass = Field(default=..., description="""The disease/condition assigned to the diagnosis.Details about this disease may be contained in the `diseases` field in the Phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Diagnosis']} })
     genomicInterpretations: Optional[list[GenomicInterpretation]] = Field(default=None, description="""genomic features containing the status of their contribution towards the diagnosis""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Diagnosis']} })
@@ -2061,20 +2254,23 @@ class GenomicInterpretation(ConfiguredBaseModel):
 
     gene: Optional[GeneDescriptor] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['CopyNumber', 'Feature', 'GenomicInterpretation']} })
-    interpretationStatus: Optional[InterpretationStatus] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    interpretationStatus: Optional[InterpretationStatus] = Field(default=None, description="""status of the interpretation.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['GenomicInterpretation']} })
-    subjectOrBiosampleId: Optional[str] = Field(default=None, description="""identifier for the subject of the interpretation. This MUST be the individual id or a biosample id of the enclosing phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    subjectOrBiosampleId: str = Field(default=..., description="""identifier for the subject of the interpretation. This MUST be the individual id or a biosample id of the enclosing phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['GenomicInterpretation']} })
     variantInterpretation: Optional[VariantInterpretation] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['GenomicInterpretation']} })
 
 
 class Interpretation(ConfiguredBaseModel):
+    """
+    This message intends to represent the interpretation of a genomic analysis, such as the report from a diagnostic laboratory.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/interpretation'})
 
     diagnosis: Optional[Diagnosis] = Field(default=None, description="""The diagnosis made in this interpretation""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['Interpretation']} })
-    id: Optional[str] = Field(default=None, description="""id of the interpretation""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""id of the interpretation""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2087,20 +2283,20 @@ class Interpretation(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket']} })
-    progressStatus: Optional[ProgressStatus] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    progressStatus: Optional[ProgressStatus] = Field(default=None, description="""The current resolution status.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Interpretation']} })
-    summary: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    summary: Optional[str] = Field(default=None, description="""Additional data about this interpretation""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Interpretation']} })
 
 
 class VariantInterpretation(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/interpretation'})
 
-    acmgPathogenicityClassification: Optional[AcmgPathogenicityClassification] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    acmgPathogenicityClassification: Optional[AcmgPathogenicityClassification] = Field(default=None, description="""one of the five ACMG pathogenicity categories, or NOT_PROVIDED. The default is NOT_PROVIDED""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['VariantInterpretation']} })
-    therapeuticActionability: Optional[TherapeuticActionability] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    therapeuticActionability: Optional[TherapeuticActionability] = Field(default=None, description="""The therapeutic actionability of the variant, default is UNKNOWN_ACTIONABILITY""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['VariantInterpretation']} })
-    variationDescriptor: Optional[VariationDescriptor] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    variationDescriptor: VariationDescriptor = Field(default=..., description="""a genetic/genomic variant""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['VariantInterpretation']} })
 
 
@@ -2123,7 +2319,7 @@ class Individual(ConfiguredBaseModel):
                        'value': '2018-01-01T00:00:00Z'}]} })
     gender: Optional[OntologyClass] = Field(default=None, description="""Self-identified gender""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
          'domain_of': ['Individual']} })
-    id: Optional[str] = Field(default=None, description="""An identifier for the individual. This must be unique within the record.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""An identifier for the individual. This must be unique within the record.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2145,30 +2341,33 @@ class Individual(ConfiguredBaseModel):
                       'phenopacket Sex field)'],
          'domain_of': ['Individual', 'Person'],
          'related_mappings': ['ARGO:sample_registration.gender']} })
-    taxonomy: Optional[OntologyClass] = Field(default=None, description="""NCBI taxonomic identifier NCBITaxon For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
-         'domain_of': ['Biosample', 'Individual'],
-         'examples': [{'object': {'id': 'NCBITaxon:9606'}, 'value': 'NCBITaxon:9606'},
-                      {'object': {'id': 'NCBITaxon:1337'}, 'value': 'NCBITaxon:1337'}]} })
+    taxonomy: Optional[OntologyClass] = Field(default=None, description="""NCBI taxonomic identifier NCBITaxon e.g. NCBITaxon:9606 or NCBITaxon:1337 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic identifier of that organism, to its most specific level""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
+         'domain_of': ['Biosample', 'Individual']} })
     timeAtLastEncounter: Optional[TimeElement] = Field(default=None, description="""An TimeElement object describing the age of the individual at the last time of collection. The Age object allows the encoding of the age either as ISO8601 duration or time interval (preferred), or as ontology term object.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Individual'],
+         'recommended': True,
          'see_also': ['http://build.fhir.org/datatypes']} })
     vitalStatus: Optional[VitalStatus] = Field(default=None, description="""Vital status of the individual. If not present it is assumed that the individual is alive. If present it will default to 'false' i.e. the individual was alive when the data was collected.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Individual'],
-         'exact_mappings': ['ARGO:donor.vital_status']} })
+         'exact_mappings': ['ARGO:donor.vital_status'],
+         'recommended': True} })
 
 
 class VitalStatus(ConfiguredBaseModel):
+    """
+    This element can be used to report whether the individual is living or dead at the timepoint when the phenopacket was created (or if the status is unknown).
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/individual'})
 
-    causeOfDeath: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    causeOfDeath: Optional[OntologyClass] = Field(default=None, description="""Should be left blank if patient not known to be deceased""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['VitalStatus'],
          'exact_mappings': ['ARGO:donor.cause_of_death']} })
-    status: Optional[Status] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    status: Optional[Status] = Field(default=None, description="""one of UNKNOWN_STATUS, ALIVE, DECEASED.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['VitalStatus']} })
-    survivalTimeInDays: Optional[int] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    survivalTimeInDays: Optional[int] = Field(default=None, description="""Number of days the patient was alive after their primary diagnosis""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['VitalStatus'],
          'exact_mappings': ['ARGO:donor.survival_time']} })
-    timeOfDeath: Optional[TimeElement] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    timeOfDeath: Optional[TimeElement] = Field(default=None, description="""Should be left blank if patient not known to be deceased""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['VitalStatus']} })
 
 
@@ -2178,11 +2377,11 @@ class DoseInterval(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/medical_action'})
 
-    interval: Optional[TimeInterval] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    interval: TimeInterval = Field(default=..., description="""The specific interval over which the dosage was administered in the indicated quantity.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['TimeElement', 'ChromosomeLocation', 'DoseInterval']} })
-    quantity: Optional[Quantity] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    quantity: Quantity = Field(default=..., description="""Amount administered in one dose.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['TypedQuantity', 'Value', 'DoseInterval']} })
-    scheduleFrequency: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    scheduleFrequency: OntologyClass = Field(default=..., description="""how often doses are administered per day (or other indicated duration).""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['DoseInterval']} })
 
 
@@ -2203,14 +2402,14 @@ class MedicalAction(ConfiguredBaseModel):
                                                           {'slot_conditions': {'therapeuticRegimen': {'name': 'therapeuticRegimen',
                                                                                                       'required': True}}}]}}]})
 
-    adverseEvents: Optional[list[OntologyClass]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
+    adverseEvents: Optional[list[OntologyClass]] = Field(default=None, description="""Any adverse effects experienced by the patient attributed to the treatment""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 8}},
          'domain_of': ['MedicalAction'],
          'exact_mappings': ['ARGO:treatment.adverse_events']} })
     procedure: Optional[Procedure] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Measurement', 'Biosample', 'MedicalAction']} })
     radiationTherapy: Optional[RadiationTherapy] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['MedicalAction']} })
-    responseToTreatment: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
+    responseToTreatment: Optional[OntologyClass] = Field(default=None, description="""How the patient responded to the treatment""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
          'domain_of': ['MedicalAction'],
          'exact_mappings': ['ARGO:treatment.response_to_treatment']} })
     therapeuticRegimen: Optional[TherapeuticRegimen] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
@@ -2223,7 +2422,7 @@ class MedicalAction(ConfiguredBaseModel):
     treatmentTarget: Optional[OntologyClass] = Field(default=None, description="""The condition or disease that this treatment was intended to address.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['MedicalAction'],
          'exact_mappings': ['FHIR:Procedure.reasonCode']} })
-    treatmentTerminationReason: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
+    treatmentTerminationReason: Optional[OntologyClass] = Field(default=None, description="""The reason that the treatment was stopped.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
          'domain_of': ['MedicalAction'],
          'exact_mappings': ['ARGO:treatment.treatment_outcome']} })
 
@@ -2259,15 +2458,17 @@ class TherapeuticRegimen(ConfiguredBaseModel):
                     'see_also': ['https://ctep.cancer.gov/protocolDevelopment/policies_nomenclature.htm']}]})
 
     endTime: Optional[TimeElement] = Field(default=None, description="""end time can be empty which would indicate ongoing""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
-         'domain_of': ['TherapeuticRegimen']} })
+         'domain_of': ['TherapeuticRegimen'],
+         'recommended': True} })
     externalReference: Optional[ExternalReference] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['TherapeuticRegimen']} })
     ontologyClass: Optional[OntologyClass] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['TimeElement', 'Value', 'TherapeuticRegimen']} })
-    regimenStatus: Optional[RegimenStatus] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
+    regimenStatus: Optional[RegimenStatus] = Field(default=None, description="""Current status of the regimen for the enclosing MedicalAction on the Individual.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['TherapeuticRegimen']} })
     startTime: Optional[TimeElement] = Field(default=None, description="""possibly undefined;""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
-         'domain_of': ['TherapeuticRegimen']} })
+         'domain_of': ['TherapeuticRegimen'],
+         'recommended': True} })
 
 
 class Treatment(ConfiguredBaseModel):
@@ -2276,17 +2477,19 @@ class Treatment(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/medical_action'})
 
-    agent: Optional[OntologyClass] = Field(default=None, description="""for instance, DrugCentral, RxNorm Drugbank concept""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    agent: OntologyClass = Field(default=..., description="""for instance, DrugCentral, RxNorm Drugbank concept""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Treatment']} })
-    cumulativeDose: Optional[Quantity] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
+    cumulativeDose: Optional[Quantity] = Field(default=None, description="""The cumulative dose administered during the period of the treatment.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Treatment'],
          'exact_mappings': ['ARGO:chemotherapy.cumulative_drug_dosage']} })
-    doseIntervals: Optional[list[DoseInterval]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
-         'domain_of': ['Treatment']} })
-    drugType: Optional[DrugType] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    doseIntervals: Optional[list[DoseInterval]] = Field(default=None, description="""dosages.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+         'domain_of': ['Treatment'],
+         'recommended': True} })
+    drugType: Optional[DrugType] = Field(default=None, description="""Context of the drug administration""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Treatment']} })
     routeOfAdministration: Optional[OntologyClass] = Field(default=None, description="""For instance, NCIT subhierarchy: Route of Administration (Code C38114)""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
-         'domain_of': ['Treatment']} })
+         'domain_of': ['Treatment'],
+         'recommended': True} })
 
 
 class Timestamp(ConfiguredBaseModel):
@@ -2302,16 +2505,19 @@ class Timestamp(ConfiguredBaseModel):
 
 
 class MetaData(ConfiguredBaseModel):
+    """
+    This element contains structured definitions of the resources and ontologies used within the phenopacket. It is considered to be a required element of a valid Phenopacket and application Q/C software should check this.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/meta_data'})
 
-    created: Optional[str] = Field(default=None, description="""ISO8601 UTC timestamp for when this phenopacket was created in ISO \"2018-03-01T00:00:00Z\"""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    created: str = Field(default=..., description="""ISO8601 UTC timestamp for when this phenopacket was created in ISO \"2018-03-01T00:00:00Z\"""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['MetaData']} })
-    createdBy: Optional[str] = Field(default=None, description="""some kind of identifier for the contributor/ program""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    createdBy: str = Field(default=..., description="""some kind of identifier for the contributor/ program""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['MetaData'],
          'exact_mappings': ['ARGO:sample_registration.program_id']} })
     externalReferences: Optional[list[ExternalReference]] = Field(default=None, description="""External identifiers for this message. These are considered different representation of the same record, not records which are in some other relation with the record at hand. For example this might be a PubMed reference to a study in which the individuals are reported.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}},
          'domain_of': ['MetaData']} })
-    phenopacketSchemaVersion: Optional[str] = Field(default=None, description="""phenopacket-schema-version used to create this phenopacket""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
+    phenopacketSchemaVersion: str = Field(default=..., description="""phenopacket-schema-version used to create this phenopacket""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['MetaData']} })
     resources: Optional[list[Resource]] = Field(default=None, description="""a listing of the ontologies and resources referenced in the phenopacket""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['MetaData']} })
@@ -2329,7 +2535,7 @@ class Resource(ConfiguredBaseModel):
          'from_schema': 'https://w3id.org/linkml/phenopackets/meta_data',
          'see_also': ['http://www.hl7.org/fhir/codesystem.html']})
 
-    id: Optional[str] = Field(default=None, description="""for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""for OBO Ontologies, the value of this string MUST always be the official OBO ID, which is always equivalent to the ID prefix in lower case. Consult http://obofoundry.org for a complete list For other ontologies (e.g. SNOMED), use the prefix in identifiers.org""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2347,19 +2553,19 @@ class Resource(ConfiguredBaseModel):
                       {'value': 'mp'},
                       {'value': 'mondo'}],
          'see_also': ['http://obofoundry.org']} })
-    iriPrefix: Optional[str] = Field(default=None, description="""Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
+    iriPrefix: str = Field(default=..., description="""Full IRI prefix which can be used with the namespace_prefix and the OntologyClass::id to resolve to an IRI for a term. Tools such as the curie-util (https://github.com/prefixcommons/curie-util) can utilise this to produce fully-resolvable IRIs for an OntologyClass. e.g. Using the HPO term encoding the concept of 'Severe' OntologyClass: id: 'HP:0012828' label: 'Severe' Resource: namespace_prefix: 'HP' iri_prefix: 'http://purl.obolibrary.org/obo/HP_' the term can be resolved to http://purl.obolibrary.org/obo/HP_0012828""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['Resource'],
          'see_also': ['https://github.com/prefixcommons/curie-util']} })
-    name: Optional[str] = Field(default=None, description="""e.g. The Human Phenotype Ontology for OBO Ontologies, the value of this string SHOULD be the same as the title field on http://obofoundry.org however, this field is purely for information purposes and software should not encode any assumptions""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    name: str = Field(default=..., description="""e.g. The Human Phenotype Ontology for OBO Ontologies, the value of this string SHOULD be the same as the title field on http://obofoundry.org however, this field is purely for information purposes and software should not encode any assumptions""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Extension', 'Resource']} })
-    namespacePrefix: Optional[str] = Field(default=None, description="""The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
+    namespacePrefix: str = Field(default=..., description="""The prefix used in the CURIE of an OntologyClass For example an HPO term will have a CURIE like this - HP:0012828 which should be used in combination with the iri_prefix to form a fully-resolvable IRI""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Resource'],
          'examples': [{'value': 'HP'}, {'value': 'MP'}, {'value': 'ECO'}]} })
-    url: Optional[str] = Field(default=None, description="""For OBO ontologies, this should always be the PURL""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    url: str = Field(default=..., description="""For OBO ontologies, this should always be the PURL""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['Resource'],
          'examples': [{'value': 'http://purl.obolibrary.org/obo/hp.owl'},
                       {'value': 'http://purl.obolibrary.org/obo/hp.obo'}]} })
-    version: Optional[str] = Field(default=None, description="""for OBO ontologies, this should be the versionIRI""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
+    version: str = Field(default=..., description="""for OBO ontologies, this should be the versionIRI""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Expression', 'Resource']} })
 
 
@@ -2377,22 +2583,28 @@ class Update(ConfiguredBaseModel):
 
 
 class Pedigree(ConfiguredBaseModel):
+    """
+    This element is used to represent a pedigree to describe the family relationships of each sample along with their gender and phenotype (affected status). The information in this element is for use by programs for analysis of a multi-sample VCF file with exome or genome sequences of members of a family, some of whom are affected by a Mendelian disease.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/pedigree',
          'see_also': ['https://software.broadinstitute.org/gatk/documentation/article?id=11016']})
 
-    persons: Optional[list[Person]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
+    persons: list[Person] = Field(default=..., description="""list of family members in this pedigree.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['Pedigree']} })
 
 
 class Person(ConfiguredBaseModel):
+    """
+    The `Person` class represents a row from the PED file indicating the biological parents of the individual, their sex and their AffectedStatus.
+    """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/pedigree'})
 
     affectedStatus: Optional[AffectedStatus] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}}, 'domain_of': ['Person']} })
-    familyId: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}}, 'domain_of': ['Person']} })
-    individualId: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    familyId: str = Field(default=..., description="""application specific identifier.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 1}}, 'domain_of': ['Person']} })
+    individualId: str = Field(default=..., description="""application specific identifier.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['Biosample', 'Person']} })
-    maternalId: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}}, 'domain_of': ['Person']} })
-    paternalId: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}}, 'domain_of': ['Person']} })
+    maternalId: str = Field(default=..., description="""application specific identifier.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}}, 'domain_of': ['Person']} })
+    paternalId: str = Field(default=..., description="""application specific identifier.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}}, 'domain_of': ['Person']} })
     sex: Optional[Sex] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Individual', 'Person']} })
 
@@ -2403,7 +2615,7 @@ class Cohort(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/linkml/phenopackets/phenopackets'})
 
-    description: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
+    description: Optional[str] = Field(default=None, description="""text description of the cohort""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
          'domain_of': ['ExternalReference',
                        'Measurement',
                        'PhenotypicFeature',
@@ -2413,7 +2625,7 @@ class Cohort(ConfiguredBaseModel):
                        'Cohort']} })
     files: Optional[list[File]] = Field(default=None, description="""Pointer to relevant file(s) for the cohort. Files relating exclusively to individual phenopackets should be contained in the Phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Biosample', 'Cohort', 'Family', 'Phenopacket']} })
-    id: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""An arbitrary identifier for the cohort.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2426,7 +2638,7 @@ class Cohort(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket']} })
-    members: Optional[list[Phenopacket]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
+    members: list[Phenopacket] = Field(default=..., description="""Phenopackets that represent members of the cohort.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
          'domain_of': ['Haplotype', 'VariationSet', 'Cohort']} })
     metaData: MetaData = Field(default=..., description="""Structured definitions of the resources and ontologies used within the phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Cohort', 'Family', 'Phenopacket']} })
@@ -2442,7 +2654,7 @@ class Family(ConfiguredBaseModel):
     consanguinousParents: Optional[bool] = Field(default=None, description="""flag to indicate that the parents of the proband are consanguinous""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 7}}, 'domain_of': ['Family']} })
     files: Optional[list[File]] = Field(default=None, description="""Pointer to the relevant file(s) for the family. These should be files relating to one or more of the family members e.g a multi-sample VCF. Files relating exclusively to individual phenopackets should be contained in the Phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 5}},
          'domain_of': ['Biosample', 'Cohort', 'Family', 'Phenopacket']} })
-    id: Optional[str] = Field(default=None, description="""An identifier specific for this family.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""An identifier specific for this family.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2457,8 +2669,8 @@ class Family(ConfiguredBaseModel):
                        'Phenopacket']} })
     metaData: MetaData = Field(default=..., description="""Structured definitions of the resources and ontologies used within the phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['Cohort', 'Family', 'Phenopacket']} })
-    pedigree: Optional[Pedigree] = Field(default=None, description="""The pedigree defining the relations between the proband and their relatives. Pedigree.individual_id should map to the PhenoPacket.Individual.id""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}}, 'domain_of': ['Family']} })
-    proband: Optional[Phenopacket] = Field(default=None, description="""The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}}, 'domain_of': ['Family']} })
+    pedigree: Pedigree = Field(default=..., description="""The pedigree defining the relations between the proband and their relatives. Pedigree.individual_id should map to the PhenoPacket.Individual.id""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}}, 'domain_of': ['Family']} })
+    proband: Phenopacket = Field(default=..., description="""The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}}, 'domain_of': ['Family']} })
     relatives: Optional[list[Phenopacket]] = Field(default=None, description="""Individuals related in some way to the patient. For instance, the individuals may be genetically related or may be members of a cohort. If this field is used, then  it is expected that a pedigree will be included for genetically related individuals for use cases such as genomic diagnostics. If a phenopacket is being used to describe one member of a cohort, then in general one phenopacket will be created for each of the individuals in the cohort.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}}, 'domain_of': ['Family']} })
 
 
@@ -2475,7 +2687,7 @@ class Phenopacket(ConfiguredBaseModel):
          'domain_of': ['Phenopacket']} })
     files: Optional[list[File]] = Field(default=None, description="""Pointer to the relevant file(s) for the individual""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 10}},
          'domain_of': ['Biosample', 'Cohort', 'Family', 'Phenopacket']} })
-    id: Optional[str] = Field(default=None, description="""An identifier specific for this phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
+    id: str = Field(default=..., description="""An identifier specific for this phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'percent_encoded': {'tag': 'percent_encoded', 'value': True},
                          'rank': {'tag': 'rank', 'value': 1}},
          'domain_of': ['ExternalReference',
                        'OntologyClass',
@@ -2488,18 +2700,20 @@ class Phenopacket(ConfiguredBaseModel):
                        'Cohort',
                        'Family',
                        'Phenopacket']} })
-    interpretations: Optional[list[Interpretation]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
+    interpretations: Optional[list[Interpretation]] = Field(default=None, description="""Interpretations related to this phenopacket""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 6}},
          'domain_of': ['Phenopacket']} })
     measurements: Optional[list[Measurement]] = Field(default=None, description="""Quantifiable measurements related to the individual""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 4}},
          'domain_of': ['Biosample', 'Phenopacket']} })
-    medicalActions: Optional[list[MedicalAction]] = Field(default=None, json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
+    medicalActions: Optional[list[MedicalAction]] = Field(default=None, description="""Medical actions performed""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 9}},
          'domain_of': ['Phenopacket']} })
     metaData: MetaData = Field(default=..., description="""Structured definitions of the resources and ontologies used within the phenopacket.""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 11}},
          'domain_of': ['Cohort', 'Family', 'Phenopacket']} })
     phenotypicFeatures: Optional[list[PhenotypicFeature]] = Field(default=None, description="""Phenotypic features relating to the subject of the phenopacket""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 3}},
-         'domain_of': ['Biosample', 'Phenopacket']} })
+         'domain_of': ['Biosample', 'Phenopacket'],
+         'recommended': True} })
     subject: Optional[Individual] = Field(default=None, description="""The individual representing the focus of this packet - e.g. the proband in rare disease cases or cancer patient""", json_schema_extra = { "linkml_meta": {'annotations': {'rank': {'tag': 'rank', 'value': 2}},
-         'domain_of': ['Phenopacket']} })
+         'domain_of': ['Phenopacket'],
+         'recommended': True} })
 
 
 # Model rebuild
